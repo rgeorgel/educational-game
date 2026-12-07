@@ -76,7 +76,7 @@ export async function avatarPage() {
       h("p", {}, t("Você tem ⚡ {xp} XP.", { xp: options.xp })),
       next ? h("p", { class: "muted small" }, t("Próximo item: {nome} com {xp} XP.", { nome: next.name, xp: next.xpRequired })) : h("p", { class: "muted small" }, t("Você desbloqueou tudo! 🎉")),
     ),
-    h("section", { class: "card stack" }, h("h2", {}, t("Bicho")), h("div", { class: "item-grid" }, options.avatars.map((a) => item("avatar", a, t("Avatar {n}", { n: a }), h("span", { class: "item-emoji" }, a))))),
+    h("section", { class: "card stack" }, h("h2", {}, t("Figura")), h("div", { class: "item-grid" }, options.avatars.map((a) => item("avatar", a, t("Avatar {n}", { n: a }), h("span", { class: "item-emoji" }, a))))),
     h(
       "section",
       { class: "card stack" },

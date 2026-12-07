@@ -1,6 +1,6 @@
 # Educa Game
 
-Jogo educacional de **matemática e lógica** para crianças e adolescentes, com progressão por níveis
+Jogo educacional de **matemática e lógica** para todas as idades (a partir de 7 anos), com progressão por níveis
 (Iniciante → Médio → Avançado → Expert). O plano completo está em [docs/PLANO.md](docs/PLANO.md).
 
 ## Status
@@ -52,6 +52,11 @@ Jogo educacional de **matemática e lógica** para crianças e adolescentes, com
   - até 8 perfis no Família.
 - [x] **Pagamento pelo Stripe:** Checkout, portal do cliente e webhooks. Liga quando as chaves são configuradas.
 - [x] **Três idiomas (português do Brasil, inglês e espanhol):** interface, problemas, dicas, explicações, catálogo, medalhas, e-mails, planilhas, landing, professores, termos, privacidade e blog. Ver [Idiomas](#idiomas).
+- [x] **Para todas as idades** (dezembro de 2026):
+  - A conta é de quem joga: o cadastro pede apelido e avatar e já cria o perfil do dono. Com um perfil só, ele fica escolhido sozinho.
+  - Conta própria a partir de 18 anos; menores jogam como convidados ou num perfil da conta de um adulto (termos e privacidade atualizados).
+  - Mais perfis são opcionais ("outras pessoas da casa"); "Área do responsável" virou "Acompanhar".
+  - Textos, landing, SEO, e-mails, fonte do jogo e avatares (pessoas e símbolos, além dos bichos) neutros para qualquer idade.
 - [ ] Fase 4 — Novos tópicos.
 
 ## Stack
@@ -276,7 +281,7 @@ O jogo funciona em português do Brasil (padrão), inglês e espanhol.
 - `/termos` e `/privacidade` (arquivos `frontend/termos.html` e `frontend/privacidade.html`).
 - Aparecem no cadastro, em "Salvar progresso", em Configurações e no rodapé das páginas.
 - O responsável (nome e CPF) e o e-mail de contato aparecem só nessas duas páginas. O rodapé das páginas públicas tem apenas o link para o portfólio (georgel.ca).
-- Os textos foram escritos para este jogo (LGPD, dados de crianças, CDC, Stripe), mas não são orientação jurídica: vale a revisão de um advogado antes de ligar a cobrança.
+- Os textos foram escritos para este jogo (LGPD, conta a partir de 18 anos, jogadores menores de idade, CDC, Stripe), mas não são orientação jurídica: vale a revisão de um advogado antes de ligar a cobrança.
 
 ## Blog
 
@@ -426,8 +431,9 @@ dotnet ef migrations add NomeDaMigration -p src/EduGame.Infrastructure -s src/Ed
 - **Fuso horário:** a sequência de dias e o desafio do dia usam `Game:TimeZone` (padrão `America/Sao_Paulo`).
 - **Problemas curados:** além dos geradores, há problemas escritos à mão em
   `backend/src/EduGame.Problems/Curated/*.json` (validados por teste e copiados para o banco ao subir a API).
-- **Turmas e privacidade:** o professor vê apenas apelido, avatar e progresso dos perfis que os responsáveis
-  colocaram na turma com o código — nunca e-mail. O responsável pode tirar o perfil a qualquer momento.
+- **Turmas e privacidade:** o professor vê apenas apelido, avatar e progresso dos perfis colocados na turma com o
+  código (pelo próprio jogador ou, para menores de 18 anos, pelo adulto dono da conta) — nunca e-mail. O dono da conta
+  pode tirar o perfil a qualquer momento.
 - **Offline:** o service worker (`frontend/sw.js`) usa "rede primeiro": com internet tudo vem do servidor;
   sem internet, abre o app e os últimos dados vistos. Responder problemas exige conexão. Ao sair da conta,
   o cache de dados é apagado.

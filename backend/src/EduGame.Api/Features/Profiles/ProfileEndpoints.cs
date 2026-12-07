@@ -14,7 +14,12 @@ public static class ProfileEndpoints
     /// <summary>Teto absoluto; o limite de cada conta vem do plano (Grátis 3, Família 8).</summary>
     public const int MaxProfilesPerAccount = 8;
 
-    public static readonly string[] Avatars = ["🦊", "🐼", "🐯", "🐸", "🦉", "🐙", "🦄", "🐢", "🐧", "🦁", "🐨", "🐳"];
+    /// <summary>Bichos e, para todas as idades, pessoas e símbolos. Novos itens entram sempre no fim (a ordem aparece na tela).</summary>
+    public static readonly string[] Avatars =
+    [
+        "🦊", "🐼", "🐯", "🐸", "🦉", "🐙", "🦄", "🐢", "🐧", "🦁", "🐨", "🐳",
+        "🧑", "👩", "👨", "🧔", "👵", "👴", "🧠", "🔭", "🎲", "🎯", "🌻", "🪐",
+    ];
 
     // Lista curta e propositalmente simples; pode crescer com o tempo.
     // Palavras inteiras bloqueadas nos apelidos (português, inglês e espanhol), sem acento.

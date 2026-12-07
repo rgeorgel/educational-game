@@ -1,23 +1,26 @@
 # Plano de monetização
 
-Como o Educa Game pode se sustentar sem deixar de ser um jogo grátis e seguro para crianças.
+Como o Educa Game pode se sustentar sem deixar de ser um jogo grátis, sem anúncios e seguro para todas as idades.
+Desde dezembro de 2026 o jogo é para todas as idades: a conta é de quem joga (a partir de 18 anos), e menores de 18 anos
+jogam por um perfil na conta de um adulto ou como convidados.
 Os preços e prazos são **hipóteses para testar** com professores e famílias reais antes de fixar.
 
 ## Princípios
 
-1. **O jogo das crianças é sempre grátis e sem anúncios.** Quem paga são os adultos: famílias, professores e escolas.
-2. **Nada de anúncios, moedas, caixas surpresa ou "pague para passar de fase".**
+1. **Jogar é sempre grátis e sem anúncios, para qualquer idade.** Quem paga é quem acompanha outros jogadores: famílias, professores e escolas.
+2. **Nada de anúncios, moedas, caixas surpresa ou "pague para passar de fase".** Vale para adultos também, mas há motivos extras, porque crianças e adolescentes continuam jogando:
    - No Brasil, publicidade dirigida a crianças é considerada abusiva (Resolução 163 do Conanda).
-   - A LGPD exige cuidado extra com dados de crianças.
-   - A política "Famílias" da Google Play restringe anúncios e compras em apps infantis.
+   - A LGPD exige cuidado extra com dados de crianças e adolescentes.
+   - A política "Famílias" da Google Play restringe anúncios e compras em apps usados por crianças.
 3. **Confiança é o maior ativo de divulgação.** A landing promete "grátis, sem anúncios e sem compras"; isso continua valendo para quem joga.
-4. **Pagar libera acompanhamento e conveniência para o adulto**, nunca conteúdo de aprendizagem para a criança.
+4. **Pagar libera acompanhamento e conveniência para quem acompanha**, nunca conteúdo de aprendizagem para quem joga.
+5. **Ideia para testar com o público adulto:** um plano individual (por exemplo, estatísticas detalhadas e treinos personalizados para si mesmo), sem tirar nada do jogo grátis.
 
 ## Planos
 
 | | Grátis | **Professor Pro** | **Família** | Escola |
 |---|---|---|---|---|
-| Para quem | Todo mundo | Professor, com o próprio dinheiro | Pais e responsáveis | Escolas e redes |
+| Para quem | Todo mundo | Professor, com o próprio dinheiro | Famílias (vários perfis na conta) | Escolas e redes |
 | Preço (hipótese) | R$ 0 | R$ 19,90/mês | R$ 9,90/mês (ou R$ 79–99/ano) | Sob consulta (R$ 15–30 por aluno/ano) |
 | Jogar (todo o conteúdo) | ✓ | ✓ | ✓ | ✓ |
 | Perfis por conta | 3 | 3 | **8** | 8 |
@@ -27,7 +30,7 @@ Os preços e prazos são **hipóteses para testar** com professores e famílias 
 | Planilhas da turma (Excel/Google Planilhas) | — | **✓** | — | ✓ |
 | Fichas para imprimir com gabarito | — | **✓** | **✓** | ✓ |
 | Relatório da semana (com a semana anterior) | — | — | **✓** | ✓ |
-| Treino de reforço escolhido pelo responsável | — | — | **✓** | ✓ |
+| Treino de reforço escolhido pelo dono da conta | — | — | **✓** | ✓ |
 | Como contrata | — | Escolhe no site | Escolhe no site | Contrato e nota fiscal |
 
 - **Planos somados:** quem tem dois planos (um professor que também é pai, por exemplo) fica com o melhor de cada recurso.
@@ -72,7 +75,7 @@ Os preços e prazos são **hipóteses para testar** com professores e famílias 
 
 ### Recursos do Professor Pro
 
-- **Tarefas da turma:** com estrelas mínimas, prazo e recado. A criança joga a etapa mesmo bloqueada no mapa.
+- **Tarefas da turma:** com estrelas mínimas, prazo e recado. O aluno joga a etapa mesmo bloqueada no mapa.
 - **Relatório por habilidade com a BNCC** e **planilhas** de alunos e habilidades.
 - **Fichas para imprimir:** `/jogar#/fichas`.
 
@@ -86,8 +89,8 @@ Os preços e prazos são **hipóteses para testar** com professores e famílias 
   - o que pede atenção, com a BNCC;
   - medalhas da semana e dicas.
 - **Treino de reforço:**
-  - o responsável escolhe uma habilidade no relatório da semana (até 3 em aberto por perfil);
-  - ela aparece na tela inicial da criança, com 8 problemas daquela habilidade;
+  - o dono da conta escolhe uma habilidade no relatório da semana (até 3 em aberto por perfil);
+  - ela aparece na tela inicial daquele perfil, com 8 problemas daquela habilidade;
   - conta como concluído com 2 estrelas.
 - **Fichas para imprimir:**
   - problemas novos a cada ficha, com dificuldade fácil, média ou difícil e gabarito em outra página;
@@ -99,7 +102,7 @@ Os preços e prazos são **hipóteses para testar** com professores e famílias 
 - **Pagamento (código pronto):** criar a conta no Stripe, colocar a chave e rodar `dotnet EduGame.Api.dll stripe configurar`. Ele cria produtos, preços, webhook e portal (veja "Pagamentos (Stripe)" no README).
 - **Empresa e documentos:**
   - CNPJ (MEI ou ME) e emissão de nota fiscal; um contador ajuda;
-  - termos de uso e política de privacidade: prontos em `/termos` e `/privacidade` (LGPD, dados de crianças, cancelamento, arrependimento de 7 dias e reembolso). Responsável e contato preenchidos; falta uma revisão de advogado.
+  - termos de uso e política de privacidade: prontos em `/termos` e `/privacidade` (LGPD, conta a partir de 18 anos, jogadores menores de idade, cancelamento, arrependimento de 7 dias e reembolso). Responsável e contato preenchidos; falta uma revisão de advogado.
 - **Comunicação:** o envio de e-mails já existe (SMTP; boas-vindas, recuperação de senha, senha alterada). Falta configurar o provedor em produção e criar os avisos de cobrança, de fim do teste grátis e, depois, o relatório semanal por e-mail.
 - **Saída do lançamento:** avisar quem escolheu planos na fase de lançamento, com prazo e preço de fundador.
 

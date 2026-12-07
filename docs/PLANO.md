@@ -7,7 +7,11 @@
 
 ## 1. Visão geral
 
-Um jogo web para crianças e adolescentes (aprox. 7 a 17 anos) praticarem **matemática** e **lógica** de forma progressiva. O jogador começa em problemas simples e, conforme demonstra domínio, desbloqueia desafios mais difíceis e complexos. O progresso é sempre visível e organizado em quatro níveis:
+> **Atualização (06/12/2026):** o público mudou para **todas as idades** (a partir de 7 anos, sem idade máxima).
+> A conta é de quem joga, a partir de 18 anos; menores jogam por um perfil na conta de um adulto ou como convidados.
+> As seções abaixo foram escritas para o público de 7 a 17 anos e ficam como histórico, exceto onde indicado.
+
+Um jogo web para pessoas de todas as idades (a partir de 7 anos; o plano original era 7 a 17) praticarem **matemática** e **lógica** de forma progressiva. O jogador começa em problemas simples e, conforme demonstra domínio, desbloqueia desafios mais difíceis e complexos. O progresso é sempre visível e organizado em quatro níveis:
 
 | Nível        | Ícone sugerido | Ideia central                                     |
 |--------------|----------------|---------------------------------------------------|
@@ -441,9 +445,10 @@ volumes:
 
 ---
 
-## 11. Privacidade e segurança (público infantil)
+## 11. Privacidade e segurança
 
-Por envolver menores de idade, a **LGPD** (art. 14) exige cuidado especial:
+O público é de todas as idades, mas crianças e adolescentes continuam jogando, então a **LGPD** (art. 14) exige cuidado especial com eles.
+Desde 06/12/2026 a conta é de quem joga (18+); a regra abaixo, de conta criada pelo responsável, vale para os perfis de menores:
 
 - **Coletar o mínimo**: apelido, ano de nascimento e série. Nada de nome completo, foto real, localização ou e-mail da criança.
 - A conta é criada pelo **responsável** (e-mail do adulto); a criança usa um perfil dentro dessa conta. Consentimento explícito do responsável no cadastro.
@@ -525,7 +530,7 @@ Recomendação: já na fase 1, **não "chumbar"** "matemática" ou "lógica" em 
 ## 16. Decisões em aberto
 
 1. **Nome e tema visual** do jogo (Expedição? Espaço? Laboratório?).
-2. **Conta**: só via responsável, ou permitir que adolescentes (13+) criem a própria conta?
+2. ~~**Conta**: só via responsável, ou permitir que adolescentes (13+) criem a própria conta?~~ Decidido em 06/12/2026: a conta é de quem joga, a partir de 18 anos; menores jogam por perfis na conta de um adulto.
 3. **Escola**: o painel de professor/turma entra no MVP ou depois?
 4. **Ranking**: ter ou não? Se sim, só entre amigos/turma?
 5. **Hospedagem** de produção (VPS com Docker, cloud gerenciada…) e domínio.

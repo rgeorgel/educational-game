@@ -67,12 +67,14 @@ public class AccountOwnerTests(ApiFactory factory)
     public async Task Owner_can_add_profiles_for_other_people_at_home()
     {
         var client = factory.CreateClient();
-        await client.PostAsJsonAsync("/api/auth/register", new { email = NewEmail(), password = "senha-segura-123", acceptTerms = true, nickname = "Marta", avatar = "🦉" });
+        await client.PostAsJsonAsync("/api/auth/register", new { email = NewEmail(), password = "senha-segura-123", acceptTerms = true, nickname = "Marta", avatar = "👵" });
 
-        var created = await client.PostAsJsonAsync("/api/profiles", new { nickname = "Teo", avatar = "🐼", schoolGrade = 4 });
+        var created = await client.PostAsJsonAsync("/api/profiles", new { nickname = "Teo", avatar = "🔭", schoolGrade = 4 });
         Assert.Equal(HttpStatusCode.Created, created.StatusCode);
 
+        // Avatares neutros (pessoas e símbolos) também valem.
         var me = await client.GetFromJsonAsync<JsonElement>("/api/me");
         Assert.Equal(["Marta", "Teo"], me.GetProperty("profiles").EnumerateArray().Select(p => p.GetProperty("nickname").GetString()));
+        Assert.Equal(["👵", "🔭"], me.GetProperty("profiles").EnumerateArray().Select(p => p.GetProperty("avatar").GetString()));
     }
 }

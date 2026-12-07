@@ -8,7 +8,7 @@ import { speak, voiceSupported } from "../voice.js";
 import { confettiFrom, floatText } from "../effects.js";
 import { t } from "../i18n.js";
 
-const PRAISE = [t("Muito bem!"), t("Isso aí!"), t("Mandou bem!"), t("Excelente!"), t("Certinho!"), t("Show!")];
+const PRAISE = [t("Muito bem!"), t("Isso aí!"), t("Mandou bem!"), t("Excelente!"), t("Correto!"), t("Show!")];
 const ENCOURAGE = [t("Quase! Vamos ver como faz."), t("Não foi dessa vez — errar faz parte de aprender."), t("Boa tentativa! Olha a explicação.")];
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)];

@@ -234,7 +234,7 @@ public static class ClassroomEndpoints
             var profile = await db.FindOwnedProfileAsync(http.User, profileId, ct);
             if (profile is null) return ApiResults.NotFound(Tr("Perfil não encontrado.", "Profile not found.", "Perfil no encontrado."));
             if (await db.IsGuestAsync(http.User.UserId(), ct))
-                return ApiResults.Forbidden(Tr("Para entrar numa turma, um responsável precisa criar a conta (salvar o progresso) e autorizar.", "To join a class, a parent or guardian needs to create the account (save progress) and authorize it.", "Para entrar en una clase, una persona responsable tiene que crear la cuenta (guardar el progreso) y autorizarlo."));
+                return ApiResults.Forbidden(Tr("Para entrar numa turma, salve o progresso com uma conta (de um adulto, para quem tem menos de 18 anos).", "To join a class, save your progress with an account (an adult's account if you are under 18).", "Para entrar en una clase, guarda el progreso con una cuenta (de una persona adulta si tienes menos de 18 años)."));
             var code = (req.Code ?? "").Trim().ToUpperInvariant().Replace("-", "").Replace(" ", "");
             var classroom = await db.Classrooms.SingleOrDefaultAsync(c => c.Code == code, ct);
             if (classroom is null) return ApiResults.Validation("code", Tr("Código de turma não encontrado. Confira com o professor.", "Class code not found. Check with the teacher.", "Código de clase no encontrado. Confírmalo con el profesor."));

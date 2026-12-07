@@ -20,7 +20,11 @@ public static class AuthEndpoints
     /// <summary>Por quanto tempo o aparelho "lembra" do convidado (renovado a cada acesso).</summary>
     public static readonly TimeSpan GuestCookieLifetime = TimeSpan.FromDays(365);
 
-    public sealed record RegisterRequest(string Email, string Password, bool AcceptTerms, OriginRequest? Origin = null);
+    /// <summary>
+    /// Cadastro da conta de quem joga. Com apelido e avatar, já cria o perfil do dono da conta
+    /// (como no modo convidado); sem eles, a conta nasce sem perfis (compatível com clientes antigos).
+    /// </summary>
+    public sealed record RegisterRequest(string Email, string Password, bool AcceptTerms, OriginRequest? Origin = null, string? Nickname = null, string? Avatar = null);
     public sealed record LoginRequest(string Email, string Password);
     public sealed record GuestRequest(string Nickname, string Avatar, OriginRequest? Origin = null);
     public sealed record ForgotPasswordRequest(string Email);
@@ -38,16 +42,28 @@ public static class AuthEndpoints
         auth.MapPost("/register", async (RegisterRequest req, HttpContext http, UserManager<AppUser> users, SignInManager<AppUser> signIn, AppDbContext db, GameClock clock, CancellationToken ct) =>
         {
             if (ValidateAccountData(req.Email, req.AcceptTerms, out var email) is { } invalid) return invalid;
+            var nickname = req.Nickname?.Trim();
+            var withProfile = !string.IsNullOrEmpty(nickname) || req.Avatar is not null;
+            if (withProfile && ProfileEndpoints.ValidateNicknameAndAvatar(nickname ?? "", req.Avatar ?? "") is { } invalidProfile) return invalidProfile;
 
             var user = new AppUser { UserName = email, Email = email, ConsentAcceptedAt = DateTimeOffset.UtcNow, LastSeenAt = DateTimeOffset.UtcNow };
             SignupOrigin.Apply(user, req.Origin, http.Request.Host.Host);
             var result = await users.CreateAsync(user, req.Password ?? "");
             if (!result.Succeeded) return IdentityError(result);
 
+            List<ProfileEndpoints.ProfileDto> profiles = [];
+            if (withProfile)
+            {
+                var profile = new PlayerProfile { UserId = user.Id, Nickname = nickname!, Avatar = req.Avatar! };
+                db.Profiles.Add(profile);
+                await db.SaveChangesAsync(ct);
+                profiles.Add(ProfileEndpoints.ToDto(profile));
+            }
+
             await signIn.SignInAsync(user, isPersistent: true);
             await db.RecordVisitAsync(user.Id, clock.Today, ct);
             SendWelcome(http, email);
-            return Results.Ok(new MeResponse(email, false, []));
+            return Results.Ok(new MeResponse(email, false, profiles));
         });
 
         // Jogar sem cadastro: cria uma conta de convidado (só apelido) presa a este aparelho.
@@ -212,7 +228,7 @@ public static class AuthEndpoints
             return Results.Ok(new MeResponse(user.Email, user.IsGuest, profiles));
         }).RequireAuthorization().WithTags("Auth");
 
-        // LGPD: o responsável pode apagar a conta e todos os dados dos perfis (convidados também).
+        // LGPD: o dono da conta pode apagar a conta e todos os dados dos perfis (convidados também).
         api.MapDelete("/me", async (HttpContext http, UserManager<AppUser> users, SignInManager<AppUser> signIn, AppDbContext db, CancellationToken ct) =>
         {
             var user = await users.GetUserAsync(http.User);
@@ -234,7 +250,7 @@ public static class AuthEndpoints
     {
         email = rawEmail?.Trim() ?? "";
         if (!acceptTerms)
-            return ApiResults.Validation("acceptTerms", Tr("É preciso aceitar os termos e autorizar o uso dos dados para criar a conta.", "You need to accept the terms and authorize the use of data to create the account.", "Hay que aceptar los términos y autorizar el uso de los datos para crear la cuenta."));
+            return ApiResults.Validation("acceptTerms", Tr("Para criar a conta, confirme que tem 18 anos ou mais e aceite os termos.", "To create the account, confirm that you are 18 or older and accept the terms.", "Para crear la cuenta, confirma que tienes 18 años o más y acepta los términos."));
         if (!new EmailAddressAttribute().IsValid(email) || email.Length > 254)
             return ApiResults.Validation("email", Tr("Informe um e-mail válido.", "Enter a valid email address.", "Escribe un correo válido."));
         return null;

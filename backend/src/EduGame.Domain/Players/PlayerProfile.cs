@@ -1,7 +1,8 @@
 namespace EduGame.Domain.Players;
 
 /// <summary>
-/// Perfil de um jogador dentro da conta de um responsável.
+/// Perfil de um jogador dentro de uma conta. O primeiro perfil é o do dono da conta; os outros são
+/// de outras pessoas da casa (por exemplo, filhos menores de idade).
 /// Guarda o mínimo de dados (LGPD): apelido, avatar, ano de nascimento e série — opcionais.
 /// </summary>
 public class PlayerProfile

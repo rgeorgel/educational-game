@@ -9,7 +9,7 @@ import { fmtDate, t } from "../i18n.js";
 const FEATURES = {
   gratis: [t("Jogar tudo: Matemática e Lógica, todos os níveis"), t("Até 3 perfis"), t("1 turma com até 2 tarefas abertas"), t("Relatório básico dos últimos 7 dias")],
   professor: [t("Até 20 turmas"), t("Até 50 tarefas abertas por turma"), t("Relatório da turma por habilidade (BNCC)"), t("Planilhas da turma (Excel e Google Planilhas)"), t("Fichas para imprimir com gabarito")],
-  familia: [t("Até 8 perfis (todos os filhos)"), t("Relatório da semana, comparado com a semana anterior"), t("Treino de reforço: você escolhe a habilidade e ela aparece para a criança"), t("Fichas para imprimir com gabarito")],
+  familia: [t("Até 8 perfis (a família toda)"), t("Relatório da semana, comparado com a semana anterior"), t("Treino de reforço: você escolhe a habilidade que cada perfil vai treinar"), t("Fichas para imprimir com gabarito")],
   escola: [t("Tudo do Professor Pro e da Família"), t("Até 300 turmas"), t("Contrato e nota fiscal")],
 };
 
@@ -26,7 +26,7 @@ export function lockedCard(err) {
 }
 
 const PROMO = {
-  familia: { icon: "👪", title: t("Plano Família"), price: t("R$ 9,90/mês"), text: t("Relatório da semana de cada filho, treino de reforço escolhido por você, fichas para imprimir e até 8 perfis.") },
+  familia: { icon: "👪", title: t("Plano Família"), price: t("R$ 9,90/mês"), text: t("Relatório da semana de cada perfil, treino de reforço escolhido por você, fichas para imprimir e até 8 perfis.") },
   professor: { icon: "🏫", title: t("Professor Pro"), price: t("R$ 19,90/mês"), text: t("Até 20 turmas, tarefas para a turma, relatório por habilidade da BNCC, planilhas e fichas para imprimir.") },
 };
 
@@ -198,7 +198,7 @@ export async function plansPage() {
     h(
       "p",
       { class: "muted" },
-      t("Para as crianças, o jogo é sempre grátis e sem anúncios. Os planos são para os adultos que acompanham: famílias e professores."),
+      t("Jogar é sempre grátis e sem anúncios. Os planos são para quem acompanha outras pessoas: famílias e professores."),
     ),
     banner,
     stripe

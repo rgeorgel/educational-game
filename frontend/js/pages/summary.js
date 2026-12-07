@@ -173,7 +173,7 @@ function reinforcementResult(s) {
     h("star-rating", { stars: String(s.stars), class: "stars-big" }),
     h("p", { class: "summary-score" }, h("strong", {}, t("{a} de {b}", { a: s.correct, b: s.total })), ` ${t("certas")}`),
     h("p", { class: "xp" }, `+${s.xpEarned} XP`),
-    h("p", { class: "muted" }, done ? t("Seu responsável vai ver que você concluiu este treino.") : t("Faltou pouco: com 2 estrelas o treino fica concluído. Tente de novo quando quiser!")),
+    h("p", { class: "muted" }, done ? t("Quem escolheu este treino vai ver que você concluiu.") : t("Faltou pouco: com 2 estrelas o treino fica concluído. Tente de novo quando quiser!")),
     h("div", { class: "actions" }, h("a", { href: "#/", class: "btn btn-primary" }, t("Voltar ao início"))),
   );
 }

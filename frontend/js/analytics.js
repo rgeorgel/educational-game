@@ -62,7 +62,7 @@ const LANG = (document.documentElement.lang || "pt").slice(0, 2);
 const TEXT = {
   pt: {
     label: "Aviso de cookies",
-    body: "Com sua permissão, usamos o Google Analytics nas páginas de apresentação e no blog, para saber quantas pessoas visitam e de onde vêm. O jogo das crianças não tem nenhum rastreador.",
+    body: "Com sua permissão, usamos o Google Analytics nas páginas de apresentação e no blog, para saber quantas pessoas visitam e de onde vêm. O jogo em si não tem nenhum rastreador.",
     more: "Saiba mais",
     privacy: "/privacidade#cookies",
     deny: "Recusar",
@@ -70,7 +70,7 @@ const TEXT = {
   },
   en: {
     label: "Cookie notice",
-    body: "With your permission, we use Google Analytics on the information pages and the blog to know how many people visit and where they come from. The children's game has no trackers at all.",
+    body: "With your permission, we use Google Analytics on the information pages and the blog to know how many people visit and where they come from. The game itself has no trackers at all.",
     more: "Learn more",
     privacy: "/en/privacy#cookies",
     deny: "Decline",
@@ -78,7 +78,7 @@ const TEXT = {
   },
   es: {
     label: "Aviso de cookies",
-    body: "Con tu permiso, usamos Google Analytics en las páginas de presentación y en el blog, para saber cuántas personas nos visitan y de dónde vienen. El juego de los niños no tiene ningún rastreador.",
+    body: "Con tu permiso, usamos Google Analytics en las páginas de presentación y en el blog, para saber cuántas personas nos visitan y de dónde vienen. El juego en sí no tiene ningún rastreador.",
     more: "Más información",
     privacy: "/es/privacidad#cookies",
     deny: "Rechazar",

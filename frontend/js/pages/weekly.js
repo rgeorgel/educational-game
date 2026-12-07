@@ -46,7 +46,7 @@ export async function weeklyPage({ profileId }) {
   } catch (err) {
     const locked = lockedCard(err);
     if (!locked) throw err;
-    return h("section", { class: "page-narrow" }, h("p", {}, h("a", { href: "#/responsavel" }, t("← Área do responsável"))), h("h1", {}, t("Relatório da semana")), locked);
+    return h("section", { class: "page-narrow" }, h("p", {}, h("a", { href: "#/responsavel" }, t("← Acompanhar"))), h("h1", {}, t("Relatório da semana")), locked);
   }
   const error = h("p", { class: "form-error", role: "alert", hidden: true });
   const showError = (err) => {
@@ -73,7 +73,7 @@ export async function weeklyPage({ profileId }) {
   return h(
     "section",
     { class: "page" },
-    h("p", {}, h("a", { href: "#/responsavel" }, t("← Área do responsável"))),
+    h("p", {}, h("a", { href: "#/responsavel" }, t("← Acompanhar"))),
     h("div", { class: "greeting" }, avatarView({ avatar: r.avatar, nickname: r.nickname }, "lg"), h("div", {}, h("h1", {}, t("Semana de {nome}", { nome: r.nickname })), h("p", { class: "muted small" }, t("{de} a {ate}", { de: fmt(r.from), ate: fmt(r.to) })))),
     r.tips.length ? h("section", { class: "card tips" }, h("h2", {}, t("💡 Resumo")), h("ul", {}, r.tips.map((tip) => h("li", {}, tip)))) : null,
     h(
@@ -90,7 +90,7 @@ export async function weeklyPage({ profileId }) {
       "section",
       { class: "card stack" },
       h("h2", {}, t("🎯 Treinos de reforço")),
-      h("p", { class: "muted small" }, t("Escolha uma habilidade para treinar. Ela aparece na tela inicial da criança com o botão \"Jogar\" e conta como concluída com 2 estrelas.")),
+      h("p", { class: "muted small" }, t("Escolha uma habilidade para treinar. Ela aparece na tela inicial do perfil com o botão \"Jogar\" e conta como concluída com 2 estrelas.")),
       r.goals.length
         ? h(
             "ul",

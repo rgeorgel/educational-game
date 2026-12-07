@@ -52,7 +52,7 @@ public static class ProfileEndpoints
 
             if (ValidateNicknameAndAvatar(nickname, req.Avatar) is { } invalid) return invalid;
             var year = DateTime.UtcNow.Year;
-            if (req.BirthYear is { } by && (by < year - 20 || by > year - 4))
+            if (req.BirthYear is { } by && (by < year - 120 || by > year - 4))
                 return ApiResults.Validation("birthYear", Tr("Ano de nascimento fora da faixa esperada.", "Birth year is outside the expected range.", "El año de nacimiento está fuera del rango esperado."));
             if (req.SchoolGrade is { } g && g is < 1 or > 12)
                 return ApiResults.Validation("schoolGrade", Tr("Série/ano deve estar entre 1 e 12.", "School grade must be between 1 and 12.", "El curso debe estar entre 1 y 12."));

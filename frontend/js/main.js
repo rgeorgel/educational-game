@@ -33,7 +33,7 @@ document.querySelector(".skip-link")?.replaceChildren(t("Pular para o conteúdo"
 document.querySelector("noscript p")?.replaceChildren(t("Este jogo precisa de JavaScript para funcionar."));
 
 const PUBLIC = ["/entrar", "/conta", "/cadastro"];
-// Páginas do adulto: não exigem escolher um perfil de jogador.
+// Páginas da conta (perfis, turmas, relatórios): não exigem escolher um perfil de jogador.
 const NO_PROFILE_NEEDED = ["/perfis", "/responsavel", "/turmas", "/config", "/salvar", "/bncc", "/planos", "/semana", "/fichas"];
 
 route("/", homePage, { title: "Início" });
@@ -51,7 +51,7 @@ route("/progresso", progressPage, { title: "Progresso" });
 route("/avatar", avatarPage, { title: "Meu avatar" });
 route("/salvar", saveProgressPage, { title: "Salvar progresso" });
 route("/config", settingsPage, { title: "Configurações" });
-route("/responsavel", guardianPage, { title: "Área do responsável" });
+route("/responsavel", guardianPage, { title: "Acompanhar" });
 route("/turmas", classroomsPage, { title: "Turmas" });
 route("/turmas/:id", classroomPage, { title: "Turma" });
 route("/bncc", bnccPage, { title: "Currículo e BNCC" });
@@ -66,9 +66,9 @@ setGuard((path) => {
   if (OPEN.includes(path)) return null;
   // Link do e-mail de nova senha: abre mesmo com outra conta (ou convidado) neste aparelho.
   if (path.startsWith("/nova-senha/")) return null;
-  if (path === "/esqueci") return store.state.me && !store.state.me.isGuest ? "/perfis" : null;
+  if (path === "/esqueci") return store.state.me && !store.state.me.isGuest ? "/" : null;
   if (!store.state.me) return PUBLIC.includes(path) ? null : "/entrar";
-  if (PUBLIC.includes(path)) return "/perfis";
+  if (PUBLIC.includes(path)) return "/";
   if (!store.profile && !NO_PROFILE_NEEDED.some((p) => path === p || path.startsWith(`${p}/`))) return "/perfis";
   return null;
 });
@@ -117,8 +117,9 @@ function renderHeader() {
       );
     }
     nav.push(
-      link("#/perfis", "👥", t("Perfis"), path === "/perfis"),
-      link("#/responsavel", "👪", t("Responsável"), path.startsWith("/responsavel") || path.startsWith("/turmas") || path.startsWith("/semana") || ["/bncc", "/fichas"].includes(path)),
+      // Conta de uma pessoa só: trocar de perfil não faz sentido (novos perfis ficam em "Acompanhar").
+      me.profiles.length > 1 ? link("#/perfis", "👥", t("Perfis"), path === "/perfis") : null,
+      link("#/responsavel", "📊", t("Acompanhar"), path.startsWith("/responsavel") || path.startsWith("/turmas") || path.startsWith("/semana") || ["/bncc", "/fichas"].includes(path)),
       me.isGuest ? null : link("#/planos", "⭐", t("Planos"), path === "/planos", { class: "nav-link nav-plans" }),
       link("#/config", "⚙️", t("Configurações"), path === "/config", { class: "nav-link nav-settings" }),
       h("button", { type: "button", class: "btn btn-ghost btn-small logout-btn", onClick: logout, title: t("Sair"), "aria-label": t("Sair") }, h("span", { class: "nav-ico", "aria-hidden": "true" }, "🚪"), h("span", { class: "nav-text" }, t("Sair"))),

@@ -43,7 +43,7 @@ export async function classroomsPage() {
     "section",
     { class: "page-narrow" },
     h("h1", {}, t("Minhas turmas")),
-    h("p", { class: "muted" }, t("Crie uma turma e passe o código para as famílias. Cada responsável decide se o perfil do filho entra na turma.")),
+    h("p", { class: "muted" }, t("Crie uma turma e passe o código para os alunos. Cada um coloca o próprio perfil na turma (para menores de 18 anos, quem coloca é o adulto dono da conta).")),
     h("p", { class: "muted small" }, t("Todas as habilidades do jogo estão ligadas à BNCC: "), h("a", { href: "#/bncc" }, t("ver currículo e BNCC")), t(". Para treinar no papel: "), h("a", { href: "#/fichas" }, t("fichas para imprimir")), "."),
     planPromo(plan, "professor", billing),
     planBanner(plan),
@@ -108,9 +108,9 @@ export async function classroomPage({ id }) {
     h(
       "div",
       { class: "card class-code" },
-      h("p", { class: "muted small" }, t("Código para as famílias entrarem na turma:")),
+      h("p", { class: "muted small" }, t("Código para os alunos entrarem na turma:")),
       h("p", { class: "code-big" }, report.code),
-      h("p", { class: "muted small" }, t("Na Área do responsável, em cada perfil: \"Turmas da escola\" → digite o código.")),
+      h("p", { class: "muted small" }, t("Em Acompanhar, no perfil de quem vai participar: \"Turmas da escola\" → digite o código.")),
     ),
     assignments,
     counts.length

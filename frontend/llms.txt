@@ -1,6 +1,6 @@
 # Educa Game
 
-> Educa Game é um jogo educativo grátis, em português do Brasil, inglês e espanhol, de matemática e lógica para crianças a partir de 7 anos (sem idade máxima). Os desafios se adaptam ao nível de cada jogador, do Iniciante ao Expert. Não tem anúncios nem compras e dá para começar sem cadastro, só com um apelido.
+> Educa Game é um jogo educativo grátis, em português do Brasil, inglês e espanhol, de matemática e lógica para todas as idades, a partir de 7 anos. Os desafios se adaptam ao nível de cada jogador, do Iniciante ao Expert. Não tem anúncios nem compras e dá para começar sem cadastro, só com um apelido.
 
 - Site: https://educa-game.georgel.ca/
 - Jogar: https://educa-game.georgel.ca/jogar
@@ -9,9 +9,9 @@
 - Idiomas: português (pt-BR), inglês e espanhol. O jogo troca de idioma em Configurações; os problemas, as dicas e as explicações também são traduzidos.
 - Em inglês: https://educa-game.georgel.ca/en/ (professores: https://educa-game.georgel.ca/en/teachers)
 - Em espanhol: https://educa-game.georgel.ca/es/ (professores: https://educa-game.georgel.ca/es/profesores)
-- Preço: jogar é grátis, sem anúncios e sem compras dentro do jogo. Planos opcionais para adultos: Família (R$ 9,90/mês: relatório da semana, treino de reforço, fichas para imprimir, até 8 perfis) e Professor Pro (R$ 19,90/mês: até 20 turmas, tarefas, planilhas e fichas). Detalhes: https://educa-game.georgel.ca/#planos
+- Preço: jogar é grátis, sem anúncios e sem compras dentro do jogo. Planos opcionais para quem acompanha outros jogadores: Família (R$ 9,90/mês: relatório da semana, treino de reforço, fichas para imprimir, até 8 perfis) e Professor Pro (R$ 19,90/mês: até 20 turmas, tarefas, planilhas e fichas). Detalhes: https://educa-game.georgel.ca/#planos
 - Plataformas: navegador do celular, tablet ou computador; instalável como app (PWA)
-- Público: a partir de 7 anos; crianças, adolescentes, famílias e professores
+- Público: todas as idades, a partir de 7 anos: adultos, adolescentes e crianças; também famílias e professores. Conta própria a partir de 18 anos; menores jogam por um perfil na conta de um adulto ou como convidados.
 
 ## Como funciona
 
@@ -34,18 +34,18 @@ Duas trilhas (Matemática e Lógica), quatro níveis e mais de 40 habilidades:
 
 - Desafio do dia com XP em dobro, medalhas e itens de avatar.
 - Leitura em voz alta, texto grande e tema escuro.
-- Área do responsável com os últimos 7 dias, nível em cada trilha e o que pede mais prática.
-- Vários perfis por conta (um por filho).
-- Turmas: o professor cria a turma e compartilha um código; a família escolhe quem participa.
+- Acompanhamento de cada perfil com os últimos 7 dias, nível em cada trilha e o que pede mais prática.
+- Vários perfis por conta (um para cada pessoa da casa).
+- Turmas: o professor cria a turma e compartilha um código; cada jogador (ou o adulto da conta, para menores de 18) escolhe se participa.
 
 ## Privacidade
 
-O jogo guarda só apelido, avatar, ano escolar (opcional) e o progresso. Nada de nome completo, foto ou localização. A conta é do adulto responsável, que pode apagar tudo a qualquer momento.
+O jogo guarda só apelido, avatar, ano escolar (opcional) e o progresso. Nada de nome completo, foto ou localização. A conta é de quem joga (a partir de 18 anos), que pode apagar tudo a qualquer momento. Menores de 18 anos jogam por um perfil na conta de um adulto.
 
 ## Para professores
 
 - Grátis para usar com a turma, sem anúncios e sem compras.
-- O professor cria a turma e passa um código; cada família coloca o perfil do filho na turma. O professor vê só apelido e progresso.
+- O professor cria a turma e passa um código; cada aluno (ou a família, para menores de 18) coloca o perfil na turma. O professor vê só apelido e progresso.
 - Relatório da turma com o nível de cada aluno e "o que a turma mais precisa praticar", com os códigos da BNCC.
 - Alinhado à BNCC: Matemática do 1º ao 9º ano (e algumas habilidades do Ensino Médio) e o eixo de pensamento computacional da BNCC de Computação.
 

@@ -121,7 +121,7 @@ function goalsCard(goals, profileId, error) {
     "section",
     { class: "card daily tasks" },
     h("h2", {}, t("🎯 Treino de reforço")),
-    h("p", { class: "muted small" }, t("Seu responsável escolheu para você treinar. Ganhe 2 estrelas para concluir!")),
+    h("p", { class: "muted small" }, t("Treino escolhido para você. Ganhe 2 estrelas para concluir!")),
     h(
       "div",
       { class: "daily-list" },

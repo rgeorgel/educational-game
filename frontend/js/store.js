@@ -41,6 +41,7 @@ export const store = {
   setMe(me) {
     state.me = me;
     if (me && state.profileId && !me.profiles.some((p) => p.id === state.profileId)) this.setProfile(null);
+    autoPickProfile();
     notify();
   },
 
@@ -67,6 +68,7 @@ export const store = {
   removeProfile(id) {
     state.me.profiles = state.me.profiles.filter((p) => p.id !== id);
     if (state.profileId === id) this.setProfile(null);
+    autoPickProfile();
     notify();
   },
 
@@ -75,6 +77,15 @@ export const store = {
     this.setProfile(null);
   },
 };
+
+/** A conta é de quem joga: com um perfil só, ele já fica escolhido (sem a tela "Quem vai jogar?"). */
+function autoPickProfile() {
+  const profiles = state.me?.profiles ?? [];
+  if (!state.profileId && profiles.length === 1) {
+    state.profileId = profiles[0].id;
+    writeStorage(PROFILE_KEY, state.profileId);
+  }
+}
 
 function notify() {
   subscribers.forEach((fn) => fn(state));

@@ -15,6 +15,8 @@ export async function profilesPage() {
   const avatars = await api.avatars();
   const profiles = store.state.me?.profiles ?? [];
   const creating = profiles.length === 0;
+  // Conta de uma pessoa só: esta página serve para adicionar alguém da casa.
+  const adding = profiles.length === 1;
 
   const list = h(
     "ul",
@@ -58,10 +60,15 @@ export async function profilesPage() {
       ),
     ),
     h(
-      "label",
-      { class: "field" },
-      h("span", {}, t("Ano escolar (opcional)")),
-      h("select", { name: "schoolGrade" }, grades.map(([value, label]) => h("option", { value }, label))),
+      "details",
+      { class: "more-options" },
+      h("summary", {}, t("Mais opções")),
+      h(
+        "label",
+        { class: "field" },
+        h("span", {}, t("Ano escolar (opcional)")),
+        h("select", { name: "schoolGrade" }, grades.map(([value, label]) => h("option", { value }, label))),
+      ),
     ),
     error,
     h("button", { type: "submit", class: "btn btn-primary btn-block" }, t("Criar perfil")),
@@ -88,16 +95,20 @@ export async function profilesPage() {
 
   const createSection = h(
     "details",
-    { class: "card create-profile", open: creating },
-    h("summary", {}, creating ? t("Crie o primeiro perfil") : t("+ Novo perfil")),
+    { class: "card create-profile", open: creating || adding },
+    h("summary", {}, creating ? t("Crie o seu perfil") : t("+ Novo perfil")),
     form,
   );
 
   return h(
     "section",
     { class: "page-narrow" },
-    h("h1", {}, creating ? t("Quem vai jogar?") : t("Quem vai jogar agora?")),
-    profiles.length ? list : h("p", { class: "muted" }, t("Cada criança tem seu próprio perfil e seu próprio progresso.")),
+    h("h1", {}, creating ? t("Quem vai jogar?") : adding ? t("Adicionar perfil") : t("Quem vai jogar agora?")),
+    adding
+      ? h("p", { class: "muted" }, t("Alguém da casa também quer jogar? Crie um perfil para cada pessoa: cada uma tem o seu próprio progresso. Menores de 18 anos jogam pelos perfis da conta de um adulto."))
+      : null,
+    profiles.length > 1 ? list : null,
+    creating ? h("p", { class: "muted" }, t("Cada pessoa tem seu próprio perfil e seu próprio progresso.")) : null,
     createSection,
   );
 }

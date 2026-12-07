@@ -56,14 +56,14 @@ public static class EmailTemplates
         title: Tr("Conta criada! 🧭", "Account created! 🧭", "¡Cuenta creada! 🧭"),
         paragraphs:
         [
-            Tr("Agora o progresso das crianças fica salvo na sua conta e dá para jogar em qualquer aparelho.",
-               "Now the children's progress is saved in your account and they can play on any device.",
-               "Ahora el progreso de los niños queda guardado en tu cuenta y se puede jugar en cualquier dispositivo."),
-            Tr("Próximos passos: crie um perfil para cada criança (só o apelido, nada de nome completo) e, se você é professor, crie uma turma e compartilhe o código.",
-               "Next steps: create a profile for each child (just a nickname, no full names) and, if you're a teacher, create a class and share the code.",
-               "Próximos pasos: crea un perfil para cada niño (solo el apodo, nada de nombre completo) y, si eres profesor, crea una clase y comparte el código."),
+            Tr("Agora o seu progresso fica salvo na conta e dá para jogar em qualquer aparelho: celular, tablet ou computador.",
+               "Now your progress is saved in your account and you can play on any device: phone, tablet or computer.",
+               "Ahora tu progreso queda guardado en la cuenta y puedes jugar en cualquier dispositivo: móvil, tableta u ordenador."),
+            Tr("Se mais alguém da casa quiser jogar, crie um perfil para cada pessoa (só o apelido, nada de nome completo). Se você é professor, crie uma turma e compartilhe o código.",
+               "If someone else at home wants to play, create a profile for each person (just a nickname, no full names). If you're a teacher, create a class and share the code.",
+               "Si alguien más en casa quiere jugar, crea un perfil para cada persona (solo el apodo, nada de nombre completo). Si eres profesor, crea una clase y comparte el código."),
         ],
-        button: (Tr("Começar", "Get started", "Empezar"), $"{baseUrl}/jogar#/perfis"),
+        button: (Tr("Jogar agora", "Play now", "Jugar ahora"), $"{baseUrl}/jogar#/"),
         footer: Tr($"Este e-mail foi enviado porque esta conta foi criada no Educa Game. Termos de uso: {baseUrl}/termos · Privacidade: {baseUrl}/privacidade",
                    $"This email was sent because this account was created on Educa Game. Terms of use: {baseUrl}/en/terms · Privacy: {baseUrl}/en/privacy",
                    $"Este correo se envió porque esta cuenta se creó en Educa Game. Términos de uso: {baseUrl}/es/terminos · Privacidad: {baseUrl}/es/privacidad"));

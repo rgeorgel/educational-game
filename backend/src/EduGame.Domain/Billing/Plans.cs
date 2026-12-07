@@ -47,7 +47,7 @@ public static class Plans
         new(MaxProfiles: 3, MaxClassrooms: 20, MaxActiveAssignmentsPerClassroom: 50, CanExport: true, Worksheets: true, WeeklyReport: false, Reinforcement: false),
         MonthlyPriceCents: 1990);
 
-    public static readonly PlanDefinition Family = new(FamilySlug, new("Família", "Family", "Familia"), new("Para pais e responsáveis", "For parents and guardians", "Para madres, padres y tutores"), new("R$ 9,90/mês", "R$9.90/month", "R$ 9,90/mes"), true, 1,
+    public static readonly PlanDefinition Family = new(FamilySlug, new("Família", "Family", "Familia"), new("Para jogar em família", "For the whole family", "Para jugar en familia"), new("R$ 9,90/mês", "R$9.90/month", "R$ 9,90/mes"), true, 1,
         new(MaxProfiles: 8, MaxClassrooms: 1, MaxActiveAssignmentsPerClassroom: 2, CanExport: false, Worksheets: true, WeeklyReport: true, Reinforcement: true),
         MonthlyPriceCents: 990);
 

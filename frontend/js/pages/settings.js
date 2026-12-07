@@ -85,7 +85,7 @@ export function settingsPage() {
   const guest = store.state.me?.isGuest;
   const deleteBtn = h("button", { type: "button", class: "btn btn-danger" }, guest ? t("Apagar o progresso deste aparelho") : t("Apagar minha conta e todos os dados"));
   deleteBtn.addEventListener("click", async () => {
-    if (!confirm(guest ? t("Isso apaga todo o progresso deste convidado. Não dá para desfazer. Continuar?") : t("Isso apaga a conta do responsável e o progresso de TODOS os perfis. Não dá para desfazer. Continuar?"))) return;
+    if (!confirm(guest ? t("Isso apaga todo o progresso deste convidado. Não dá para desfazer. Continuar?") : t("Isso apaga a sua conta e o progresso de TODOS os perfis. Não dá para desfazer. Continuar?"))) return;
     deleteBtn.disabled = true;
     try {
       await api.deleteAccount();
@@ -123,7 +123,7 @@ export function settingsPage() {
       "section",
       { class: "card stack" },
       h("h2", {}, t("Privacidade")),
-      h("p", { class: "muted" }, t("Das crianças, guardamos apenas apelido, avatar, ano escolar (opcional) e o progresso no jogo, e nada disso é compartilhado com terceiros. Turmas só veem os perfis que você escolher.")),
+      h("p", { class: "muted" }, t("De cada perfil, guardamos apenas apelido, avatar, ano escolar (opcional) e o progresso no jogo, e nada disso é compartilhado com terceiros. Turmas só veem os perfis que você escolher.")),
       h(
         "p",
         { class: "small" },

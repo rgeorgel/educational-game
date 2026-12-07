@@ -5,7 +5,7 @@ import { store } from "../store.js";
 import { sitePath, t } from "../i18n.js";
 
 const CONSENT_TEXT =
-  t("Sou maior de idade e responsável pelas crianças que vão jogar. Autorizo o uso dos dados de progresso (apelido e respostas) apenas para o funcionamento do jogo.");
+  t("Tenho 18 anos ou mais. Autorizo o uso dos dados de progresso (apelido e respostas) apenas para o funcionamento do jogo.");
 
 /** Autorização com links para os termos e a política (abrem em outra aba para não perder o formulário). */
 function consentLabel() {
@@ -86,6 +86,15 @@ export async function authPage(initialTab) {
   consent.hidden = true;
   const passwordHint = h("small", { class: "muted", hidden: true }, t("Mínimo de 8 caracteres."));
   const forgotLink = h("a", { href: "#/esqueci", class: "small forgot-link" }, t("Esqueci minha senha"));
+  // Só no cadastro: a conta é de quem joga, então já pedimos o apelido e o avatar do perfil do dono.
+  const profileFields = h(
+    "div",
+    { class: "stack", hidden: true },
+    h("label", { class: "field" }, h("span", {}, t("Como você quer ser chamado?")), h("input", { name: "nickname", maxlength: "20", autocomplete: "nickname", placeholder: t("Ex.: Luna") })),
+    h("small", { class: "muted" }, t("Use um apelido, não o nome completo.")),
+    avatarPicker(avatars),
+  );
+  const minorHint = h("p", { class: "muted small", hidden: true }, t("Tem menos de 18 anos? Jogue sem cadastro em \"Jogar agora\" ou peça a um adulto para criar a conta e um perfil para você."));
 
   const accountForm = h(
     "form",
@@ -99,7 +108,9 @@ export async function authPage(initialTab) {
       passwordHint,
     ),
     forgotLink,
+    profileFields,
     consent,
+    minorHint,
     accountError,
     accountSubmit,
   );
@@ -109,12 +120,17 @@ export async function authPage(initialTab) {
     const data = formData(accountForm);
     accountError.hidden = true;
     if (!data.email || !data.password) return showError(accountError, t("Preencha e-mail e senha."));
-    if (accountMode === "criar" && !data.acceptTerms) return showError(accountError, t("Para criar a conta, marque a autorização."));
+    if (accountMode === "criar" && !data.nickname?.trim()) return showError(accountError, t("Escolha um apelido para começar."));
+    if (accountMode === "criar" && !data.acceptTerms) return showError(accountError, t("Para criar a conta, confirme que tem 18 anos ou mais e aceite os termos."));
     accountSubmit.disabled = true;
     try {
-      const me = accountMode === "criar" ? await api.register(data.email, data.password, true) : await api.login(data.email, data.password);
+      const me =
+        accountMode === "criar"
+          ? await api.register(data.email, data.password, true, data.nickname.trim(), data.avatar)
+          : await api.login(data.email, data.password);
       store.setMe(me);
-      navigate("/perfis");
+      // Com um perfil só, ele já fica escolhido (store.setMe); com vários, o guarda leva a "Quem vai jogar?".
+      navigate("/");
     } catch (err) {
       showError(accountError, errorMessage(err));
     } finally {
@@ -138,9 +154,11 @@ export async function authPage(initialTab) {
     if (!isPlay) {
       accountMode = tab;
       const create = tab === "criar";
-      accountTitle.textContent = create ? t("Criar conta (responsável)") : t("Entrar");
+      accountTitle.textContent = create ? t("Criar conta") : t("Entrar");
       accountSubmit.textContent = create ? t("Criar conta") : t("Entrar");
       consent.hidden = !create;
+      profileFields.hidden = !create;
+      minorHint.hidden = !create;
       passwordHint.hidden = !create;
       forgotLink.hidden = create;
       accountForm.elements.password.autocomplete = create ? "new-password" : "current-password";
@@ -188,7 +206,7 @@ export function saveProgressPage() {
         const data = formData(form);
         error.hidden = true;
         if (!data.email || !data.password) return showError(error, t("Preencha e-mail e senha."));
-        if (!data.acceptTerms) return showError(error, t("Peça para um responsável marcar a autorização."));
+        if (!data.acceptTerms) return showError(error, t("Para salvar, confirme que tem 18 anos ou mais e aceite os termos."));
         submit.disabled = true;
         try {
           store.setMe(await api.saveProgress(data.email, data.password, true));
@@ -200,9 +218,10 @@ export function saveProgressPage() {
         }
       },
     },
-    h("label", { class: "field" }, h("span", {}, t("E-mail do responsável")), h("input", { type: "email", name: "email", autocomplete: "email", required: true })),
+    h("label", { class: "field" }, h("span", {}, t("Seu e-mail")), h("input", { type: "email", name: "email", autocomplete: "email", required: true })),
     h("label", { class: "field" }, h("span", {}, t("Senha")), h("input", { type: "password", name: "password", autocomplete: "new-password", required: true, minlength: "8" }), h("small", { class: "muted" }, t("Mínimo de 8 caracteres."))),
     consentLabel(),
+    h("p", { class: "muted small" }, t("Tem menos de 18 anos? Peça a um adulto para criar a conta e um perfil para você.")),
     error,
     submit,
   );

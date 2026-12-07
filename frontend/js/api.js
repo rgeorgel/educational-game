@@ -96,7 +96,7 @@ const del = (p) => request("DELETE", p);
 
 export const api = {
   me: () => get("/me"),
-  register: (email, password, acceptTerms) => post("/auth/register", { email, password, acceptTerms, origin: originForSignup() }),
+  register: (email, password, acceptTerms, nickname, avatar) => post("/auth/register", { email, password, acceptTerms, nickname, avatar, origin: originForSignup() }),
   login: (email, password) => post("/auth/login", { email, password }),
   startAsGuest: (nickname, avatar) => post("/auth/guest", { nickname, avatar, origin: originForSignup() }),
   saveProgress: (email, password, acceptTerms) => post("/auth/upgrade", { email, password, acceptTerms }),

@@ -17,7 +17,7 @@ function lastActiveText(date) {
   return t("Jogou pela última vez em {data}", { data: dateFmt.format(d) });
 }
 
-/** Cartão com o resumo de um perfil (usado pelo responsável e pelo professor). */
+/** Cartão com o resumo de um perfil (usado em "Acompanhar" e pelo professor). */
 export function profileReportCard(r, extra = null) {
   const accuracy = r.lastSevenDays.problems ? Math.round((r.lastSevenDays.correct / r.lastSevenDays.problems) * 100) : null;
   return h(
@@ -62,7 +62,7 @@ function classroomManager(profileId) {
     return h(
       "p",
       { class: "muted small" },
-      t("Para participar de turmas da escola, um responsável precisa "),
+      t("Para participar de turmas da escola, é preciso "),
       h("a", { href: "#/salvar" }, t("salvar o progresso com uma conta")),
       ".",
     );
@@ -140,11 +140,13 @@ export async function guardianPage() {
   return h(
     "section",
     { class: "page" },
-    h("h1", {}, t("Área do responsável")),
+    h("h1", {}, t("Acompanhar")),
     h(
       "p",
       { class: "muted" },
       t("Acompanhe o progresso de cada perfil. "),
+      h("a", { href: "#/perfis" }, t("Adicionar perfil para outra pessoa da casa.")),
+      " ",
       h("a", { href: "#/turmas" }, t("É professor? Crie e acompanhe suas turmas.")),
       " ",
       h("a", { href: "#/bncc" }, t("Veja o currículo do jogo alinhado à BNCC.")),

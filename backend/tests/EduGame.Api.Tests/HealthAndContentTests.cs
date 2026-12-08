@@ -27,7 +27,7 @@ public class HealthAndContentTests(ApiFactory factory)
         var subjects = await client.GetFromJsonAsync<JsonElement>("/api/subjects");
 
         var slugs = subjects.EnumerateArray().Select(s => s.GetProperty("slug").GetString()).ToList();
-        Assert.Equal(["matematica", "logica"], slugs);
+        Assert.Equal(["matematica", "logica", "dia-a-dia"], slugs);
         foreach (var s in subjects.EnumerateArray())
         {
             var levels = s.GetProperty("levels").EnumerateArray().Select(l => l.GetProperty("slug").GetString());

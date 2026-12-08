@@ -38,7 +38,7 @@ public class GameMenuTests(ApiFactory factory)
         var games = res.GetProperty("games").EnumerateArray().ToList();
         Assert.True(games.Count >= 40);
         Assert.Equal(8, res.GetProperty("problemsPerGame").GetInt32());
-        Assert.Equal(2, res.GetProperty("subjects").GetArrayLength());
+        Assert.Equal(3, res.GetProperty("subjects").GetArrayLength());
 
         var sudoku = games.Single(g => g.GetProperty("slug").GetString() == "sudoku-6x6");
         Assert.Equal("logica", sudoku.GetProperty("subjectSlug").GetString());

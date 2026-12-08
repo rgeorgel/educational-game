@@ -163,7 +163,7 @@ export async function timeAttackPage({ sessionId }) {
       h("p", { class: "skill-tag" }, problem.skill.name),
       h("h1", { id: "prompt", class: "prompt", tabindex: "-1" }, problem.prompt),
       voiceSupported ? h("button", { type: "button", class: "btn btn-ghost btn-small listen-btn", onClick: () => speak(readable(problem)) }, t("🔊 Ouvir")) : null,
-      problem.visual ? h("p", { class: "visual", "aria-label": t("Figura do problema") }, problem.visual) : null,
+      problem.visual ? h("p", { class: problem.visual.includes("\n") ? "visual visual-lines" : "visual", "aria-label": t("Figura do problema") }, problem.visual) : null,
       problem.code ? h("pre", { class: "code-block", "aria-label": t("Programa") }, h("code", {}, problem.code)) : null,
       problem.figure && problem.type !== "fracao-visual" ? h("div", { class: "figure-wrap" }, readOnlyFigure(problem.figure)) : null,
       answerArea,

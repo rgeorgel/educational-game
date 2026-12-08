@@ -171,7 +171,7 @@ public class EngagementFlowTests(ApiFactory factory)
         var report = await client.GetFromJsonAsync<JsonElement>("/api/guardian/report");
         var names = report.EnumerateArray().Select(r => r.GetProperty("nickname").GetString()).ToList();
         Assert.Equal(["Ana", "Beto"], names);
-        Assert.Equal(2, report[0].GetProperty("subjects").GetArrayLength());
+        Assert.Equal(3, report[0].GetProperty("subjects").GetArrayLength());
     }
 
     [Fact]

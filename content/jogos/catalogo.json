@@ -63,6 +63,16 @@
         "en": "Logic",
         "es": "Lógica"
       }
+    },
+    {
+      "slug": "dia-a-dia",
+      "icon": "\uD83D\uDCA1",
+      "order": 3,
+      "name": {
+        "pt": "Matemática do dia a dia",
+        "en": "Everyday Math",
+        "es": "Matemáticas cotidianas"
+      }
     }
   ],
   "games": [
@@ -6855,6 +6865,1185 @@
             "prompt": "Un granjero tiene que cruzar un río con un lobo, una cabra y una col. La barca lleva al granjero y una cosa más. El lobo no puede quedarse solo con la cabra, ni la cabra sola con la col. ¿Cuál es el menor número de cruces (contando idas y vueltas)?",
             "answer": "7",
             "explanation": "Lleva la cabra; vuelve solo; lleva el lobo; vuelve con la cabra; lleva la col; vuelve solo; lleva la cabra: 7 cruces."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "compras-e-troco",
+      "subject": "dia-a-dia",
+      "level": "iniciante",
+      "order": 1,
+      "name": {
+        "pt": "Compras e troco",
+        "en": "Shopping and change",
+        "es": "Compras y cambio"
+      },
+      "description": {
+        "pt": "Total da compra, preço de várias unidades, troco e promoções do tipo \"leve 3, pague 2\".",
+        "en": "Shopping totals, the price of several items, change and \"buy 3, pay for 2\" deals.",
+        "es": "Total de la compra, precio de varias unidades, cambio y ofertas de \"lleva 3, paga 2\"."
+      },
+      "timeAttack": true,
+      "bncc": [
+        {
+          "code": "EF02MA20",
+          "grade": {
+            "pt": "2º ano",
+            "en": "Year 2",
+            "es": "2.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Estabelecer equivalências entre moedas e cédulas em situações do dia a dia.",
+            "en": "Establish equivalences between coins and banknotes in everyday situations.",
+            "es": "Establecer equivalencias entre monedas y billetes en situaciones cotidianas."
+          }
+        },
+        {
+          "code": "EF03MA24",
+          "grade": {
+            "pt": "3º ano",
+            "en": "Year 3",
+            "es": "3.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Resolver problemas de compra, venda e troca comparando valores em reais.",
+            "en": "Solve buying, selling and exchange problems by comparing money values.",
+            "es": "Resolver problemas de compra, venta y cambio comparando valores de dinero."
+          }
+        },
+        {
+          "code": "EF04MA25",
+          "grade": {
+            "pt": "4º ano",
+            "en": "Year 4",
+            "es": "4.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Resolver problemas de compra e venda com troco e desconto.",
+            "en": "Solve buying and selling problems with change and discounts.",
+            "es": "Resolver problemas de compra y venta con cambio y descuento."
+          }
+        }
+      ],
+      "examples": {
+        "pt": [
+          {
+            "type": "numero",
+            "prompt": "Você comprou \uD83E\uDD5B leite por R$ 4 e \uD83C\uDF4C bananas por R$ 9 e pagou com uma nota de R$ 20. Quanto recebeu de troco?",
+            "answer": "7",
+            "explanation": "R$ 4 + R$ 9 = R$ 13; R$ 20 − R$ 13 = R$ 7"
+          },
+          {
+            "type": "numero",
+            "prompt": "Você comprou \uD83E\uDD5B leite por R$ 4 e \uD83E\uDD5A ovos por R$ 10 e pagou com uma nota de R$ 20. Quanto recebeu de troco?",
+            "answer": "6",
+            "explanation": "R$ 4 + R$ 10 = R$ 14; R$ 20 − R$ 14 = R$ 6"
+          },
+          {
+            "type": "numero",
+            "prompt": "Você comprou \uD83C\uDF5A arroz por R$ 7 e \uD83C\uDF5E pão por R$ 3 e pagou com uma nota de R$ 20. Quanto recebeu de troco?",
+            "answer": "10",
+            "explanation": "R$ 7 + R$ 3 = R$ 10; R$ 20 − R$ 10 = R$ 10"
+          }
+        ],
+        "en": [
+          {
+            "type": "numero",
+            "prompt": "You bought \uD83E\uDD5B milk for $4 and \uD83C\uDF4C bananas for $9 and paid with a $20 bill. How much change did you get?",
+            "answer": "7",
+            "explanation": "$4 + $9 = $13; $20 − $13 = $7"
+          },
+          {
+            "type": "numero",
+            "prompt": "You bought \uD83E\uDD5B milk for $4 and \uD83E\uDD5A eggs for $10 and paid with a $20 bill. How much change did you get?",
+            "answer": "6",
+            "explanation": "$4 + $10 = $14; $20 − $14 = $6"
+          },
+          {
+            "type": "numero",
+            "prompt": "You bought \uD83C\uDF5A rice for $7 and \uD83C\uDF5E bread for $3 and paid with a $20 bill. How much change did you get?",
+            "answer": "10",
+            "explanation": "$7 + $3 = $10; $20 − $10 = $10"
+          }
+        ],
+        "es": [
+          {
+            "type": "numero",
+            "prompt": "Compraste \uD83E\uDD5B leche por $4 y \uD83C\uDF4C plátanos por $9 y pagaste con un billete de $20. ¿Cuánto te dieron de cambio?",
+            "answer": "7",
+            "explanation": "$4 + $9 = $13; $20 − $13 = $7"
+          },
+          {
+            "type": "numero",
+            "prompt": "Compraste \uD83E\uDD5B leche por $4 y \uD83E\uDD5A huevos por $10 y pagaste con un billete de $20. ¿Cuánto te dieron de cambio?",
+            "answer": "6",
+            "explanation": "$4 + $10 = $14; $20 − $14 = $6"
+          },
+          {
+            "type": "numero",
+            "prompt": "Compraste \uD83C\uDF5A arroz por $7 y \uD83C\uDF5E pan por $3 y pagaste con un billete de $20. ¿Cuánto te dieron de cambio?",
+            "answer": "10",
+            "explanation": "$7 + $3 = $10; $20 − $10 = $10"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "tabelas-e-graficos",
+      "subject": "dia-a-dia",
+      "level": "iniciante",
+      "order": 2,
+      "name": {
+        "pt": "Tabelas e gráficos",
+        "en": "Tables and charts",
+        "es": "Tablas y gráficos"
+      },
+      "description": {
+        "pt": "Ler gráficos de barras de pesquisas: valores, mais e menos votado, diferença e total.",
+        "en": "Read bar charts from polls: values, most and least votes, differences and totals.",
+        "es": "Leer gráficos de barras de encuestas: valores, el más y el menos votado, diferencia y total."
+      },
+      "timeAttack": true,
+      "bncc": [
+        {
+          "code": "EF02MA22",
+          "grade": {
+            "pt": "2º ano",
+            "en": "Year 2",
+            "es": "2.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Comparar informações de pesquisas apresentadas em tabelas e gráficos de colunas ou barras.",
+            "en": "Compare survey information shown in tables and column or bar charts.",
+            "es": "Comparar información de encuestas presentada en tablas y gráficos de columnas o barras."
+          }
+        },
+        {
+          "code": "EF03MA26",
+          "grade": {
+            "pt": "3º ano",
+            "en": "Year 3",
+            "es": "3.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Resolver problemas com dados apresentados em tabelas e gráficos de barras ou colunas.",
+            "en": "Solve problems with data shown in tables and bar or column charts.",
+            "es": "Resolver problemas con datos presentados en tablas y gráficos de barras o columnas."
+          }
+        },
+        {
+          "code": "EF04MA27",
+          "grade": {
+            "pt": "4º ano",
+            "en": "Year 4",
+            "es": "4.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Analisar dados em tabelas e em gráficos de colunas ou pictóricos.",
+            "en": "Analyze data in tables and in column charts or pictographs.",
+            "es": "Analizar datos en tablas y en gráficos de columnas o pictogramas."
+          }
+        }
+      ],
+      "examples": {
+        "pt": [
+          {
+            "type": "numero",
+            "prompt": "Votação: fruta preferida. Cada \uD83D\uDFE6 é 1 voto. Quantas pessoas votaram ao todo?",
+            "answer": "20",
+            "explanation": "6 + 2 + 5 + 7 = 20",
+            "visual": "\uD83C\uDF4A \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF4C \uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF4E \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF47 \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6"
+          },
+          {
+            "type": "numero",
+            "prompt": "Votação: fruta preferida. Cada \uD83D\uDFE6 é 1 voto. Quantas pessoas votaram ao todo?",
+            "answer": "21",
+            "explanation": "6 + 4 + 3 + 8 = 21",
+            "visual": "\uD83C\uDF4A \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF4C \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF47 \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF53 \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6"
+          },
+          {
+            "type": "numero",
+            "prompt": "Votação: fruta preferida. Cada \uD83D\uDFE6 é 1 voto. Quantas pessoas votaram ao todo?",
+            "answer": "14",
+            "explanation": "4 + 2 + 1 + 7 = 14",
+            "visual": "\uD83C\uDF4E \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF4A \uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF53 \uD83D\uDFE6\n\uD83C\uDF4C \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6"
+          }
+        ],
+        "en": [
+          {
+            "type": "numero",
+            "prompt": "Poll: favorite fruit. Each \uD83D\uDFE6 is 1 vote. How many people voted in total?",
+            "answer": "20",
+            "explanation": "6 + 2 + 5 + 7 = 20",
+            "visual": "\uD83C\uDF4A \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF4C \uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF4E \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF47 \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6"
+          },
+          {
+            "type": "numero",
+            "prompt": "Poll: favorite fruit. Each \uD83D\uDFE6 is 1 vote. How many people voted in total?",
+            "answer": "21",
+            "explanation": "6 + 4 + 3 + 8 = 21",
+            "visual": "\uD83C\uDF4A \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF4C \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF47 \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF53 \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6"
+          },
+          {
+            "type": "numero",
+            "prompt": "Poll: favorite fruit. Each \uD83D\uDFE6 is 1 vote. How many people voted in total?",
+            "answer": "14",
+            "explanation": "4 + 2 + 1 + 7 = 14",
+            "visual": "\uD83C\uDF4E \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF4A \uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF53 \uD83D\uDFE6\n\uD83C\uDF4C \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6"
+          }
+        ],
+        "es": [
+          {
+            "type": "numero",
+            "prompt": "Votación: fruta favorita. Cada \uD83D\uDFE6 es 1 voto. ¿Cuántas personas votaron en total?",
+            "answer": "20",
+            "explanation": "6 + 2 + 5 + 7 = 20",
+            "visual": "\uD83C\uDF4A \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF4C \uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF4E \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF47 \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6"
+          },
+          {
+            "type": "numero",
+            "prompt": "Votación: fruta favorita. Cada \uD83D\uDFE6 es 1 voto. ¿Cuántas personas votaron en total?",
+            "answer": "21",
+            "explanation": "6 + 4 + 3 + 8 = 21",
+            "visual": "\uD83C\uDF4A \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF4C \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF47 \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF53 \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6"
+          },
+          {
+            "type": "numero",
+            "prompt": "Votación: fruta favorita. Cada \uD83D\uDFE6 es 1 voto. ¿Cuántas personas votaron en total?",
+            "answer": "14",
+            "explanation": "4 + 2 + 1 + 7 = 14",
+            "visual": "\uD83C\uDF4E \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF4A \uD83D\uDFE6\uD83D\uDFE6\n\uD83C\uDF53 \uD83D\uDFE6\n\uD83C\uDF4C \uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6\uD83D\uDFE6"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "porcentagem-no-dia-a-dia",
+      "subject": "dia-a-dia",
+      "level": "medio",
+      "order": 3,
+      "name": {
+        "pt": "Porcentagem no dia a dia",
+        "en": "Everyday percentages",
+        "es": "Porcentajes cotidianos"
+      },
+      "description": {
+        "pt": "Taxa de serviço, descontos, porcentagem de cabeça e qual oferta compensa.",
+        "en": "Tips, discounts, mental percentages and which deal is better.",
+        "es": "Propinas, descuentos, porcentajes mentales y qué oferta conviene."
+      },
+      "timeAttack": true,
+      "bncc": [
+        {
+          "code": "EF05MA06",
+          "grade": {
+            "pt": "5º ano",
+            "en": "Year 5",
+            "es": "5.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Associar 10%, 25%, 50%, 75% e 100% a partes de um inteiro e calcular porcentagens.",
+            "en": "Relate 10%, 25%, 50%, 75% and 100% to parts of a whole and calculate percentages.",
+            "es": "Asociar 10 %, 25 %, 50 %, 75 % y 100 % a partes de un entero y calcular porcentajes."
+          }
+        },
+        {
+          "code": "EF06MA13",
+          "grade": {
+            "pt": "6º ano",
+            "en": "Year 6",
+            "es": "6.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Resolver problemas de porcentagem pela ideia de proporcionalidade.",
+            "en": "Solve percentage problems using proportionality.",
+            "es": "Resolver problemas de porcentaje con la idea de proporcionalidad."
+          }
+        },
+        {
+          "code": "EF07MA02",
+          "grade": {
+            "pt": "7º ano",
+            "en": "Year 7",
+            "es": "7.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Resolver problemas de porcentagem com acréscimos e decréscimos.",
+            "en": "Solve percentage problems with increases and decreases.",
+            "es": "Resolver problemas de porcentaje con aumentos y disminuciones."
+          }
+        }
+      ],
+      "examples": {
+        "pt": [
+          {
+            "type": "numero",
+            "prompt": "Um produto de R$ 60 está com 25% de desconto. Por quanto ele sai?",
+            "answer": "45",
+            "explanation": "25% de R$ 60 = R$ 15; R$ 60 − R$ 15 = R$ 45"
+          },
+          {
+            "type": "numero",
+            "prompt": "Quanto é 5% de 60?",
+            "answer": "3",
+            "explanation": "10% = 6; 5% = 6 ÷ 2 = 3"
+          },
+          {
+            "type": "numero",
+            "prompt": "A conta do restaurante deu R$ 170. Com a taxa de serviço de 10%, quanto fica a conta?",
+            "answer": "187",
+            "explanation": "R$ 170 + R$ 17 = R$ 187"
+          }
+        ],
+        "en": [
+          {
+            "type": "numero",
+            "prompt": "A $60 item is 25% off. What is the sale price?",
+            "answer": "45",
+            "explanation": "25% of $60 = $15; $60 − $15 = $45"
+          },
+          {
+            "type": "numero",
+            "prompt": "What is 5% of 60?",
+            "answer": "3",
+            "explanation": "10% = 6; 5% = 6 ÷ 2 = 3"
+          },
+          {
+            "type": "numero",
+            "prompt": "The restaurant bill is $170. With a 10% tip, what is the total?",
+            "answer": "187",
+            "explanation": "$170 + $17 = $187"
+          }
+        ],
+        "es": [
+          {
+            "type": "numero",
+            "prompt": "Un producto de $60 tiene un 25 % de descuento. ¿A cuánto queda?",
+            "answer": "45",
+            "explanation": "25 % de $60 = $15; $60 − $15 = $45"
+          },
+          {
+            "type": "numero",
+            "prompt": "¿Cuánto es el 5 % de 60?",
+            "answer": "3",
+            "explanation": "10 % = 6; 5 % = 6 ÷ 2 = 3"
+          },
+          {
+            "type": "numero",
+            "prompt": "La cuenta del restaurante es de $170. Con la propina del 10 %, ¿cuánto queda la cuenta?",
+            "answer": "187",
+            "explanation": "$170 + $17 = $187"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "media-mediana-moda",
+      "subject": "dia-a-dia",
+      "level": "medio",
+      "order": 4,
+      "name": {
+        "pt": "Média, mediana e moda",
+        "en": "Mean, median and mode",
+        "es": "Media, mediana y moda"
+      },
+      "description": {
+        "pt": "Resumir dados do dia a dia: média, mediana, moda e amplitude.",
+        "en": "Summarize everyday data: mean, median, mode and range.",
+        "es": "Resumir datos cotidianos: media, mediana, moda y rango."
+      },
+      "timeAttack": true,
+      "bncc": [
+        {
+          "code": "EF07MA35",
+          "grade": {
+            "pt": "7º ano",
+            "en": "Year 7",
+            "es": "7.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Calcular a média estatística e entendê-la como indicador de uma pesquisa.",
+            "en": "Calculate the statistical mean and understand it as an indicator of a survey.",
+            "es": "Calcular la media estadística y entenderla como indicador de una encuesta."
+          }
+        },
+        {
+          "code": "EF08MA25",
+          "grade": {
+            "pt": "8º ano",
+            "en": "Year 8",
+            "es": "8.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Obter média, moda e mediana e relacioná-las com a amplitude dos dados.",
+            "en": "Find the mean, mode and median and relate them to the range of the data.",
+            "es": "Obtener media, moda y mediana y relacionarlas con el rango de los datos."
+          }
+        }
+      ],
+      "examples": {
+        "pt": [
+          {
+            "type": "numero",
+            "prompt": "Dados: pessoas na fila do caixa a cada hora. Qual é a mediana?",
+            "answer": "32",
+            "explanation": "Em ordem: 22, 29, 32, 37, 38 → 32",
+            "visual": "32   37   22   29   38"
+          },
+          {
+            "type": "numero",
+            "prompt": "Dados: minutos no trânsito em cada dia. Qual é a média?",
+            "answer": "11",
+            "explanation": "11 + 11 + 10 + 12 + 11 = 55; 55 ÷ 5 = 11",
+            "visual": "11   11   10   12   11"
+          },
+          {
+            "type": "numero",
+            "prompt": "Dados: pessoas na fila do caixa a cada hora. Qual é a mediana?",
+            "answer": "9",
+            "explanation": "Em ordem: 6, 8, 9, 12, 31 → 9",
+            "visual": "12   8   9   31   6"
+          }
+        ],
+        "en": [
+          {
+            "type": "numero",
+            "prompt": "Data: people in line at the checkout each hour. What is the median?",
+            "answer": "32",
+            "explanation": "In order: 22, 29, 32, 37, 38 → 32",
+            "visual": "32   37   22   29   38"
+          },
+          {
+            "type": "numero",
+            "prompt": "Data: minutes in traffic each day. What is the mean (average)?",
+            "answer": "11",
+            "explanation": "11 + 11 + 10 + 12 + 11 = 55; 55 ÷ 5 = 11",
+            "visual": "11   11   10   12   11"
+          },
+          {
+            "type": "numero",
+            "prompt": "Data: people in line at the checkout each hour. What is the median?",
+            "answer": "9",
+            "explanation": "In order: 6, 8, 9, 12, 31 → 9",
+            "visual": "12   8   9   31   6"
+          }
+        ],
+        "es": [
+          {
+            "type": "numero",
+            "prompt": "Datos: personas en la fila de la caja cada hora. ¿Cuál es la mediana?",
+            "answer": "32",
+            "explanation": "En orden: 22, 29, 32, 37, 38 → 32",
+            "visual": "32   37   22   29   38"
+          },
+          {
+            "type": "numero",
+            "prompt": "Datos: minutos en el tráfico cada día. ¿Cuál es la media?",
+            "answer": "11",
+            "explanation": "11 + 11 + 10 + 12 + 11 = 55; 55 ÷ 5 = 11",
+            "visual": "11   11   10   12   11"
+          },
+          {
+            "type": "numero",
+            "prompt": "Datos: personas en la fila de la caja cada hora. ¿Cuál es la mediana?",
+            "answer": "9",
+            "explanation": "En orden: 6, 8, 9, 12, 31 → 9",
+            "visual": "12   8   9   31   6"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "compras-inteligentes",
+      "subject": "dia-a-dia",
+      "level": "avancado",
+      "order": 5,
+      "name": {
+        "pt": "Compras inteligentes",
+        "en": "Smart shopping",
+        "es": "Compras inteligentes"
+      },
+      "description": {
+        "pt": "Preço por unidade e por quilo, combustível da viagem, dividir a conta e desconto à vista.",
+        "en": "Price per unit and per kilogram, fuel for a trip, splitting the bill and paying up front.",
+        "es": "Precio por unidad y por kilo, combustible del viaje, dividir la cuenta y descuento al contado."
+      },
+      "timeAttack": true,
+      "bncc": [
+        {
+          "code": "EF05MA12",
+          "grade": {
+            "pt": "5º ano",
+            "en": "Year 5",
+            "es": "5.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Resolver problemas de proporcionalidade direta entre duas grandezas (quantidade e preço).",
+            "en": "Solve problems of direct proportionality between two quantities (amount and price).",
+            "es": "Resolver problemas de proporcionalidad directa entre dos magnitudes (cantidad y precio)."
+          }
+        },
+        {
+          "code": "EF07MA17",
+          "grade": {
+            "pt": "7º ano",
+            "en": "Year 7",
+            "es": "7.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Resolver problemas de proporcionalidade direta e inversa.",
+            "en": "Solve direct and inverse proportion problems.",
+            "es": "Resolver problemas de proporcionalidad directa e inversa."
+          }
+        },
+        {
+          "code": "EF08MA04",
+          "grade": {
+            "pt": "8º ano",
+            "en": "Year 8",
+            "es": "8.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Resolver problemas com cálculo de porcentagens.",
+            "en": "Solve problems involving percentage calculations.",
+            "es": "Resolver problemas con cálculo de porcentajes."
+          }
+        }
+      ],
+      "examples": {
+        "pt": [
+          {
+            "type": "numero",
+            "prompt": "Um carro faz 10 km por litro. Numa viagem de 180 km, com o combustível a R$ 5 o litro, quanto se gasta?",
+            "answer": "90",
+            "explanation": "180 ÷ 10 = 18 L; 18 × R$ 5 = R$ 90"
+          },
+          {
+            "type": "numero",
+            "prompt": "Um pacote de 200 g de café custa R$ 4. Quanto custa o quilo (1 kg = 1000 g)?",
+            "answer": "20",
+            "explanation": "R$ 4 × 5 = R$ 20"
+          },
+          {
+            "type": "numero",
+            "prompt": "Um pacote de 200 g de café custa R$ 9,60. Quanto custa o quilo (1 kg = 1000 g)?",
+            "answer": "48",
+            "explanation": "R$ 9,60 × 5 = R$ 48"
+          }
+        ],
+        "en": [
+          {
+            "type": "numero",
+            "prompt": "A car gets 10 km per liter. On a 180 km trip, with fuel at $5 a liter, how much does the fuel cost?",
+            "answer": "90",
+            "explanation": "180 ÷ 10 = 18 L; 18 × $5 = $90"
+          },
+          {
+            "type": "numero",
+            "prompt": "A 200 g pack of coffee costs $4. How much is it per kilogram (1 kg = 1000 g)?",
+            "answer": "20",
+            "explanation": "$4 × 5 = $20"
+          },
+          {
+            "type": "numero",
+            "prompt": "A 200 g pack of coffee costs $9.60. How much is it per kilogram (1 kg = 1000 g)?",
+            "answer": "48",
+            "explanation": "$9.60 × 5 = $48"
+          }
+        ],
+        "es": [
+          {
+            "type": "numero",
+            "prompt": "Un coche hace 10 km por litro. En un viaje de 180 km, con el combustible a $5 el litro, ¿cuánto se gasta?",
+            "answer": "90",
+            "explanation": "180 ÷ 10 = 18 L; 18 × $5 = $90"
+          },
+          {
+            "type": "numero",
+            "prompt": "Un paquete de 200 g de café cuesta $4. ¿Cuánto cuesta el kilo (1 kg = 1000 g)?",
+            "answer": "20",
+            "explanation": "$4 × 5 = $20"
+          },
+          {
+            "type": "numero",
+            "prompt": "Un paquete de 200 g de café cuesta $9,60. ¿Cuánto cuesta el kilo (1 kg = 1000 g)?",
+            "answer": "48",
+            "explanation": "$9,60 × 5 = $48"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "probabilidade",
+      "subject": "dia-a-dia",
+      "level": "avancado",
+      "order": 6,
+      "name": {
+        "pt": "Probabilidade",
+        "en": "Probability",
+        "es": "Probabilidad"
+      },
+      "description": {
+        "pt": "Dados, moedas, sorteios e previsão do tempo: a chance de cada resultado.",
+        "en": "Dice, coins, raffles and weather forecasts: the chance of each outcome.",
+        "es": "Dados, monedas, sorteos y pronóstico del tiempo: la probabilidad de cada resultado."
+      },
+      "timeAttack": true,
+      "bncc": [
+        {
+          "code": "EF05MA22",
+          "grade": {
+            "pt": "5º ano",
+            "en": "Year 5",
+            "es": "5.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Listar os resultados possíveis de um experimento aleatório e ver se são igualmente prováveis.",
+            "en": "List the possible outcomes of a random experiment and check whether they are equally likely.",
+            "es": "Enumerar los resultados posibles de un experimento aleatorio y ver si son igualmente probables."
+          }
+        },
+        {
+          "code": "EF05MA23",
+          "grade": {
+            "pt": "5º ano",
+            "en": "Year 5",
+            "es": "5.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Determinar a probabilidade de um resultado quando todos são igualmente prováveis.",
+            "en": "Find the probability of an outcome when all outcomes are equally likely.",
+            "es": "Determinar la probabilidad de un resultado cuando todos son igualmente probables."
+          }
+        },
+        {
+          "code": "EF06MA30",
+          "grade": {
+            "pt": "6º ano",
+            "en": "Year 6",
+            "es": "6.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Calcular a probabilidade de um evento como fração, decimal ou porcentagem.",
+            "en": "Calculate the probability of an event as a fraction, decimal or percentage.",
+            "es": "Calcular la probabilidad de un evento como fracción, decimal o porcentaje."
+          }
+        },
+        {
+          "code": "EF08MA22",
+          "grade": {
+            "pt": "8º ano",
+            "en": "Year 8",
+            "es": "8.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Calcular probabilidades sabendo que a soma das probabilidades de todos os resultados é 1.",
+            "en": "Calculate probabilities knowing that the probabilities of all outcomes add up to 1.",
+            "es": "Calcular probabilidades sabiendo que la suma de las probabilidades de todos los resultados es 1."
+          }
+        }
+      ],
+      "examples": {
+        "pt": [
+          {
+            "type": "multipla-escolha",
+            "prompt": "Você tira uma bola do saco sem olhar. Qual é a probabilidade de ela ser verde?",
+            "answer": "3/14",
+            "explanation": "3 bolas \uD83D\uDFE2 em 14: 3/14",
+            "visual": "\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDFE2\uD83D\uDFE2\uD83D\uDFE2",
+            "choices": [
+              "1/14",
+              "3/11",
+              "11/14",
+              "3/14"
+            ]
+          },
+          {
+            "type": "multipla-escolha",
+            "prompt": "Você tira uma bola do saco sem olhar. Qual é a probabilidade de ela ser verde?",
+            "answer": "1/11",
+            "explanation": "1 bolas \uD83D\uDFE2 em 11: 1/11",
+            "visual": "\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDFE2",
+            "choices": [
+              "1/11",
+              "1/10",
+              "1/2",
+              "10/11"
+            ]
+          },
+          {
+            "type": "multipla-escolha",
+            "prompt": "Jogando duas moedas, qual é a probabilidade de sair duas caras?",
+            "answer": "1/4",
+            "explanation": "1 de 4 resultados: 1/4",
+            "visual": "\uD83E\uDE99\uD83E\uDE99",
+            "choices": [
+              "1/3",
+              "1/4",
+              "1/2",
+              "3/4"
+            ]
+          }
+        ],
+        "en": [
+          {
+            "type": "multipla-escolha",
+            "prompt": "You draw one ball from the bag without looking. What is the probability that it is green?",
+            "answer": "3/14",
+            "explanation": "3 \uD83D\uDFE2 balls out of 14: 3/14",
+            "visual": "\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDFE2\uD83D\uDFE2\uD83D\uDFE2",
+            "choices": [
+              "1/14",
+              "3/11",
+              "11/14",
+              "3/14"
+            ]
+          },
+          {
+            "type": "multipla-escolha",
+            "prompt": "You draw one ball from the bag without looking. What is the probability that it is green?",
+            "answer": "1/11",
+            "explanation": "1 \uD83D\uDFE2 balls out of 11: 1/11",
+            "visual": "\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDFE2",
+            "choices": [
+              "1/11",
+              "1/10",
+              "1/2",
+              "10/11"
+            ]
+          },
+          {
+            "type": "multipla-escolha",
+            "prompt": "Tossing two coins, what is the probability of getting two heads?",
+            "answer": "1/4",
+            "explanation": "1 of 4 outcomes: 1/4",
+            "visual": "\uD83E\uDE99\uD83E\uDE99",
+            "choices": [
+              "1/3",
+              "1/4",
+              "1/2",
+              "3/4"
+            ]
+          }
+        ],
+        "es": [
+          {
+            "type": "multipla-escolha",
+            "prompt": "Sacas una bola de la bolsa sin mirar. ¿Cuál es la probabilidad de que sea verde?",
+            "answer": "3/14",
+            "explanation": "3 bolas \uD83D\uDFE2 de 14: 3/14",
+            "visual": "\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDFE2\uD83D\uDFE2\uD83D\uDFE2",
+            "choices": [
+              "1/14",
+              "3/11",
+              "11/14",
+              "3/14"
+            ]
+          },
+          {
+            "type": "multipla-escolha",
+            "prompt": "Sacas una bola de la bolsa sin mirar. ¿Cuál es la probabilidad de que sea verde?",
+            "answer": "1/11",
+            "explanation": "1 bolas \uD83D\uDFE2 de 11: 1/11",
+            "visual": "\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD34\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDD35\uD83D\uDFE2",
+            "choices": [
+              "1/11",
+              "1/10",
+              "1/2",
+              "10/11"
+            ]
+          },
+          {
+            "type": "multipla-escolha",
+            "prompt": "Al lanzar dos monedas, ¿cuál es la probabilidad de obtener dos caras?",
+            "answer": "1/4",
+            "explanation": "1 de 4 resultados: 1/4",
+            "visual": "\uD83E\uDE99\uD83E\uDE99",
+            "choices": [
+              "1/3",
+              "1/4",
+              "1/2",
+              "3/4"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "financas-pessoais",
+      "subject": "dia-a-dia",
+      "level": "expert",
+      "order": 7,
+      "name": {
+        "pt": "Finanças pessoais",
+        "en": "Personal finance",
+        "es": "Finanzas personales"
+      },
+      "description": {
+        "pt": "Juros do parcelado, inflação, regra dos 72, orçamento, dívida do cartão e reserva de emergência.",
+        "en": "Interest in installments, inflation, the rule of 72, budgeting, credit card debt and emergency funds.",
+        "es": "Intereses en cuotas, inflación, regla del 72, presupuesto, deuda de la tarjeta y fondo de emergencia."
+      },
+      "timeAttack": true,
+      "bncc": [
+        {
+          "code": "EF09MA05",
+          "grade": {
+            "pt": "9º ano",
+            "en": "Year 9",
+            "es": "9.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Resolver problemas de porcentagens sucessivas e taxas, no contexto da educação financeira.",
+            "en": "Solve problems with successive percentages and rates, in a financial education context.",
+            "es": "Resolver problemas de porcentajes sucesivos y tasas, en el contexto de la educación financiera."
+          }
+        },
+        {
+          "code": "EM13MAT104",
+          "grade": {
+            "pt": "Ensino Médio",
+            "en": "High school",
+            "es": "Educación secundaria superior"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Interpretar taxas e índices de natureza socioeconômica, como a inflação.",
+            "en": "Interpret socioeconomic rates and indices, such as inflation.",
+            "es": "Interpretar tasas e índices socioeconómicos, como la inflación."
+          }
+        },
+        {
+          "code": "EM13MAT203",
+          "grade": {
+            "pt": "Ensino Médio",
+            "en": "High school",
+            "es": "Educación secundaria superior"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Usar a matemática para planejar e analisar o orçamento pessoal e simular juros.",
+            "en": "Use math to plan and analyze a personal budget and simulate interest.",
+            "es": "Usar las matemáticas para planificar y analizar el presupuesto personal y simular intereses."
+          }
+        },
+        {
+          "code": "EM13MAT303",
+          "grade": {
+            "pt": "Ensino Médio",
+            "en": "High school",
+            "es": "Educación secundaria superior"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Comparar situações de juros simples e juros compostos.",
+            "en": "Compare situations of simple and compound interest.",
+            "es": "Comparar situaciones de interés simple e interés compuesto."
+          }
+        }
+      ],
+      "examples": {
+        "pt": [
+          {
+            "type": "numero",
+            "prompt": "Uma TV custa R$ 3000 à vista ou 10× de R$ 330 no cartão. Quantos por cento a mais você paga no parcelado?",
+            "answer": "10",
+            "explanation": "R$ 300 ÷ R$ 3000 = 0,1 = 10%"
+          },
+          {
+            "type": "numero",
+            "prompt": "Uma TV custa R$ 1800 à vista ou 10× de R$ 234 no cartão. Quantos por cento a mais você paga no parcelado?",
+            "answer": "30",
+            "explanation": "R$ 540 ÷ R$ 1800 = 0,3 = 30%"
+          },
+          {
+            "type": "numero",
+            "prompt": "Uma TV custa R$ 500 à vista ou 5× de R$ 130 no cartão. Quantos por cento a mais você paga no parcelado?",
+            "answer": "30",
+            "explanation": "R$ 150 ÷ R$ 500 = 0,3 = 30%"
+          }
+        ],
+        "en": [
+          {
+            "type": "numero",
+            "prompt": "A TV costs $3000 paid up front, or 10 payments of $330 on a card. What percent more do you pay in installments?",
+            "answer": "10",
+            "explanation": "$300 ÷ $3000 = 0.1 = 10%"
+          },
+          {
+            "type": "numero",
+            "prompt": "A TV costs $1800 paid up front, or 10 payments of $234 on a card. What percent more do you pay in installments?",
+            "answer": "30",
+            "explanation": "$540 ÷ $1800 = 0.3 = 30%"
+          },
+          {
+            "type": "numero",
+            "prompt": "A TV costs $500 paid up front, or 5 payments of $130 on a card. What percent more do you pay in installments?",
+            "answer": "30",
+            "explanation": "$150 ÷ $500 = 0.3 = 30%"
+          }
+        ],
+        "es": [
+          {
+            "type": "numero",
+            "prompt": "Un televisor cuesta $3000 al contado o 10 cuotas de $330 con tarjeta. ¿Qué porcentaje de más pagas en cuotas?",
+            "answer": "10",
+            "explanation": "$300 ÷ $3000 = 0,1 = 10 %"
+          },
+          {
+            "type": "numero",
+            "prompt": "Un televisor cuesta $1800 al contado o 10 cuotas de $234 con tarjeta. ¿Qué porcentaje de más pagas en cuotas?",
+            "answer": "30",
+            "explanation": "$540 ÷ $1800 = 0,3 = 30 %"
+          },
+          {
+            "type": "numero",
+            "prompt": "Un televisor cuesta $500 al contado o 5 cuotas de $130 con tarjeta. ¿Qué porcentaje de más pagas en cuotas?",
+            "answer": "30",
+            "explanation": "$150 ÷ $500 = 0,3 = 30 %"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "probabilidade-combinada",
+      "subject": "dia-a-dia",
+      "level": "expert",
+      "order": 8,
+      "name": {
+        "pt": "Probabilidade combinada",
+        "en": "Combined probability",
+        "es": "Probabilidad combinada"
+      },
+      "description": {
+        "pt": "Eventos independentes, \"pelo menos um\", sorteios sem reposição e valor esperado.",
+        "en": "Independent events, \"at least one\", draws without replacement and expected value.",
+        "es": "Eventos independientes, \"al menos uno\", extracciones sin reposición y valor esperado."
+      },
+      "timeAttack": true,
+      "bncc": [
+        {
+          "code": "EF09MA20",
+          "grade": {
+            "pt": "9º ano",
+            "en": "Year 9",
+            "es": "9.º año"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Reconhecer eventos independentes e dependentes e calcular a probabilidade de ocorrerem.",
+            "en": "Recognize independent and dependent events and calculate their probability.",
+            "es": "Reconocer eventos independientes y dependientes y calcular su probabilidad."
+          }
+        },
+        {
+          "code": "EM13MAT311",
+          "grade": {
+            "pt": "Ensino Médio",
+            "en": "High school",
+            "es": "Educación secundaria superior"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Descrever o espaço amostral de experimentos aleatórios e calcular probabilidades.",
+            "en": "Describe the sample space of random experiments and calculate probabilities.",
+            "es": "Describir el espacio muestral de experimentos aleatorios y calcular probabilidades."
+          }
+        },
+        {
+          "code": "EM13MAT312",
+          "grade": {
+            "pt": "Ensino Médio",
+            "en": "High school",
+            "es": "Educación secundaria superior"
+          },
+          "component": {
+            "pt": "Matemática",
+            "en": "Math",
+            "es": "Matemáticas"
+          },
+          "summary": {
+            "pt": "Resolver problemas de probabilidade em experimentos aleatórios sucessivos.",
+            "en": "Solve probability problems in successive random experiments.",
+            "es": "Resolver problemas de probabilidad en experimentos aleatorios sucesivos."
+          }
+        }
+      ],
+      "examples": {
+        "pt": [
+          {
+            "type": "numero",
+            "prompt": "A chance de chover no sábado é de 10% e no domingo é de 30%, e um dia não depende do outro. Qual é a chance de não chover em nenhum dos dois dias, em %?",
+            "answer": "63",
+            "explanation": "0,9 × 0,7 = 0,63 = 63%"
+          },
+          {
+            "type": "numero",
+            "prompt": "A chance de chover no sábado é de 80% e no domingo é de 70%, e um dia não depende do outro. Qual é a chance de não chover em nenhum dos dois dias, em %?",
+            "answer": "6",
+            "explanation": "0,2 × 0,3 = 0,06 = 6%"
+          },
+          {
+            "type": "numero",
+            "prompt": "Num jogo, a chance de acertar cada arremesso é de 50%, e um arremesso não influencia o outro. Arremessando 2 vezes, qual é a chance de acertar pelo menos um, em %?",
+            "answer": "75",
+            "explanation": "0,5² = 0,25; 1 − 0,25 = 0,75 = 75%"
+          }
+        ],
+        "en": [
+          {
+            "type": "numero",
+            "prompt": "There is a 10% chance of rain on Saturday and a 30% chance on Sunday, and one day doesn't affect the other. What is the chance it rains on neither day, as a percentage?",
+            "answer": "63",
+            "explanation": "0.9 × 0.7 = 0.63 = 63%"
+          },
+          {
+            "type": "numero",
+            "prompt": "There is a 80% chance of rain on Saturday and a 70% chance on Sunday, and one day doesn't affect the other. What is the chance it rains on neither day, as a percentage?",
+            "answer": "6",
+            "explanation": "0.2 × 0.3 = 0.06 = 6%"
+          },
+          {
+            "type": "numero",
+            "prompt": "In a game, each shot has a 50% chance of going in, and shots don't affect each other. Taking 2 shots, what is the chance of making at least one, as a percentage?",
+            "answer": "75",
+            "explanation": "0.5² = 0.25; 1 − 0.25 = 0.75 = 75%"
+          }
+        ],
+        "es": [
+          {
+            "type": "numero",
+            "prompt": "La probabilidad de lluvia el sábado es del 10 % y el domingo del 30 %, y un día no depende del otro. ¿Cuál es la probabilidad de que no llueva ninguno de los dos días, en %?",
+            "answer": "63",
+            "explanation": "0,9 × 0,7 = 0,63 = 63 %"
+          },
+          {
+            "type": "numero",
+            "prompt": "La probabilidad de lluvia el sábado es del 80 % y el domingo del 70 %, y un día no depende del otro. ¿Cuál es la probabilidad de que no llueva ninguno de los dos días, en %?",
+            "answer": "6",
+            "explanation": "0,2 × 0,3 = 0,06 = 6 %"
+          },
+          {
+            "type": "numero",
+            "prompt": "En un juego, la probabilidad de acertar cada tiro es del 50 %, y un tiro no influye en el otro. Tirando 2 veces, ¿cuál es la probabilidad de acertar al menos uno, en %?",
+            "answer": "75",
+            "explanation": "0,5² = 0,25; 1 − 0,25 = 0,75 = 75 %"
           }
         ]
       }

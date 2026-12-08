@@ -35,6 +35,8 @@ body.game {
   --math-2: #8b5cf6;
   --logic-1: #10b981;
   --logic-2: #0ea5c6;
+  --life-1: #ea580c;
+  --life-2: #db2777;
 
   --radius: 16px;
   --radius-lg: 24px;
@@ -322,6 +324,10 @@ body.game .subject-card[data-subject="logica"] .subject-head {
   background: linear-gradient(135deg, var(--logic-1), var(--logic-2));
 }
 
+body.game .subject-card[data-subject="dia-a-dia"] .subject-head {
+  background: linear-gradient(135deg, var(--life-1), var(--life-2));
+}
+
 body.game .subject-head h2 {
   font-size: 1.6rem;
   font-weight: 900;
@@ -380,6 +386,10 @@ body.game .map-hero {
 
 body.game .map-hero[data-subject="logica"] {
   background: linear-gradient(135deg, var(--logic-1), var(--logic-2));
+}
+
+body.game .map-hero[data-subject="dia-a-dia"] {
+  background: linear-gradient(135deg, var(--life-1), var(--life-2));
 }
 
 body.game .map-hero h1 {
@@ -946,6 +956,10 @@ body.game .game-art {
 
 body.game .game-card[data-subject="logica"] .game-art {
   background: linear-gradient(135deg, var(--logic-1), var(--logic-2));
+}
+
+body.game .game-card[data-subject="dia-a-dia"] .game-art {
+  background: linear-gradient(135deg, var(--life-1), var(--life-2));
 }
 
 body.game .game-card:hover:not(:disabled) .game-icon {

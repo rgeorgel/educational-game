@@ -52,6 +52,15 @@ const GAME_ICONS = {
   "cavaleiros-mentirosos": "🛡️",
   "pensamento-computacional": "💻",
   "desafios-olimpicos": "🏅",
+  // Matemática do dia a dia
+  "compras-e-troco": "🧺",
+  "tabelas-e-graficos": "📊",
+  "porcentagem-no-dia-a-dia": "🏷️",
+  "media-mediana-moda": "📈",
+  "compras-inteligentes": "🥫",
+  probabilidade: "🪙",
+  "financas-pessoais": "🐷",
+  "probabilidade-combinada": "🌦️",
 };
 
 export function gameIcon(slug, fallback = "🎮") {

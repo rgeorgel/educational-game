@@ -335,7 +335,20 @@ h1:focus {
   padding: var(--space-1);
   border-radius: 999px;
   background: var(--surface-2);
-  max-width: 420px;
+  max-width: 480px;
+}
+
+.subject-tabs .tab {
+  flex: auto;
+  padding: 0 var(--space-3);
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .subject-tabs .tab {
+    padding: 0 var(--space-2);
+    font-size: 0.875rem;
+  }
 }
 
 .region {
@@ -512,6 +525,14 @@ body.is-playing .app-header {
   text-align: center;
   word-spacing: 0.6em;
   white-space: pre-wrap;
+}
+
+/* Várias linhas (gráfico de barras, igualdades): bloco centralizado, linhas alinhadas à esquerda. */
+.visual-lines {
+  display: table;
+  margin-inline: auto;
+  text-align: left;
+  font-size: clamp(1.4rem, 6vw, 2rem);
 }
 
 .hints {
@@ -1161,7 +1182,7 @@ details.level-section[open] {
 .ws-problems li { break-inside: avoid; }
 .ws-problems p { margin: 2px 0; }
 .ws-prompt { font-weight: 600; }
-.ws-visual { font-size: 1.3rem; letter-spacing: 0.1em; }
+.ws-visual { font-size: 1.3rem; letter-spacing: 0.1em; white-space: pre-wrap; }
 .ws-code { background: #f4f4f4; padding: 8px; border-radius: 6px; font-size: 0.85rem; white-space: pre-wrap; }
 .ws-options { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .ws-line { color: #444; }
@@ -1393,6 +1414,10 @@ details.level-section[open] {
 
 .game-card[data-subject="logica"] .game-art {
   background: linear-gradient(135deg, #10b981, #0ea5c6);
+}
+
+.game-card[data-subject="dia-a-dia"] .game-art {
+  background: linear-gradient(135deg, #ea580c, #db2777);
 }
 
 .game-icon {

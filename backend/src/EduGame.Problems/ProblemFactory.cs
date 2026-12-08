@@ -1,3 +1,4 @@
+using EduGame.Problems.EverydaySkills;
 using EduGame.Problems.LogicSkills;
 using EduGame.Problems.MathSkills;
 
@@ -62,6 +63,16 @@ public sealed class ProblemFactory
         new TruthTableGenerator(),
         new KnightsKnavesGenerator(),
         new ComputationalThinkingGenerator(),
+
+        // Matemática do dia a dia
+        new ShoppingGenerator(),
+        new ChartGenerator(),
+        new EverydayPercentGenerator(),
+        new StatisticsGenerator(),
+        new SmartShoppingGenerator(),
+        new ProbabilityGenerator(),
+        new PersonalFinanceGenerator(),
+        new CombinedProbabilityGenerator(),
     ]);
 
     public IReadOnlyCollection<IProblemGenerator> Generators => _byKey.Values;

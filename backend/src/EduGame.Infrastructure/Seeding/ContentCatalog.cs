@@ -208,5 +208,49 @@ public static class ContentCatalog
                     new("grande-desafio-logica-expert", new("Grande Desafio", "Big Challenge", "Gran Desafío"), ["tabelas-verdade", "cavaleiros-mentirosos", "pensamento-computacional", "desafios-olimpicos"], 12),
                 ]),
             ]),
+
+        // Matemática aplicada à vida adulta: dinheiro (compras, porcentagens, finanças) e dados (gráficos, estatística, probabilidade).
+        new("dia-a-dia", new("Matemática do dia a dia", "Everyday Math", "Matemáticas cotidianas"), "💡", 3,
+            Skills:
+            [
+                new("compras-e-troco", new("Compras e troco", "Shopping and change", "Compras y cambio"), new("Total da compra, preço de várias unidades, troco e promoções do tipo \"leve 3, pague 2\".", "Shopping totals, the price of several items, change and \"buy 3, pay for 2\" deals.", "Total de la compra, precio de varias unidades, cambio y ofertas de \"lleva 3, paga 2\"."), "iniciante"),
+                new("tabelas-e-graficos", new("Tabelas e gráficos", "Tables and charts", "Tablas y gráficos"), new("Ler gráficos de barras de pesquisas: valores, mais e menos votado, diferença e total.", "Read bar charts from polls: values, most and least votes, differences and totals.", "Leer gráficos de barras de encuestas: valores, el más y el menos votado, diferencia y total."), "iniciante"),
+
+                new("porcentagem-no-dia-a-dia", new("Porcentagem no dia a dia", "Everyday percentages", "Porcentajes cotidianos"), new("Taxa de serviço, descontos, porcentagem de cabeça e qual oferta compensa.", "Tips, discounts, mental percentages and which deal is better.", "Propinas, descuentos, porcentajes mentales y qué oferta conviene."), "medio"),
+                new("media-mediana-moda", new("Média, mediana e moda", "Mean, median and mode", "Media, mediana y moda"), new("Resumir dados do dia a dia: média, mediana, moda e amplitude.", "Summarize everyday data: mean, median, mode and range.", "Resumir datos cotidianos: media, mediana, moda y rango."), "medio"),
+
+                new("compras-inteligentes", new("Compras inteligentes", "Smart shopping", "Compras inteligentes"), new("Preço por unidade e por quilo, combustível da viagem, dividir a conta e desconto à vista.", "Price per unit and per kilogram, fuel for a trip, splitting the bill and paying up front.", "Precio por unidad y por kilo, combustible del viaje, dividir la cuenta y descuento al contado."), "avancado"),
+                new("probabilidade", new("Probabilidade", "Probability", "Probabilidad"), new("Dados, moedas, sorteios e previsão do tempo: a chance de cada resultado.", "Dice, coins, raffles and weather forecasts: the chance of each outcome.", "Dados, monedas, sorteos y pronóstico del tiempo: la probabilidad de cada resultado."), "avancado"),
+
+                new("financas-pessoais", new("Finanças pessoais", "Personal finance", "Finanzas personales"), new("Juros do parcelado, inflação, regra dos 72, orçamento, dívida do cartão e reserva de emergência.", "Interest in installments, inflation, the rule of 72, budgeting, credit card debt and emergency funds.", "Intereses en cuotas, inflación, regla del 72, presupuesto, deuda de la tarjeta y fondo de emergencia."), "expert"),
+                new("probabilidade-combinada", new("Probabilidade combinada", "Combined probability", "Probabilidad combinada"), new("Eventos independentes, \"pelo menos um\", sorteios sem reposição e valor esperado.", "Independent events, \"at least one\", draws without replacement and expected value.", "Eventos independientes, \"al menos uno\", extracciones sin reposición y valor esperado."), "expert"),
+            ],
+            Regions:
+            [
+                new("mercado-do-bairro", new("Mercado do Bairro", "Corner Market", "Mercado del Barrio"), new("Compras, troco e as primeiras pesquisas em gráfico.", "Shopping, change and your first poll charts.", "Compras, cambio y las primeras encuestas en gráficos."), "🛒", "iniciante",
+                [
+                    new("compras-e-troco", new("Compras e troco", "Shopping and change", "Compras y cambio"), ["compras-e-troco"]),
+                    new("tabelas-e-graficos", new("Tabelas e gráficos", "Tables and charts", "Tablas y gráficos"), ["tabelas-e-graficos"]),
+                    new("desafio-do-mercado-do-bairro", new("Desafio do Mercado", "Market Challenge", "Desafío del Mercado"), ["compras-e-troco", "tabelas-e-graficos"], 10),
+                ]),
+                new("rua-das-ofertas", new("Rua das Ofertas", "Bargain Street", "Calle de las Ofertas"), new("Descontos, gorjetas e o que os números de uma pesquisa dizem.", "Discounts, tips and what the numbers in a survey say.", "Descuentos, propinas y lo que dicen los números de una encuesta."), "🏷️", "medio",
+                [
+                    new("porcentagem", new("Porcentagem no dia a dia", "Everyday percentages", "Porcentajes cotidianos"), ["porcentagem-no-dia-a-dia"]),
+                    new("media-mediana-moda", new("Média, mediana e moda", "Mean, median and mode", "Media, mediana y moda"), ["media-mediana-moda"]),
+                    new("desafio-da-rua", new("Desafio da Rua", "Street Challenge", "Desafío de la Calle"), ["porcentagem-no-dia-a-dia", "media-mediana-moda"], 10),
+                ]),
+                new("praca-das-escolhas", new("Praça das Escolhas", "Choice Square", "Plaza de las Decisiones"), new("Qual compra compensa e qual é a chance de dar certo.", "Which purchase pays off and what the odds are.", "Qué compra conviene y qué probabilidad hay de acertar."), "🛍️", "avancado",
+                [
+                    new("compras-inteligentes", new("Compras inteligentes", "Smart shopping", "Compras inteligentes"), ["compras-inteligentes"]),
+                    new("probabilidade", new("Probabilidade", "Probability", "Probabilidad"), ["probabilidade"]),
+                    new("desafio-da-praca", new("Desafio da Praça", "Square Challenge", "Desafío de la Plaza"), ["compras-inteligentes", "probabilidade"], 10),
+                ]),
+                new("banco-do-futuro", new("Banco do Futuro", "Future Bank", "Banco del Futuro"), new("Juros, inflação, orçamento e chances combinadas.", "Interest, inflation, budgets and combined odds.", "Intereses, inflación, presupuesto y probabilidades combinadas."), "🏦", "expert",
+                [
+                    new("financas-pessoais", new("Finanças pessoais", "Personal finance", "Finanzas personales"), ["financas-pessoais"]),
+                    new("probabilidade-combinada", new("Probabilidade combinada", "Combined probability", "Probabilidad combinada"), ["probabilidade-combinada"]),
+                    new("desafio-do-banco", new("Desafio do Banco", "Bank Challenge", "Desafío del Banco"), ["financas-pessoais", "probabilidade-combinada"], 10),
+                ]),
+            ]),
     ];
 }

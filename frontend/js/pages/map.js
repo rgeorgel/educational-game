@@ -5,6 +5,9 @@ import { store } from "../store.js";
 import { levelProgress, startAndPlay } from "./shared.js";
 import { t, tn } from "../i18n.js";
 
+/** Nome curto da trilha nas abas (o nome completo não cabe com três abas no celular). */
+const tabName = (s) => (s.slug === "dia-a-dia" ? t("Dia a dia") : s.name);
+
 export async function mapPage({ subject }) {
   const profile = store.profile;
   const [subjects, map] = await Promise.all([api.subjects(), api.map(profile.id, subject)]);
@@ -16,7 +19,7 @@ export async function mapPage({ subject }) {
     "nav",
     { class: "subject-tabs", "aria-label": t("Trilhas") },
     subjects.map((s) =>
-      h("a", { href: `#/mapa/${s.slug}`, class: `tab${s.slug === subject ? " active" : ""}`, "aria-current": s.slug === subject ? "page" : null }, `${s.icon} ${s.name}`),
+      h("a", { href: `#/mapa/${s.slug}`, class: `tab${s.slug === subject ? " active" : ""}`, "aria-current": s.slug === subject ? "page" : null, title: s.name }, `${s.icon} ${tabName(s)}`),
     ),
   );
 

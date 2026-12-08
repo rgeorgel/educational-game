@@ -8,6 +8,8 @@ namespace EduGame.Infrastructure.Seeding;
 /// - Matemática: habilidades do Ensino Fundamental (EF01MA…EF09MA) e algumas do Ensino Médio (EM13MAT…).
 /// - Lógica: parte é coberta pela própria Matemática (sequências, igualdade, fluxogramas) e parte pelo
 ///   complemento de Computação da BNCC (Resolução CNE/CEB nº 1/2022), eixo Pensamento Computacional (EF0xCO…).
+/// - Matemática do dia a dia: unidades Probabilidade e Estatística e Grandezas e Medidas (dinheiro), e a
+///   educação financeira do Ensino Médio (EM13MAT104, EM13MAT203, EM13MAT303).
 ///
 /// Os resumos são paráfrases curtas, não o texto oficial; para documentos formais, consulte a BNCC.
 /// Algumas habilidades de lógica (ex.: enigmas de detetive) não têm habilidade correspondente direta
@@ -60,6 +62,7 @@ public static class BnccCatalog
         new("EF02MA11", new("Descobrir os elementos que faltam em sequências repetitivas e recursivas.", "Find the missing elements in repeating and recursive sequences.", "Descubrir los elementos que faltan en secuencias repetitivas y recursivas.")),
         new("EF02MA19", new("Medir intervalos de tempo com relógio e registrar início e fim.", "Measure time intervals with a clock and record the start and end.", "Medir intervalos de tiempo con un reloj y registrar el inicio y el final.")),
         new("EF02MA20", new("Estabelecer equivalências entre moedas e cédulas em situações do dia a dia.", "Establish equivalences between coins and banknotes in everyday situations.", "Establecer equivalencias entre monedas y billetes en situaciones cotidianas.")),
+        new("EF02MA22", new("Comparar informações de pesquisas apresentadas em tabelas e gráficos de colunas ou barras.", "Compare survey information shown in tables and column or bar charts.", "Comparar información de encuestas presentada en tablas y gráficos de columnas o barras.")),
 
         // ---------- Matemática, 3º ano ----------
         new("EF03MA02", new("Identificar características do sistema decimal compondo e decompondo números.", "Identify features of the decimal system by composing and decomposing numbers.", "Identificar características del sistema decimal componiendo y descomponiendo números.")),
@@ -71,6 +74,7 @@ public static class BnccCatalog
         new("EF03MA11", new("Compreender a igualdade escrevendo contas diferentes com o mesmo resultado.", "Understand equality by writing different calculations with the same result.", "Comprender la igualdad escribiendo cuentas distintas con el mismo resultado.")),
         new("EF03MA23", new("Ler horas em relógios digitais e analógicos; relacionar horas, minutos e segundos.", "Read the time on digital and analog clocks; relate hours, minutes and seconds.", "Leer la hora en relojes digitales y analógicos; relacionar horas, minutos y segundos.")),
         new("EF03MA24", new("Resolver problemas de compra, venda e troca comparando valores em reais.", "Solve buying, selling and exchange problems by comparing money values.", "Resolver problemas de compra, venta y cambio comparando valores de dinero.")),
+        new("EF03MA26", new("Resolver problemas com dados apresentados em tabelas e gráficos de barras ou colunas.", "Solve problems with data shown in tables and bar or column charts.", "Resolver problemas con datos presentados en tablas y gráficos de barras o columnas.")),
 
         // ---------- Matemática, 4º ano ----------
         new("EF04MA05", new("Usar as propriedades das operações para criar estratégias de cálculo.", "Use the properties of operations to create calculation strategies.", "Usar las propiedades de las operaciones para crear estrategias de cálculo.")),
@@ -85,6 +89,7 @@ public static class BnccCatalog
         new("EF04MA21", new("Medir e comparar áreas de figuras em malha quadriculada.", "Measure and compare areas of shapes on grid paper.", "Medir y comparar áreas de figuras en una cuadrícula.")),
         new("EF04MA22", new("Ler e registrar medidas e intervalos de tempo em horas, minutos e segundos.", "Read and record measurements and intervals of time in hours, minutes and seconds.", "Leer y registrar medidas e intervalos de tiempo en horas, minutos y segundos.")),
         new("EF04MA25", new("Resolver problemas de compra e venda com troco e desconto.", "Solve buying and selling problems with change and discounts.", "Resolver problemas de compra y venta con cambio y descuento.")),
+        new("EF04MA27", new("Analisar dados em tabelas e em gráficos de colunas ou pictóricos.", "Analyze data in tables and in column charts or pictographs.", "Analizar datos en tablas y en gráficos de columnas o pictogramas.")),
 
         // ---------- Matemática, 5º ano ----------
         new("EF05MA02", new("Ler, escrever e ordenar números decimais.", "Read, write and order decimal numbers.", "Leer, escribir y ordenar números decimales.")),
@@ -96,8 +101,11 @@ public static class BnccCatalog
         new("EF05MA09", new("Resolver problemas simples de contagem pelo princípio multiplicativo.", "Solve simple counting problems using the multiplication principle.", "Resolver problemas sencillos de conteo con el principio multiplicativo.")),
         new("EF05MA10", new("Perceber que a igualdade se mantém ao operar igualmente os dois lados.", "Notice that an equation stays true when the same operation is done on both sides.", "Notar que la igualdad se mantiene al operar igual en los dos lados.")),
         new("EF05MA11", new("Resolver problemas que viram uma igualdade com um termo desconhecido.", "Solve problems that become an equation with an unknown term.", "Resolver problemas que se convierten en una igualdad con un término desconocido.")),
+        new("EF05MA12", new("Resolver problemas de proporcionalidade direta entre duas grandezas (quantidade e preço).", "Solve problems of direct proportionality between two quantities (amount and price).", "Resolver problemas de proporcionalidad directa entre dos magnitudes (cantidad y precio).")),
         new("EF05MA19", new("Resolver problemas com medidas de comprimento, área, massa, tempo e capacidade.", "Solve problems with measurements of length, area, mass, time and capacity.", "Resolver problemas con medidas de longitud, área, masa, tiempo y capacidad.")),
         new("EF05MA20", new("Concluir que figuras de mesmo perímetro podem ter áreas diferentes, e vice-versa.", "Conclude that shapes with the same perimeter can have different areas, and vice versa.", "Concluir que figuras con el mismo perímetro pueden tener áreas distintas, y viceversa.")),
+        new("EF05MA22", new("Listar os resultados possíveis de um experimento aleatório e ver se são igualmente prováveis.", "List the possible outcomes of a random experiment and check whether they are equally likely.", "Enumerar los resultados posibles de un experimento aleatorio y ver si son igualmente probables.")),
+        new("EF05MA23", new("Determinar a probabilidade de um resultado quando todos são igualmente prováveis.", "Find the probability of an outcome when all outcomes are equally likely.", "Determinar la probabilidad de un resultado cuando todos son igualmente probables.")),
 
         // ---------- Matemática, 6º ano ----------
         new("EF06MA03", new("Resolver problemas com cálculos de números naturais por estratégias variadas.", "Solve problems with whole-number calculations using varied strategies.", "Resolver problemas con cálculos de números naturales con estrategias variadas.")),
@@ -108,6 +116,7 @@ public static class BnccCatalog
         new("EF06MA10", new("Resolver problemas de adição e subtração de frações.", "Solve problems adding and subtracting fractions.", "Resolver problemas de suma y resta de fracciones.")),
         new("EF06MA13", new("Resolver problemas de porcentagem pela ideia de proporcionalidade.", "Solve percentage problems using proportionality.", "Resolver problemas de porcentaje con la idea de proporcionalidad.")),
         new("EF06MA14", new("Usar as propriedades da igualdade para encontrar valores desconhecidos.", "Use the properties of equality to find unknown values.", "Usar las propiedades de la igualdad para encontrar valores desconocidos.")),
+        new("EF06MA30", new("Calcular a probabilidade de um evento como fração, decimal ou porcentagem.", "Calculate the probability of an event as a fraction, decimal or percentage.", "Calcular la probabilidad de un evento como fracción, decimal o porcentaje.")),
 
         // ---------- Matemática, 7º ano ----------
         new("EF07MA01", new("Resolver problemas com múltiplos e divisores, incluindo MMC e MDC.", "Solve problems with multiples and divisors, including LCM and GCD.", "Resolver problemas con múltiplos y divisores, incluidos MCM y MCD.")),
@@ -122,6 +131,7 @@ public static class BnccCatalog
         new("EF07MA15", new("Usar a linguagem algébrica para expressar regularidades de sequências.", "Use algebraic language to express regularities in sequences.", "Usar el lenguaje algebraico para expresar regularidades de secuencias.")),
         new("EF07MA17", new("Resolver problemas de proporcionalidade direta e inversa.", "Solve direct and inverse proportion problems.", "Resolver problemas de proporcionalidad directa e inversa.")),
         new("EF07MA18", new("Resolver problemas com equações do 1º grau (ax + b = c).", "Solve problems with linear equations (ax + b = c).", "Resolver problemas con ecuaciones de primer grado (ax + b = c).")),
+        new("EF07MA35", new("Calcular a média estatística e entendê-la como indicador de uma pesquisa.", "Calculate the statistical mean and understand it as an indicator of a survey.", "Calcular la media estadística y entenderla como indicador de una encuesta.")),
 
         // ---------- Matemática, 8º ano ----------
         new("EF08MA01", new("Calcular potências de expoente inteiro e usar notação científica.", "Calculate powers with integer exponents and use scientific notation.", "Calcular potencias de exponente entero y usar notación científica.")),
@@ -132,6 +142,8 @@ public static class BnccCatalog
         new("EF08MA09", new("Resolver problemas com equações do 2º grau do tipo ax² = b.", "Solve problems with quadratic equations of the form ax² = b.", "Resolver problemas con ecuaciones de segundo grado del tipo ax² = b.")),
         new("EF08MA11", new("Identificar a regularidade de sequências recursivas e descrevê-la por um algoritmo.", "Identify the regularity of recursive sequences and describe it with an algorithm.", "Identificar la regularidad de secuencias recursivas y describirla con un algoritmo.")),
         new("EF08MA13", new("Resolver problemas com grandezas direta ou inversamente proporcionais.", "Solve problems with directly or inversely proportional quantities.", "Resolver problemas con magnitudes directa o inversamente proporcionales.")),
+        new("EF08MA22", new("Calcular probabilidades sabendo que a soma das probabilidades de todos os resultados é 1.", "Calculate probabilities knowing that the probabilities of all outcomes add up to 1.", "Calcular probabilidades sabiendo que la suma de las probabilidades de todos los resultados es 1.")),
+        new("EF08MA25", new("Obter média, moda e mediana e relacioná-las com a amplitude dos dados.", "Find the mean, mode and median and relate them to the range of the data.", "Obtener media, moda y mediana y relacionarlas con el rango de los datos.")),
 
         // ---------- Matemática, 9º ano ----------
         new("EF09MA05", new("Resolver problemas de porcentagens sucessivas e taxas, no contexto da educação financeira.", "Solve problems with successive percentages and rates, in a financial education context.", "Resolver problemas de porcentajes sucesivos y tasas, en el contexto de la educación financiera.")),
@@ -139,10 +151,15 @@ public static class BnccCatalog
         new("EF09MA13", new("Demonstrar relações métricas do triângulo retângulo, entre elas o teorema de Pitágoras.", "Prove metric relations in the right triangle, including the Pythagorean theorem.", "Demostrar relaciones métricas del triángulo rectángulo, entre ellas el teorema de Pitágoras.")),
         new("EF09MA14", new("Resolver problemas de aplicação do teorema de Pitágoras.", "Solve problems applying the Pythagorean theorem.", "Resolver problemas de aplicación del teorema de Pitágoras.")),
         new("EF09MA16", new("Calcular ponto médio e distância entre dois pontos no plano cartesiano.", "Calculate the midpoint and the distance between two points on the Cartesian plane.", "Calcular el punto medio y la distancia entre dos puntos en el plano cartesiano.")),
+        new("EF09MA20", new("Reconhecer eventos independentes e dependentes e calcular a probabilidade de ocorrerem.", "Recognize independent and dependent events and calculate their probability.", "Reconocer eventos independientes y dependientes y calcular su probabilidad.")),
 
         // ---------- Matemática, Ensino Médio ----------
+        new("EM13MAT104", new("Interpretar taxas e índices de natureza socioeconômica, como a inflação.", "Interpret socioeconomic rates and indices, such as inflation.", "Interpretar tasas e índices socioeconómicos, como la inflación.")),
+        new("EM13MAT203", new("Usar a matemática para planejar e analisar o orçamento pessoal e simular juros.", "Use math to plan and analyze a personal budget and simulate interest.", "Usar las matemáticas para planificar y analizar el presupuesto personal y simular intereses.")),
         new("EM13MAT303", new("Comparar situações de juros simples e juros compostos.", "Compare situations of simple and compound interest.", "Comparar situaciones de interés simple e interés compuesto.")),
         new("EM13MAT310", new("Resolver problemas de contagem (agrupamentos ordenáveis ou não) pelos princípios multiplicativo e aditivo.", "Solve counting problems (ordered or unordered groupings) using the multiplication and addition principles.", "Resolver problemas de conteo (agrupaciones ordenables o no) con los principios multiplicativo y aditivo.")),
+        new("EM13MAT311", new("Descrever o espaço amostral de experimentos aleatórios e calcular probabilidades.", "Describe the sample space of random experiments and calculate probabilities.", "Describir el espacio muestral de experimentos aleatorios y calcular probabilidades.")),
+        new("EM13MAT312", new("Resolver problemas de probabilidade em experimentos aleatórios sucessivos.", "Solve probability problems in successive random experiments.", "Resolver problemas de probabilidad en experimentos aleatorios sucesivos.")),
 
         // ---------- Computação (Pensamento Computacional) ----------
         new("EF01CO01", new("Organizar objetos por características, explicitando semelhanças (padrões) e diferenças.", "Organize objects by their features, pointing out similarities (patterns) and differences.", "Organizar objetos por características, señalando semejanzas (patrones) y diferencias.")),
@@ -213,6 +230,16 @@ public static class BnccCatalog
         ["cavaleiros-mentirosos"] = ["EF03CO01", "EF05CO03"],
         ["pensamento-computacional"] = ["EF05CO04", "EF06CO02", "EF06MA04", "EF07MA07", "EF07CO02"],
         ["desafios-olimpicos"] = [],
+
+        // Matemática do dia a dia
+        ["compras-e-troco"] = ["EF02MA20", "EF03MA24", "EF04MA25"],
+        ["tabelas-e-graficos"] = ["EF02MA22", "EF03MA26", "EF04MA27"],
+        ["porcentagem-no-dia-a-dia"] = ["EF05MA06", "EF06MA13", "EF07MA02"],
+        ["media-mediana-moda"] = ["EF07MA35", "EF08MA25"],
+        ["compras-inteligentes"] = ["EF05MA12", "EF07MA17", "EF08MA04"],
+        ["probabilidade"] = ["EF05MA22", "EF05MA23", "EF06MA30", "EF08MA22"],
+        ["financas-pessoais"] = ["EF09MA05", "EM13MAT104", "EM13MAT203", "EM13MAT303"],
+        ["probabilidade-combinada"] = ["EF09MA20", "EM13MAT311", "EM13MAT312"],
     };
 
     public static string[] ForSkill(string slug) => BySkill.TryGetValue(slug, out var codes) ? codes : [];

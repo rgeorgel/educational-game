@@ -71,7 +71,13 @@ Jogo educacional de **matemática e lógica** para todas as idades (a partir de 
   - Conta própria a partir de 18 anos; menores jogam como convidados ou num perfil da conta de um adulto (termos e privacidade atualizados).
   - Mais perfis são opcionais ("outras pessoas da casa"); "Área do responsável" virou "Acompanhar".
   - Textos, landing, SEO, e-mails, fonte do jogo e avatares (pessoas e símbolos, além dos bichos) neutros para qualquer idade.
-- [ ] Fase 4 — Novos tópicos.
+- [x] **Fase 4 — Novo tópico: Matemática do dia a dia** (dezembro de 2026):
+  - Terceira trilha, pensada para adultos, com 8 habilidades nos 4 níveis e regiões próprias no mapa
+    (Mercado do Bairro, Rua das Ofertas, Praça das Escolhas e Banco do Futuro):
+    - **Dinheiro:** compras e troco, porcentagem no dia a dia, compras inteligentes (preço por unidade e por quilo, combustível, dividir a conta) e finanças pessoais (juros do parcelado, inflação, regra dos 72, orçamento 50/30/20, dívida do cartão e reserva de emergência).
+    - **Dados e chances:** gráficos de barras, média/mediana/moda, probabilidade e probabilidade combinada.
+  - Geradores em `backend/src/EduGame.Problems/EverydaySkills/`, nos três idiomas, com alinhamento à BNCC (Probabilidade e Estatística e educação financeira do Ensino Médio).
+  - Entra sozinho no menu de jogos, no desafio do dia, no teste de nivelamento, no Guardião, no contra o relógio e nas páginas públicas de cada jogo.
 
 ## Stack
 

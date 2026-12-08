@@ -23,12 +23,12 @@
 
 ## Trilhas e níveis
 
-Duas trilhas (Matemática e Lógica), quatro níveis e mais de 40 habilidades:
+Três trilhas (Matemática, Lógica e Matemática do dia a dia), quatro níveis e mais de 40 habilidades:
 
-- Iniciante: contagem, dezenas, adição e subtração, grupos iguais, dinheiro e horas; padrões, sequências, "qual é o diferente?", maior e menor.
-- Médio: tabuada, divisão, expressões, frações, decimais, perímetro e área; Sudoku 4×4, quadrado mágico, balanças, verdadeiro ou falso.
-- Avançado: números negativos, potências, MMC e MDC, proporção, equações; Sudoku 6×6, proposições, conjuntos, enigmas de detetive.
-- Expert: sistemas de equações, equação do 2º grau, juros, Teorema de Pitágoras, contagem; tabelas-verdade, cavaleiros e mentirosos, programação passo a passo.
+- Iniciante: contagem, dezenas, adição e subtração, grupos iguais, dinheiro e horas; padrões, sequências, "qual é o diferente?", maior e menor; compras, troco e gráficos de pesquisas.
+- Médio: tabuada, divisão, expressões, frações, decimais, perímetro e área; Sudoku 4×4, quadrado mágico, balanças, verdadeiro ou falso; porcentagens no dia a dia, média, mediana e moda.
+- Avançado: números negativos, potências, MMC e MDC, proporção, equações; Sudoku 6×6, proposições, conjuntos, enigmas de detetive; compras inteligentes e probabilidade.
+- Expert: sistemas de equações, equação do 2º grau, juros, Teorema de Pitágoras, contagem; tabelas-verdade, cavaleiros e mentirosos, programação passo a passo; finanças pessoais e probabilidade combinada.
 
 ## Recursos
 
@@ -95,6 +95,14 @@ Cada jogo tem uma página com exemplos de desafios e o alinhamento à BNCC (list
 - [Cavaleiros e mentirosos](https://educa-game.georgel.ca/jogos/cavaleiros-mentirosos): Quem diz a verdade? Quem mente? Deduza pelas falas.
 - [Pensamento computacional](https://educa-game.georgel.ca/jogos/pensamento-computacional): Seguir programas passo a passo: variáveis, repetições e decisões.
 - [Desafios de raciocínio](https://educa-game.georgel.ca/jogos/desafios-olimpicos): Quebra-cabeças clássicos que pedem uma ideia esperta.
+- [Compras e troco](https://educa-game.georgel.ca/jogos/compras-e-troco): Total da compra, preço de várias unidades, troco e promoções do tipo "leve 3, pague 2".
+- [Tabelas e gráficos](https://educa-game.georgel.ca/jogos/tabelas-e-graficos): Ler gráficos de barras de pesquisas: valores, mais e menos votado, diferença e total.
+- [Porcentagem no dia a dia](https://educa-game.georgel.ca/jogos/porcentagem-no-dia-a-dia): Taxa de serviço, descontos, porcentagem de cabeça e qual oferta compensa.
+- [Média, mediana e moda](https://educa-game.georgel.ca/jogos/media-mediana-moda): Resumir dados do dia a dia: média, mediana, moda e amplitude.
+- [Compras inteligentes](https://educa-game.georgel.ca/jogos/compras-inteligentes): Preço por unidade e por quilo, combustível da viagem, dividir a conta e desconto à vista.
+- [Probabilidade](https://educa-game.georgel.ca/jogos/probabilidade): Dados, moedas, sorteios e previsão do tempo: a chance de cada resultado.
+- [Finanças pessoais](https://educa-game.georgel.ca/jogos/financas-pessoais): Juros do parcelado, inflação, regra dos 72, orçamento, dívida do cartão e reserva de emergência.
+- [Probabilidade combinada](https://educa-game.georgel.ca/jogos/probabilidade-combinada): Eventos independentes, "pelo menos um", sorteios sem reposição e valor esperado.
 
 Em inglês (https://educa-game.georgel.ca/en/games):
 
@@ -139,6 +147,14 @@ Em inglês (https://educa-game.georgel.ca/en/games):
 - [Knights and knaves](https://educa-game.georgel.ca/en/games/knights-and-knaves): Who tells the truth? Who lies? Work it out from what they say.
 - [Computational thinking](https://educa-game.georgel.ca/en/games/computational-thinking): Follow programs step by step: variables, loops and decisions.
 - [Reasoning challenges](https://educa-game.georgel.ca/en/games/reasoning-challenges): Classic puzzles that call for a clever idea.
+- [Shopping and change](https://educa-game.georgel.ca/en/games/shopping-and-change): Shopping totals, the price of several items, change and "buy 3, pay for 2" deals.
+- [Tables and charts](https://educa-game.georgel.ca/en/games/tables-and-charts): Read bar charts from polls: values, most and least votes, differences and totals.
+- [Everyday percentages](https://educa-game.georgel.ca/en/games/everyday-percentages): Tips, discounts, mental percentages and which deal is better.
+- [Mean, median and mode](https://educa-game.georgel.ca/en/games/mean-median-and-mode): Summarize everyday data: mean, median, mode and range.
+- [Smart shopping](https://educa-game.georgel.ca/en/games/smart-shopping): Price per unit and per kilogram, fuel for a trip, splitting the bill and paying up front.
+- [Probability](https://educa-game.georgel.ca/en/games/probability): Dice, coins, raffles and weather forecasts: the chance of each outcome.
+- [Personal finance](https://educa-game.georgel.ca/en/games/personal-finance): Interest in installments, inflation, the rule of 72, budgeting, credit card debt and emergency funds.
+- [Combined probability](https://educa-game.georgel.ca/en/games/combined-probability): Independent events, "at least one", draws without replacement and expected value.
 
 Em espanhol (https://educa-game.georgel.ca/es/juegos):
 
@@ -183,6 +199,14 @@ Em espanhol (https://educa-game.georgel.ca/es/juegos):
 - [Caballeros y mentirosos](https://educa-game.georgel.ca/es/juegos/caballeros-y-mentirosos): ¿Quién dice la verdad? ¿Quién miente? Dedúcelo por lo que dicen.
 - [Pensamiento computacional](https://educa-game.georgel.ca/es/juegos/pensamiento-computacional): Seguir programas paso a paso: variables, repeticiones y decisiones.
 - [Desafíos de razonamiento](https://educa-game.georgel.ca/es/juegos/desafios-de-razonamiento): Rompecabezas clásicos que piden una idea ingeniosa.
+- [Compras y cambio](https://educa-game.georgel.ca/es/juegos/compras-y-cambio): Total de la compra, precio de varias unidades, cambio y ofertas de "lleva 3, paga 2".
+- [Tablas y gráficos](https://educa-game.georgel.ca/es/juegos/tablas-y-graficos): Leer gráficos de barras de encuestas: valores, el más y el menos votado, diferencia y total.
+- [Porcentajes cotidianos](https://educa-game.georgel.ca/es/juegos/porcentajes-cotidianos): Propinas, descuentos, porcentajes mentales y qué oferta conviene.
+- [Media, mediana y moda](https://educa-game.georgel.ca/es/juegos/media-mediana-y-moda): Resumir datos cotidianos: media, mediana, moda y rango.
+- [Compras inteligentes](https://educa-game.georgel.ca/es/juegos/compras-inteligentes): Precio por unidad y por kilo, combustible del viaje, dividir la cuenta y descuento al contado.
+- [Probabilidad](https://educa-game.georgel.ca/es/juegos/probabilidad): Dados, monedas, sorteos y pronóstico del tiempo: la probabilidad de cada resultado.
+- [Finanzas personales](https://educa-game.georgel.ca/es/juegos/finanzas-personales): Intereses en cuotas, inflación, regla del 72, presupuesto, deuda de la tarjeta y fondo de emergencia.
+- [Probabilidad combinada](https://educa-game.georgel.ca/es/juegos/probabilidad-combinada): Eventos independientes, "al menos uno", extracciones sin reposición y valor esperado.
 <!-- jogos:fim -->
 
 ## Blog

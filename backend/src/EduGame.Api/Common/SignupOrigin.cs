@@ -34,12 +34,19 @@ public static partial class SignupOrigin
     /// <summary>Preenche a origem do usuário novo (só na criação; quem vira conta mantém a origem do convidado).</summary>
     public static void Apply(AppUser user, OriginRequest? origin, string? ownHost)
     {
+        var o = Resolve(origin, ownHost);
+        user.SignupSource = o.Source;
+        user.SignupMedium = o.Medium;
+        user.SignupCampaign = o.Campaign;
+        user.SignupReferrer = o.Referrer;
+    }
+
+    /// <summary>Origem limpa: canal (ou <see cref="Direct"/>), meio, campanha e domínio de origem.</summary>
+    public static (string Source, string? Medium, string? Campaign, string? Referrer) Resolve(OriginRequest? origin, string? ownHost)
+    {
         var referrer = ReferrerHost(origin?.Referrer, ownHost);
         var source = Clean(origin?.Source) ?? FromHost(referrer) ?? Direct;
-        user.SignupSource = source;
-        user.SignupMedium = Clean(origin?.Medium);
-        user.SignupCampaign = Clean(origin?.Campaign);
-        user.SignupReferrer = referrer;
+        return (source, Clean(origin?.Medium), Clean(origin?.Campaign), referrer);
     }
 
     public static string? Clean(string? value)

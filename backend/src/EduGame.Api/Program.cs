@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.RateLimiting;
 using EduGame.Api.Common;
+using EduGame.Api.Features.Analytics;
 using EduGame.Api.Features.Auth;
 using EduGame.Api.Features.Calibration;
 using EduGame.Api.Features.Email;
@@ -209,6 +210,7 @@ api.MapGet("/catalog/stages", async (AppDbContext db, CancellationToken ct) =>
     .WithTags("Content");
 
 api.MapAuth();
+api.MapCampaignVisits();
 api.MapProfiles();
 api.MapMap();
 api.MapSessions();

@@ -36,7 +36,8 @@ Jogo educacional de **matemática e lógica** para todas as idades (a partir de 
 - [x] **Divulgação:**
   - "Compartilhar resultado" no desafio do dia, nas etapas com estrela e no Guardião: quadradinhos 🟩🟨🟥, sem apelido e sem respostas, mais o link.
   - Origem de cada cadastro: `utm_source`/`utm_medium`/`utm_campaign` ou `?ref=` no primeiro acesso; sem isso, o domínio do site de origem.
-  - O painel admin mostra "De onde vêm as pessoas", com quantos jogaram e quantos voltaram.
+  - Cada chegada por link marcado (ou vinda de outro site) também conta uma visita anônima por campanha, uma vez por aparelho (`POST /api/visits`, tabela `campaign_visits`), mesmo sem jogar.
+  - O painel admin mostra "De onde vêm as pessoas": visitas, novos, quantos jogaram e quantos voltaram, por origem e por campanha.
   - Página `/professores`, no sitemap e no `llms.txt`.
   - **Experimente agora (landing em pt, en e es):** 3 desafios jogáveis no topo da página, sem conta e sem sair dela (`frontend/js/try-challenge.js`).
     - Os problemas são gerados no navegador (sem API) e a dificuldade se ajusta: começa no Médio, sobe depois de um acerto e desce depois de um erro.

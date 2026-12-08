@@ -333,7 +333,7 @@ async function overviewPage() {
       card("Novos cadastros por dia", signups, { sub: "Contas com e-mail e convidados (só apelido)" }),
       card("Respostas por horário do dia", hours, { sub: "Últimos 30 dias, horário de Brasília" }),
       card("De onde vêm as pessoas", originsView(origins), {
-        sub: `Novos usuários dos últimos ${days} dias, pela origem do primeiro acesso (utm_source, indicação ou site de origem)`,
+        sub: `Últimos ${days} dias: visitas por link de divulgação e novos usuários pela origem do primeiro acesso (utm_source, indicação ou site de origem)`,
         wide: true,
       }),
     ),
@@ -352,7 +352,7 @@ function originsView({ sources, campaigns }) {
       h(
         "thead",
         {},
-        h("tr", {}, h("th", {}, "Origem"), h("th", { class: "n" }, "Novos"), h("th", { class: "n" }, "Contas"), h("th", { class: "n" }, "Convidados"), h("th", { class: "n" }, "Jogaram"), h("th", { class: "n" }, "Voltaram")),
+        h("tr", {}, h("th", {}, "Origem"), h("th", { class: "n" }, "Visitas"), h("th", { class: "n" }, "Novos"), h("th", { class: "n" }, "Contas"), h("th", { class: "n" }, "Convidados"), h("th", { class: "n" }, "Jogaram"), h("th", { class: "n" }, "Voltaram")),
       ),
       h(
         "tbody",
@@ -363,6 +363,7 @@ function originsView({ sources, campaigns }) {
                 "tr",
                 {},
                 h("td", {}, h("strong", {}, sourceLabel(x.source))),
+                h("td", { class: "n" }, num(x.visits)),
                 h("td", { class: "n" }, h("span", { class: "acc" }, `${num(x.users)} · ${pct(x.users, total)}`, meter((x.users / max) * 100, 100, `${x.users} novos`))),
                 h("td", { class: "n" }, num(x.accounts)),
                 h("td", { class: "n" }, num(x.guests)),
@@ -370,14 +371,14 @@ function originsView({ sources, campaigns }) {
                 h("td", { class: "n" }, pct(x.returned, x.users)),
               ),
             )
-          : emptyRow(6, "Ninguém novo no período."),
+          : emptyRow(7, "Ninguém novo no período."),
       ),
     ),
   );
   const campaignTable = campaigns.length
     ? h(
         "details",
-        { class: "table-view" },
+        { class: "table-view", open: true },
         h("summary", {}, `Campanhas (utm_medium / utm_campaign): ${campaigns.length}`),
         h(
           "div",
@@ -385,12 +386,12 @@ function originsView({ sources, campaigns }) {
           h(
             "table",
             {},
-            h("thead", {}, h("tr", {}, h("th", {}, "Origem"), h("th", {}, "Meio"), h("th", {}, "Campanha"), h("th", { class: "n" }, "Novos"), h("th", { class: "n" }, "Jogaram"), h("th", { class: "n" }, "Voltaram"))),
+            h("thead", {}, h("tr", {}, h("th", {}, "Origem"), h("th", {}, "Meio"), h("th", {}, "Campanha"), h("th", { class: "n" }, "Visitas"), h("th", { class: "n" }, "Novos"), h("th", { class: "n" }, "Jogaram"), h("th", { class: "n" }, "Voltaram"))),
             h(
               "tbody",
               {},
               campaigns.map((c) =>
-                h("tr", {}, h("td", {}, sourceLabel(c.source)), h("td", {}, c.medium || "—"), h("td", {}, c.campaign || "—"), h("td", { class: "n" }, num(c.users)), h("td", { class: "n" }, pct(c.played, c.users)), h("td", { class: "n" }, pct(c.returned, c.users))),
+                h("tr", {}, h("td", {}, sourceLabel(c.source)), h("td", {}, c.medium || "—"), h("td", {}, c.campaign || "—"), h("td", { class: "n" }, num(c.visits)), h("td", { class: "n" }, num(c.users)), h("td", { class: "n" }, pct(c.played, c.users)), h("td", { class: "n" }, pct(c.returned, c.users))),
               ),
             ),
           ),
@@ -401,7 +402,7 @@ function originsView({ sources, campaigns }) {
     "div",
     {},
     table,
-    h("p", { class: "muted small" }, "Jogaram = responderam pelo menos uma pergunta. Voltaram = abriram o jogo em 2 dias ou mais. Para marcar um link: ?utm_source=whatsapp&utm_campaign=grupo-professores"),
+    h("p", { class: "muted small" }, "Visitas = aparelhos que chegaram pelo link ou vindos de outro site, mesmo sem jogar (cada aparelho conta uma vez por campanha; acesso direto não entra). Novos = criaram conta ou entraram como convidado. Jogaram = responderam pelo menos uma pergunta. Voltaram = abriram o jogo em 2 dias ou mais. Para marcar um link: ?utm_source=whatsapp&utm_campaign=grupo-professores"),
     campaignTable,
   );
 }

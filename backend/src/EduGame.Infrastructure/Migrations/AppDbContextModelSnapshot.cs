@@ -1107,6 +1107,37 @@ namespace EduGame.Infrastructure.Migrations
                     b.ToTable("session_problems", (string)null);
                 });
 
+            modelBuilder.Entity("EduGame.Infrastructure.Analytics.CampaignVisit", b =>
+                {
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date")
+                        .HasColumnName("date");
+
+                    b.Property<string>("Source")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("source");
+
+                    b.Property<string>("Medium")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("medium");
+
+                    b.Property<string>("Campaign")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)")
+                        .HasColumnName("campaign");
+
+                    b.Property<int>("Visits")
+                        .HasColumnType("integer")
+                        .HasColumnName("visits");
+
+                    b.HasKey("Date", "Source", "Medium", "Campaign")
+                        .HasName("pk_campaign_visits");
+
+                    b.ToTable("campaign_visits", (string)null);
+                });
+
             modelBuilder.Entity("EduGame.Infrastructure.Analytics.DailyVisit", b =>
                 {
                     b.Property<Guid>("UserId")

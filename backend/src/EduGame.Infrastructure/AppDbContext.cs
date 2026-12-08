@@ -45,6 +45,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
 
     public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
     public DbSet<Analytics.DailyVisit> DailyVisits => Set<Analytics.DailyVisit>();
+    public DbSet<Analytics.CampaignVisit> CampaignVisits => Set<Analytics.CampaignVisit>();
 
     private static readonly JsonSerializerOptions Json = JsonSerializerOptions.Web;
 
@@ -269,6 +270,15 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.HasKey(x => new { x.UserId, x.Date });
             e.HasIndex(x => x.Date);
             e.HasOne<AppUser>().WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<Analytics.CampaignVisit>(e =>
+        {
+            e.ToTable("campaign_visits");
+            e.HasKey(x => new { x.Date, x.Source, x.Medium, x.Campaign });
+            e.Property(x => x.Source).HasMaxLength(64);
+            e.Property(x => x.Medium).HasMaxLength(64);
+            e.Property(x => x.Campaign).HasMaxLength(64);
         });
 
         // ---------- Sessões ----------

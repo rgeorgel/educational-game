@@ -96,6 +96,30 @@ public class GrowthApiTests(ApiFactory factory)
     }
 
     [Fact]
+    public async Task Campaign_visits_are_counted_per_day_and_campaign_without_playing()
+    {
+        var client = factory.CreateClient();
+        var campaign = $"teste-{Guid.NewGuid():N}"[..20];
+        for (var i = 0; i < 2; i++)
+        {
+            var res = await client.PostAsJsonAsync("/api/visits", new { source = "Facebook", medium = "grupo", campaign, referrer = (string?)null });
+            Assert.Equal(System.Net.HttpStatusCode.NoContent, res.StatusCode);
+        }
+        // Vindo de outro site sem utm: o canal sai do domínio.
+        await client.PostAsJsonAsync("/api/visits", new { referrer = "https://l.facebook.com/l.php?u=x" });
+        // Acesso direto (e o próprio site) não conta.
+        await client.PostAsJsonAsync("/api/visits", new { });
+        await client.PostAsJsonAsync("/api/visits", new { referrer = "http://localhost/professores" });
+
+        using var scope = factory.Services.CreateScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        var row = await db.CampaignVisits.SingleAsync(v => v.Campaign == campaign);
+        Assert.Equal(("facebook", "grupo", 2), (row.Source, row.Medium, row.Visits));
+        Assert.True(await db.CampaignVisits.AnyAsync(v => v.Source == "facebook" && v.Campaign == ""));
+        Assert.False(await db.CampaignVisits.AnyAsync(v => v.Source == "direto" || v.Source == "localhost"));
+    }
+
+    [Fact]
     public async Task Session_summary_has_one_mark_per_problem_without_revealing_answers()
     {
         var client = factory.CreateClient();

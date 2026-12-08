@@ -391,7 +391,7 @@ public static class Metrics
         return Results.Ok(new { user, profiles, activity, sessions, subscriptions });
     }
 
-    /// <summary>Canais de divulgação: quem chegou por cada origem e quantos jogaram e voltaram.</summary>
+    /// <summary>Canais de divulgação: visitas por link marcado, quem chegou por cada origem e quantos jogaram e voltaram.</summary>
     private static async Task<IResult> Origins(NpgsqlDataSource ds, IConfiguration config, CancellationToken ct, int days = 30)
     {
         days = Math.Clamp(days, 1, 365);
@@ -403,15 +403,27 @@ public static class Metrics
                      EXISTS (SELECT 1 FROM daily_activity da JOIN player_profiles p ON p.id = da.profile_id
                              WHERE p.user_id = u.id AND da.problems_solved > 0) AS played,
                      (SELECT count(*) FROM daily_visits v WHERE v.user_id = u.id) >= 2 AS returned
-              FROM users u, t WHERE u.created_at >= t.since)
+              FROM users u, t WHERE u.created_at >= t.since),
+            -- Visitas anônimas por link marcado (contam mesmo sem jogar; uma por campanha em cada aparelho).
+            vis AS (
+              SELECT source, medium, campaign, sum(visits) AS visits FROM campaign_visits
+              WHERE date >= (now() AT TIME ZONE @tz)::date - (@days - 1)
+              GROUP BY source, medium, campaign)
             """;
         var sources = await ds.ListAsync(cte + """
-            SELECT source, count(*) AS users, count(*) FILTER (WHERE NOT is_guest) AS accounts, count(*) FILTER (WHERE is_guest) AS guests,
-                   count(*) FILTER (WHERE played) AS played, count(*) FILTER (WHERE returned) AS returned
-            FROM u GROUP BY source ORDER BY users DESC, source
+            , s AS (
+              SELECT source, count(*) AS users, count(*) FILTER (WHERE NOT is_guest) AS accounts, count(*) FILTER (WHERE is_guest) AS guests,
+                     count(*) FILTER (WHERE played) AS played, count(*) FILTER (WHERE returned) AS returned
+              FROM u GROUP BY source),
+            vs AS (SELECT source, sum(visits) AS visits FROM vis GROUP BY source)
+            SELECT source, coalesce(s.users, 0) AS users, coalesce(s.accounts, 0) AS accounts, coalesce(s.guests, 0) AS guests,
+                   coalesce(s.played, 0) AS played, coalesce(s.returned, 0) AS returned, coalesce(vs.visits, 0) AS visits
+            FROM s FULL JOIN vs USING (source)
+            ORDER BY users DESC, visits DESC, source
             """, r => new
         {
             source = r.Str("source"),
+            visits = r.Long("visits"),
             users = r.Long("users"),
             accounts = r.Long("accounts"),
             guests = r.Long("guests"),
@@ -420,13 +432,20 @@ public static class Metrics
         }, ct, ("tz", Tz(config)), ("days", days));
 
         var campaigns = await ds.ListAsync(cte + """
-            SELECT source, coalesce(medium, '') AS medium, coalesce(campaign, '') AS campaign, count(*) AS users,
-                   count(*) FILTER (WHERE played) AS played, count(*) FILTER (WHERE returned) AS returned
-            FROM u WHERE medium IS NOT NULL OR campaign IS NOT NULL
-            GROUP BY source, medium, campaign ORDER BY users DESC LIMIT 20
+            , c AS (
+              SELECT source, coalesce(medium, '') AS medium, coalesce(campaign, '') AS campaign, count(*) AS users,
+                     count(*) FILTER (WHERE played) AS played, count(*) FILTER (WHERE returned) AS returned
+              FROM u WHERE medium IS NOT NULL OR campaign IS NOT NULL
+              GROUP BY 1, 2, 3),
+            vc AS (SELECT source, medium, campaign, visits FROM vis WHERE medium <> '' OR campaign <> '')
+            SELECT source, medium, campaign, coalesce(c.users, 0) AS users, coalesce(c.played, 0) AS played,
+                   coalesce(c.returned, 0) AS returned, coalesce(vc.visits, 0) AS visits
+            FROM c FULL JOIN vc USING (source, medium, campaign)
+            ORDER BY visits DESC, users DESC, campaign LIMIT 50
             """, r => new
         {
             source = r.Str("source"),
+            visits = r.Long("visits"),
             medium = r.Str("medium"),
             campaign = r.Str("campaign"),
             users = r.Long("users"),

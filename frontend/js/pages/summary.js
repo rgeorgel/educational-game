@@ -25,11 +25,12 @@ export async function summaryPage({ sessionId }) {
   else if (s.mode === "reforco") main = reinforcementResult(s);
   else if (s.mode === "livre") main = freePlayResult(s, profileId, error);
   else if (s.mode === "duelo") main = await duelResult(s);
+  else if (s.mode === "relogio") main = timeAttackResult(s, profileId, error);
   else main = stageResult(s, profileId, error, mapLink);
 
   // Momento bom para lembrar o convidado de salvar: acabou de conquistar algo.
   const guestNudge =
-    store.state.me?.isGuest && (s.stars > 0 || s.achievements.length > 0 || s.guardianPassed || s.resultLevel)
+    store.state.me?.isGuest && (s.stars > 0 || s.achievements.length > 0 || s.guardianPassed || s.resultLevel || s.timeAttack?.newRecord)
       ? h(
           "div",
           { class: "card guest-banner" },
@@ -201,6 +202,45 @@ function freePlayResult(s, profileId, error) {
     error,
     h("div", { class: "actions" }, s.game ? again : null, s.game ? challenge : null, h("a", { href: "#/jogos", class: "btn" }, t("🎮 Outros jogos"))),
     s.game ? h("p", { class: "muted small" }, t("Em \"Desafiar amigos\" você joga uma partida nova e ganha um link: quem abrir joga os mesmos desafios.")) : null,
+  );
+}
+
+/** Contra o relógio: acertos em 60 segundos e o recorde no jogo. */
+function timeAttackResult(s, profileId, error) {
+  const r = s.timeAttack;
+  const again = h("button", { type: "button", class: "btn btn-primary" }, t("⏱️ Jogar de novo"));
+  again.addEventListener("click", () => startAndPlay(() => api.startTimeAttack(profileId, s.subjectSlug, s.game.slug), again, error));
+  const calm = h("button", { type: "button", class: "btn" }, t("🎮 Jogar sem relógio"));
+  calm.addEventListener("click", () => startAndPlay(() => api.startGame(profileId, s.subjectSlug, s.game.slug), calm, error));
+
+  let title, message;
+  if (r.newRecord && r.previousBest === null) {
+    title = t("Primeiro recorde!");
+    message = t("Agora é com você: jogue de novo e tente passar de {n}.", { n: r.score });
+  } else if (r.newRecord) {
+    title = t("Novo recorde!");
+    message = t("Você passou o recorde anterior, que era {n}.", { n: r.previousBest });
+  } else if (r.score === 0) {
+    title = t("O tempo voou!");
+    message = t("Respire, tente de novo e vá no seu ritmo: cada acerto conta.");
+  } else {
+    title = r.previousBest !== null && r.score === r.previousBest ? t("Igualou o recorde!") : t("Boa partida!");
+    message = t("Seu recorde neste jogo é {n}. Falta pouco!", { n: r.previousBest ?? r.score });
+  }
+  const wrong = r.answered - r.score;
+
+  return h(
+    "div",
+    { class: `card center result${r.newRecord ? " celebrate" : ""}` },
+    h("p", { class: "result-icon", "aria-hidden": "true" }, r.newRecord ? "🏆" : gameIcon(s.game?.slug, "⏱️")),
+    h("p", { class: "muted" }, `${t("⏱️ Contra o relógio")} · ${s.game?.name ?? ""}`),
+    h("h1", {}, title),
+    h("p", { class: "ta-big-score" }, h("strong", {}, String(r.score)), h("span", {}, t("acertos em {s} segundos", { s: r.seconds }))),
+    r.answered > 0 ? h("p", { class: "muted small" }, wrong === 1 ? t("1 erro") : t("{n} erros", { n: wrong })) : null,
+    h("p", { class: "xp" }, `+${s.xpEarned} XP`),
+    h("p", { class: "muted" }, message),
+    error,
+    h("div", { class: "actions" }, s.game ? again : null, s.game ? calm : null, h("a", { href: "#/jogos", class: "btn" }, t("🎮 Outros jogos"))),
   );
 }
 

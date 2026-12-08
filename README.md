@@ -43,6 +43,11 @@ Jogo educacional de **matemática e lógica** para todas as idades (a partir de 
     - Dá para aceitar sem cadastro (como convidado). O placar ordena por acertos, depois menos dicas e depois menos tempo.
     - O placar com apelidos só aparece para quem jogou; antes, só o resultado de quem criou. Cada link aceita gente nova por 7 dias, até 30 jogadores.
     - Não conta como começar a trilha: quem chega por um desafio ainda pode fazer o nivelamento.
+  - **Contra o relógio:** no menu de jogos (⏱️ Contra o relógio), 60 segundos para acertar o máximo de problemas de um jogo (`/jogar#/relogio/SESSÃO`).
+    - O tempo é do servidor: conta a partir do primeiro problema servido, e uma resposta que chega mais de 3 segundos depois do fim não vale.
+    - Problemas um pouco mais fáceis que o domínio do jogador, sem dicas; errou, vem o próximo. Recorde por jogo no menu e no resultado, que dá para compartilhar.
+    - Só jogos de resposta rápida: Sudoku, grades, tabelas lógicas, tabelas-verdade, enigmas longos e problemas curados ficam de fora (`Quick => false` no gerador).
+    - Dá 3 XP por acerto e conta na sequência de dias, mas não mexe no domínio das habilidades nem começa a trilha.
 - [x] **Para professores (primeira versão paga):**
   - **Tarefas da turma:** o professor pede uma etapa, com estrelas mínimas, prazo e recado.
     - O aluno vê a tarefa na tela inicial e pode jogar a etapa mesmo bloqueada no mapa.

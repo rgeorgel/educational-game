@@ -6,7 +6,7 @@
 // - Respostas e outras escritas (POST/PUT/DELETE): só rede (o servidor confere as respostas).
 // Ao sair da conta, o app pede para apagar o cache de dados (aparelhos compartilhados).
 
-const VERSION = "v19";
+const VERSION = "v20";
 const SHELL_CACHE = `edugame-shell-${VERSION}`;
 const DATA_CACHE = "edugame-data";
 
@@ -62,6 +62,7 @@ const SHELL = [
   "/js/pages/settings.js",
   "/js/pages/shared.js",
   "/js/pages/summary.js",
+  "/js/pages/time-attack.js",
   "/assets/icon.svg",
   "/assets/icon-192.png",
   "/assets/icon-512.png",

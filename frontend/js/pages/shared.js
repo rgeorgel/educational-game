@@ -56,11 +56,16 @@ export function statusChip(status) {
 }
 
 /** Inicia uma sessão (etapa, Guardião ou nivelamento) e vai para a tela de jogo. */
+/** Tela de uma sessão recém-criada: o contra o relógio tem a sua, com cronômetro. */
+export function playPath(session) {
+  return session.mode === "relogio" ? `#/relogio/${session.sessionId}` : `#/jogar/${session.sessionId}`;
+}
+
 export async function startAndPlay(start, button, errorBox) {
   button.disabled = true;
   try {
     const session = await start();
-    location.hash = `#/jogar/${session.sessionId}`;
+    location.hash = playPath(session);
   } catch (err) {
     errorBox.textContent = errorMessage(err);
     errorBox.hidden = false;

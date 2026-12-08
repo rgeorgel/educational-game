@@ -11,6 +11,12 @@ public interface IProblemGenerator
     /// <summary>Nível do conteúdo ("iniciante", "medio", "avancado"), usado em testes e no catálogo.</summary>
     string Level { get; }
 
+    /// <summary>
+    /// Dá para resolver em poucos segundos? Só esses entram no modo contra o relógio
+    /// (Sudoku, grades e enigmas longos ficam de fora).
+    /// </summary>
+    bool Quick { get; }
+
     GeneratedProblem Generate(Random rng);
 }
 
@@ -20,6 +26,7 @@ public abstract class ProblemGenerator : IProblemGenerator
     public abstract string Key { get; }
     public abstract string SkillSlug { get; }
     public virtual string Level => "iniciante";
+    public virtual bool Quick => true;
     public abstract GeneratedProblem Generate(Random rng);
 
     protected static string Num(decimal value) => AnswerChecker.FormatNumber(value);

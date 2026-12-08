@@ -71,6 +71,9 @@ public sealed class ProblemFactory
 
     public IEnumerable<IProblemGenerator> ForSkill(string skillSlug) => _byKey.Values.Where(g => g.SkillSlug == skillSlug);
 
+    /// <summary>O gerador entra no contra o relógio? Problemas curados (enigmas escritos à mão) nunca entram.</summary>
+    public bool IsQuick(string key) => key != CuratedKey && _byKey.TryGetValue(key, out var g) && g.Quick;
+
     /// <summary>
     /// Gera vários candidatos com a mesma semente e devolve o de dificuldade mais próxima do alvo.
     /// A mesma (key, alvo, semente, evitar) sempre produz o mesmo problema.

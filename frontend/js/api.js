@@ -118,6 +118,7 @@ export const api = {
   games: (profileId) => get(`/profiles/${profileId}/games`),
   startGame: (profileId, subject, skill) => post(`/profiles/${profileId}/subjects/${encodeURIComponent(subject)}/games/${encodeURIComponent(skill)}`),
   // Desafio entre amigos: criar (já começa a partida), abrir o link (sem login), aceitar e "seus desafios".
+  startTimeAttack: (profileId, subject, skill) => post(`/profiles/${profileId}/subjects/${encodeURIComponent(subject)}/games/${encodeURIComponent(skill)}/time-attack`),
   startDuel: (profileId, subject, skill) => post(`/profiles/${profileId}/subjects/${encodeURIComponent(subject)}/games/${encodeURIComponent(skill)}/duel`),
   duel: (code) => get(`/duels/${encodeURIComponent(code)}`),
   joinDuel: (profileId, code) => post(`/profiles/${profileId}/duels/${encodeURIComponent(code)}`),

@@ -44,6 +44,10 @@ public static class SessionEndpoints
         subjectGroup.MapPost("/games/{skill}", (Guid profileId, string slug, string skill, HttpContext http, AppDbContext db, SessionService sessions, CancellationToken ct) =>
             WithProfileAndSubject(db, http, profileId, slug, ct, async (profile, subject) => Created(await sessions.StartFreePlayAsync(profile, subject, skill, ct))));
 
+        // Contra o relógio: 60 segundos para acertar o máximo de problemas do jogo escolhido.
+        subjectGroup.MapPost("/games/{skill}/time-attack", (Guid profileId, string slug, string skill, HttpContext http, AppDbContext db, SessionService sessions, CancellationToken ct) =>
+            WithProfileAndSubject(db, http, profileId, slug, ct, async (profile, subject) => Created(await sessions.StartTimeAttackAsync(profile, subject, skill, ct))));
+
         subjectGroup.MapPost("/level", (Guid profileId, string slug, ChangeLevelRequest req, HttpContext http, AppDbContext db, SessionService sessions, CancellationToken ct) =>
         {
             if (string.IsNullOrWhiteSpace(req.Level))

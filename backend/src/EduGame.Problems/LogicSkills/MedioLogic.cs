@@ -83,6 +83,7 @@ public sealed class CompositeSequenceGenerator : ProblemGenerator
 public sealed class NumberGridGenerator : ProblemGenerator
 {
     public override string Key => "log.grades";
+    public override bool Quick => false; // longo demais para o contra o relógio
     public override string SkillSlug => "grades-numericas";
     public override string Level => "medio";
 
@@ -319,6 +320,7 @@ public sealed class BalanceGenerator : ProblemGenerator
 public sealed class LogicTableGenerator : ProblemGenerator
 {
     public override string Key => "log.tabelas";
+    public override bool Quick => false; // longo demais para o contra o relógio
     public override string SkillSlug => "tabelas-logicas";
     public override string Level => "medio";
 

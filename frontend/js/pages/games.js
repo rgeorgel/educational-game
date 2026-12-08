@@ -4,7 +4,7 @@ import { api } from "../api.js";
 import { errorMessage, h } from "../dom.js";
 import { getPrefs, setPrefs } from "../prefs.js";
 import { store } from "../store.js";
-import { levelBadge, statusChip } from "./shared.js";
+import { levelBadge, playPath, statusChip } from "./shared.js";
 import { t } from "../i18n.js";
 
 /** Ícone de cada jogo (pelo slug da habilidade). Sem ícone, usa o do tópico. */
@@ -71,16 +71,18 @@ export async function gamesPage() {
 
   let filter = "todos"; // "todos" | slug do tópico | "az"
   let query = "";
-  // Modo desafio: o próximo jogo escolhido vira um desafio entre amigos (com link para mandar).
-  let challenging = false;
+  // Modo de jogo ao tocar num jogo: "" (jogo livre), "duelo" (desafio entre amigos, com link para mandar)
+  // ou "relogio" (contra o relógio: só os jogos que têm esse modo ficam liberados).
+  let mode = "";
 
   const play = async (game, card) => {
     card.disabled = true;
     card.classList.add("is-loading");
     error.hidden = true;
     try {
-      const session = challenging ? await api.startDuel(profile.id, game.subjectSlug, game.slug) : await api.startGame(profile.id, game.subjectSlug, game.slug);
-      location.hash = `#/jogar/${session.sessionId}`;
+      const start = { duelo: api.startDuel, relogio: api.startTimeAttack }[mode] ?? api.startGame;
+      const session = await start(profile.id, game.subjectSlug, game.slug);
+      location.hash = playPath(session);
     } catch (err) {
       error.textContent = errorMessage(err);
       error.hidden = false;
@@ -93,24 +95,35 @@ export async function gamesPage() {
   const card = (game) => {
     const subject = subjects.get(game.subjectSlug);
     const stats = getPrefs().gameStats;
+    const clock = mode === "relogio";
+    const noClock = clock && !game.timeAttack;
     const label = [
       game.name,
       subject?.name,
       game.level.name,
       stats && game.attempts > 0 ? t("{p}% dominado", { p: game.percent }) : null,
+      clock && game.timeAttackBest !== null ? t("Recorde: {n} acertos", { n: game.timeAttackBest }) : null,
+      noClock ? t("Sem contra o relógio") : null,
     ]
       .filter(Boolean)
       .join(". ");
     const el = h(
       "button",
-      { type: "button", class: "game-card", dataset: { subject: game.subjectSlug }, "aria-label": label, title: game.description },
+      { type: "button", class: "game-card", dataset: { subject: game.subjectSlug }, "aria-label": label, title: game.description, disabled: noClock },
       h("span", { class: "game-art", "aria-hidden": "true" }, h("span", { class: "game-icon" }, gameIcon(game.slug, subject?.icon))),
       h(
         "span",
         { class: "game-info" },
         h("strong", { class: "game-name" }, game.name),
         h("span", { class: "game-desc" }, game.description),
-        h("span", { class: "game-meta" }, levelBadge(game.level), stats && game.attempts > 0 ? statusChip(game.status) : null),
+        h(
+          "span",
+          { class: "game-meta" },
+          levelBadge(game.level),
+          stats && game.attempts > 0 ? statusChip(game.status) : null,
+          clock && game.timeAttack ? h("span", { class: "record-chip" }, game.timeAttackBest !== null ? t("🏆 Recorde: {n}", { n: game.timeAttackBest }) : t("⏱️ Sem recorde ainda")) : null,
+          noClock ? h("span", { class: "muted small" }, t("Pede calma: sem relógio")) : null,
+        ),
         stats
           ? h(
               "span",
@@ -234,20 +247,36 @@ export async function gamesPage() {
     }),
   );
 
-  // ---------- Desafio entre amigos ----------
-  const challengeHint = h(
-    "p",
-    { class: "challenge-hint", role: "status", hidden: true },
-    t("⚔️ Escolha o jogo do desafio. Você joga primeiro e depois manda o link: quem abrir joga os mesmos desafios."),
-  );
-  const challengeBtn = h("button", { type: "button", class: "btn btn-small challenge-toggle", "aria-pressed": "false" }, t("⚔️ Desafiar amigos"));
-  challengeBtn.addEventListener("click", () => {
-    challenging = !challenging;
-    challengeBtn.setAttribute("aria-pressed", String(challenging));
-    challengeBtn.textContent = challenging ? t("✕ Cancelar desafio") : t("⚔️ Desafiar amigos");
-    challengeHint.hidden = !challenging;
-    root.classList.toggle("is-challenging", challenging);
-  });
+  // ---------- Modos: desafio entre amigos e contra o relógio ----------
+  const modeHints = {
+    duelo: t("⚔️ Escolha o jogo do desafio. Você joga primeiro e depois manda o link: quem abrir joga os mesmos desafios."),
+    relogio: t("⏱️ Escolha um jogo: você tem {n} segundos para acertar o máximo que conseguir. Bata o seu recorde!", { n: data.timeAttackSeconds }),
+  };
+  const modeHint = h("p", { class: "challenge-hint", role: "status", hidden: true });
+  const modeButtons = {
+    duelo: { on: t("⚔️ Desafiar amigos"), off: t("✕ Cancelar desafio") },
+    relogio: { on: t("⏱️ Contra o relógio"), off: t("✕ Sair do contra o relógio") },
+  };
+  const modeBtn = (id) => {
+    const btn = h("button", { type: "button", class: `btn btn-small mode-toggle mode-toggle-${id}`, "aria-pressed": "false" }, modeButtons[id].on);
+    btn.addEventListener("click", () => setMode(mode === id ? "" : id));
+    return btn;
+  };
+  const challengeBtn = modeBtn("duelo");
+  const clockBtn = modeBtn("relogio");
+  const setMode = (next) => {
+    mode = next;
+    for (const [id, btn] of [["duelo", challengeBtn], ["relogio", clockBtn]]) {
+      btn.setAttribute("aria-pressed", String(mode === id));
+      btn.textContent = mode === id ? modeButtons[id].off : modeButtons[id].on;
+    }
+    modeHint.textContent = modeHints[mode] ?? "";
+    modeHint.dataset.mode = mode;
+    modeHint.hidden = !mode;
+    root.classList.toggle("is-challenging", mode === "duelo");
+    root.classList.toggle("is-clock", mode === "relogio");
+    render();
+  };
 
   render();
 
@@ -261,8 +290,8 @@ export async function gamesPage() {
       h("p", { class: "muted" }, t("Escolha um jogo e jogue quanto quiser. Cada partida tem {n} desafios, no seu ritmo.", { n: data.problemsPerGame })),
     ),
     search,
-    h("div", { class: "games-toolbar" }, h("div", { class: "filter-chips", role: "group", "aria-label": t("Filtrar jogos") }, chips), challengeBtn, statsToggle),
-    challengeHint,
+    h("div", { class: "games-toolbar" }, h("div", { class: "filter-chips", role: "group", "aria-label": t("Filtrar jogos") }, chips), clockBtn, challengeBtn, statsToggle),
+    modeHint,
     error,
     duels.length ? myDuels(duels) : null,
     content,

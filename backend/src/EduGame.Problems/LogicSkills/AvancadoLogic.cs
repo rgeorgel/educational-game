@@ -8,6 +8,7 @@ namespace EduGame.Problems.LogicSkills;
 public sealed class Sudoku6Generator : ProblemGenerator
 {
     public override string Key => "log.sudoku-6x6";
+    public override bool Quick => false; // longo demais para o contra o relógio
     public override string SkillSlug => "sudoku-6x6";
     public override string Level => "avancado";
 
@@ -206,6 +207,7 @@ public sealed class SymbolPuzzleGenerator : ProblemGenerator
 public sealed class WhoIsWhoGenerator : ProblemGenerator
 {
     public override string Key => "log.quem-e-quem";
+    public override bool Quick => false; // longo demais para o contra o relógio
     public override string SkillSlug => "quem-e-quem";
     public override string Level => "avancado";
 

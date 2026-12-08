@@ -96,3 +96,33 @@ public static class AvatarItems
     public static bool IsUnlocked(IReadOnlyList<AvatarItem> list, string slug, int xp) =>
         list.Any(i => i.Slug == slug && i.XpRequired <= xp);
 }
+
+/// <summary>
+/// Contra o relógio: 60 segundos para acertar o máximo de problemas de um jogo. O tempo conta a partir do
+/// primeiro problema servido; o placar é o número de acertos e o recorde é por jogo.
+/// Problemas um pouco mais fáceis que o domínio do jogador (é sobre agilidade) e sem dicas.
+/// </summary>
+public static class TimeAttack
+{
+    public const int Seconds = 60;
+    public static readonly TimeSpan Duration = TimeSpan.FromSeconds(Seconds);
+
+    /// <summary>Folga para a rede: uma resposta enviada no último segundo ainda vale.</summary>
+    public static readonly TimeSpan Grace = TimeSpan.FromSeconds(3);
+
+    /// <summary>Limite de problemas numa partida (ninguém deveria chegar perto).</summary>
+    public const int MaxProblems = 200;
+
+    /// <summary>XP por acerto: fixo e baixo, para a partida rápida não valer mais que jogar com calma. Erro não dá XP.</summary>
+    public const int XpPerCorrect = 3;
+
+    /// <summary>Dificuldade-alvo: um pouco abaixo do rating, com uma pequena variação.</summary>
+    public static int TargetDifficulty(int rating, Random rng) =>
+        Math.Clamp(rating - 150 + rng.Next(-75, 76), Rating.Min, Rating.Max);
+
+    public static DateTimeOffset Deadline(DateTimeOffset firstServedAt) => firstServedAt + Duration;
+
+    /// <summary>Segundos que faltam (0 quando acabou).</summary>
+    public static double SecondsLeft(DateTimeOffset firstServedAt, DateTimeOffset now) =>
+        Math.Max(0, (Deadline(firstServedAt) - now).TotalSeconds);
+}

@@ -29,6 +29,13 @@ export function shareText(s) {
       `${t("Jogue também:")} ${shareUrl("guardiao")}`,
     ].join("\n");
   }
+  if (s.mode === "relogio" && s.timeAttack) {
+    return [
+      `🧭 Educa Game · ⏱️ ${t("Contra o relógio")}`,
+      `${s.game?.name ?? subject}: ${t("{n} acertos em {s} segundos", { n: s.timeAttack.score, s: s.timeAttack.seconds })}${s.timeAttack.newRecord ? ` · ${t("🏆 novo recorde!")}` : ""}`,
+      `${t("Consegue bater?")} ${shareUrl("contra-o-relogio")}`,
+    ].join("\n");
+  }
   const stars = "★".repeat(s.stars) + "☆".repeat(3 - s.stars);
   return [`🧭 Educa Game · ${subject}`, `${s.stage?.name ?? t("Etapa")}: ${stars} (${score})`, squares, `${t("Jogue também:")} ${shareUrl("etapa")}`].join("\n");
 }
@@ -39,6 +46,7 @@ export function canShare(s) {
   if (s.mode === "diario") return true;
   if (s.mode === "guardiao") return Boolean(s.guardianPassed);
   if (s.mode === "etapa") return s.stars > 0;
+  if (s.mode === "relogio") return s.correct > 0;
   return false;
 }
 

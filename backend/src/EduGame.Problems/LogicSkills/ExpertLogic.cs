@@ -6,6 +6,7 @@ namespace EduGame.Problems.LogicSkills;
 public sealed class TruthTableGenerator : ProblemGenerator
 {
     public override string Key => "log.tabelas-verdade";
+    public override bool Quick => false; // longo demais para o contra o relógio
     public override string SkillSlug => "tabelas-verdade";
     public override string Level => "expert";
 
@@ -98,6 +99,7 @@ public sealed class TruthTableGenerator : ProblemGenerator
 public sealed class KnightsKnavesGenerator : ProblemGenerator
 {
     public override string Key => "log.cavaleiros-mentirosos";
+    public override bool Quick => false; // longo demais para o contra o relógio
     public override string SkillSlug => "cavaleiros-mentirosos";
     public override string Level => "expert";
 
@@ -181,6 +183,7 @@ public sealed class KnightsKnavesGenerator : ProblemGenerator
 public sealed class ComputationalThinkingGenerator : ProblemGenerator
 {
     public override string Key => "log.pensamento-computacional";
+    public override bool Quick => false; // longo demais para o contra o relógio
     public override string SkillSlug => "pensamento-computacional";
     public override string Level => "expert";
 

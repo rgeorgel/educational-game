@@ -27,6 +27,9 @@ public static class SessionModes
 
     /// <summary>Desafio entre amigos: os mesmos problemas para todos que abrem o link (ver <see cref="Sessions.Duel"/>).</summary>
     public const string Duel = "duelo";
+
+    /// <summary>Contra o relógio: 60 segundos para acertar o máximo de problemas de um jogo (ver <see cref="Progression.TimeAttack"/>).</summary>
+    public const string TimeAttack = "relogio";
 }
 
 /// <summary>Uma sessão de jogo: uma etapa, um Desafio do Guardião ou um teste de nivelamento.</summary>

@@ -1510,7 +1510,7 @@ details.level-section[open] {
 }
 
 /* ---------- Desafio entre amigos ---------- */
-.challenge-toggle[aria-pressed="true"] {
+.mode-toggle-duelo[aria-pressed="true"] {
   border-color: var(--danger);
   background: var(--danger-bg);
   color: var(--danger);
@@ -1672,5 +1672,176 @@ details.level-section[open] {
   .duel-score {
     grid-column: 3;
     justify-items: start;
+  }
+}
+
+/* ---------- Contra o relógio ---------- */
+
+.mode-toggle-relogio[aria-pressed="true"] {
+  border-color: var(--warning);
+  background: var(--warning-bg);
+  color: var(--text);
+}
+
+.challenge-hint[data-mode="relogio"] {
+  border-color: var(--warning);
+  background: var(--warning-bg);
+}
+
+.games-page.is-clock .game-card:not(:disabled) {
+  outline: 2px dashed color-mix(in srgb, var(--warning) 70%, transparent);
+  outline-offset: 2px;
+}
+
+.games-page.is-clock .game-card:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.6);
+}
+
+.record-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--warning-bg);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ta-top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+}
+
+.ta-bar {
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.ta-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--success), var(--warning));
+  transform-origin: left center;
+  transition: transform 0.1s linear;
+}
+
+.ta-clock {
+  min-width: 2.5ch;
+  font-size: 1.5rem;
+  font-weight: 900;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.ta-score {
+  position: relative;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--success-bg);
+  color: var(--success);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-attack.is-ending .ta-bar-fill {
+  background: var(--danger);
+}
+
+.time-attack.is-ending .ta-clock {
+  color: var(--danger);
+  animation: ta-pulse 1s ease-in-out infinite;
+}
+
+@keyframes ta-pulse {
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+.ta-card {
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.ta-card.is-correct {
+  border-color: var(--success);
+  background: color-mix(in srgb, var(--success-bg) 60%, var(--surface));
+}
+
+.ta-card.is-wrong {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger-bg) 60%, var(--surface));
+}
+
+.ta-flash {
+  min-height: 1.5em;
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.ta-over {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lift);
+  font-size: 1.25rem;
+}
+
+.ta-over strong {
+  font-size: 2rem;
+}
+
+.time-attack.is-over .ta-card {
+  opacity: 0.5;
+}
+
+.ta-rules {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+  padding-inline-start: 1.25em;
+  text-align: start;
+}
+
+.ta-countdown {
+  margin: var(--space-4) 0;
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.ta-countdown.pop {
+  animation: bump 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.ta-big-score {
+  display: grid;
+  justify-items: center;
+  margin: 0;
+}
+
+.ta-big-score strong {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time-attack.is-ending .ta-clock,
+  .ta-countdown.pop {
+    animation: none;
   }
 }

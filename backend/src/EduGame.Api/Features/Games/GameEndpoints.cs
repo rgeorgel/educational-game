@@ -2,6 +2,8 @@ using EduGame.Api.Common;
 using EduGame.Api.Features.Progress;
 using EduGame.Api.Features.Sessions;
 using EduGame.Domain.Progression;
+using EduGame.Domain.Sessions;
+using EduGame.Problems;
 using EduGame.Infrastructure;
 using Microsoft.EntityFrameworkCore;
 using static EduGame.Problems.Lang;
@@ -18,6 +20,8 @@ public static class GameEndpoints
 
     /// <param name="Percent">Quanto o jogador já andou rumo ao domínio deste jogo (0 a 100).</param>
     /// <param name="AboveLevel">O jogo é de um nível acima do nível atual do jogador no tópico (vai ser puxado).</param>
+    /// <param name="TimeAttack">O jogo tem o modo contra o relógio (tem problemas rápidos de resolver).</param>
+    /// <param name="TimeAttackBest">Recorde do jogador no contra o relógio deste jogo (null se nunca jogou).</param>
     public sealed record GameDto(
         string Slug,
         string Name,
@@ -31,9 +35,11 @@ public static class GameEndpoints
         int Percent,
         int Attempts,
         int Correct,
-        DateTimeOffset? LastPlayedAt);
+        DateTimeOffset? LastPlayedAt,
+        bool TimeAttack,
+        int? TimeAttackBest);
 
-    public sealed record GamesResponse(IReadOnlyList<GameSubjectDto> Subjects, IReadOnlyList<GameDto> Games, int ProblemsPerGame);
+    public sealed record GamesResponse(IReadOnlyList<GameSubjectDto> Subjects, IReadOnlyList<GameDto> Games, int ProblemsPerGame, int TimeAttackSeconds);
 
     public static void MapGames(this RouteGroupBuilder api)
     {
@@ -55,6 +61,14 @@ public static class GameEndpoints
                 .Select(s => new { s.Id, s.Slug, s.Name, s.Description, s.SubjectId, s.Order, LevelSlug = s.Level!.Slug, LevelName = s.Level.Name, LevelIcon = s.Level.Icon, LevelOrder = s.Level.Order })
                 .ToListAsync(ct);
             var masteries = await db.SkillMasteries.AsNoTracking().Where(m => m.ProfileId == profileId).ToDictionaryAsync(m => m.SkillId, ct);
+            var quickSkills = (await db.ProblemTemplates.AsNoTracking().Where(t => t.Active).Select(t => new { t.SkillId, t.GeneratorKey }).ToListAsync(ct))
+                .Where(t => ProblemFactory.Default.IsQuick(t.GeneratorKey)).Select(t => t.SkillId).ToHashSet();
+            var records = (await db.GameSessions.AsNoTracking()
+                    .Where(s => s.ProfileId == profileId && s.Mode == SessionModes.TimeAttack)
+                    .Select(s => new { s.SkillIds, s.CorrectCount }).ToListAsync(ct))
+                .Where(s => s.SkillIds.Count == 1)
+                .GroupBy(s => s.SkillIds[0])
+                .ToDictionary(g => g.Key, g => g.Max(s => s.CorrectCount));
 
             var now = clock.Now;
             var subjectOrder = subjects.ToDictionary(s => s.Id, s => s.Order);
@@ -77,7 +91,9 @@ public static class GameEndpoints
                         Percent: (int)Math.Floor(LevelProgress.SkillProgress(def, m?.Rating) * 100),
                         m?.AttemptsCount ?? 0,
                         m?.CorrectCount ?? 0,
-                        played ? m!.LastPracticedAt : null);
+                        played ? m!.LastPracticedAt : null,
+                        quickSkills.Contains(s.Id),
+                        records.TryGetValue(s.Id, out var best) ? best : null);
                 })
                 .ToList();
 
@@ -87,7 +103,7 @@ public static class GameEndpoints
                 return new GameSubjectDto(s.Slug, s.Name, s.Icon, new LevelDto(l.Slug, l.Name, l.Icon));
             }).ToList();
 
-            return Results.Ok(new GamesResponse(subjectDtos, games, SessionService.FreePlayProblemCount));
+            return Results.Ok(new GamesResponse(subjectDtos, games, SessionService.FreePlayProblemCount, Domain.Progression.TimeAttack.Seconds));
         }).RequireAuthorization().WithTags("Games");
     }
 }

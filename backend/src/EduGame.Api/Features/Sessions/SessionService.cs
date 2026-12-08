@@ -33,7 +33,8 @@ public sealed record ProblemDto(
     bool AcceptsDecimal,
     int HintsTotal,
     IReadOnlyList<string> Hints,
-    SkillRef Skill);
+    SkillRef Skill,
+    double? SecondsLeft = null);
 
 public sealed record NextProblemResponse(bool Done, ProblemDto? Problem);
 
@@ -75,7 +76,13 @@ public sealed record SessionSummary(
     IReadOnlyList<string> Marks,
     DateOnly? DailyDate,
     SkillRef? Game,
-    string? DuelCode);
+    string? DuelCode,
+    TimeAttackResult? TimeAttack = null);
+
+/// <summary>Resultado de uma partida contra o relógio.</summary>
+/// <param name="Score">Acertos dentro do tempo.</param>
+/// <param name="PreviousBest">Melhor placar neste jogo antes desta partida (null na primeira vez).</param>
+public sealed record TimeAttackResult(int Seconds, int Score, int Answered, int? PreviousBest, bool NewRecord);
 
 public enum SessionError { NotFound, Locked, Finished, AlreadyAnswered, NotServed, NoHintsLeft, NotAvailable }
 
@@ -245,6 +252,33 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
             ProblemCount = FreePlayProblemCount,
         }, ct);
     }
+
+    /// <summary>
+    /// Contra o relógio: 60 segundos com os problemas rápidos de um jogo. Jogos só com Sudoku, grades ou
+    /// enigmas longos não têm esse modo.
+    /// </summary>
+    public async Task<GameSession> StartTimeAttackAsync(PlayerProfile profile, Subject subject, string skillSlug, CancellationToken ct)
+    {
+        var skill = await db.Skills.SingleOrDefaultAsync(s => s.SubjectId == subject.Id && s.Slug == skillSlug && s.Templates.Any(t => t.Active), ct)
+            ?? throw new SessionException(SessionError.NotFound, Tr("Jogo não encontrado.", "Game not found.", "Juego no encontrado."));
+        if ((await QuickKeysAsync(skill.Id, ct)).Count == 0)
+            throw new SessionException(SessionError.NotAvailable, Tr(
+                "Este jogo não tem o modo contra o relógio: os problemas dele pedem calma.",
+                "This game has no time attack mode: its problems need time to think.",
+                "Este juego no tiene el modo contrarreloj: sus problemas piden calma."));
+        return await CreateAsync(new GameSession
+        {
+            ProfileId = profile.Id,
+            SubjectId = subject.Id,
+            Mode = SessionModes.TimeAttack,
+            SkillIds = [skill.Id],
+            ProblemCount = TimeAttack.MaxProblems,
+        }, ct);
+    }
+
+    /// <summary>Geradores ativos da habilidade que entram no contra o relógio.</summary>
+    private async Task<List<string>> QuickKeysAsync(int skillId, CancellationToken ct) =>
+        [.. (await db.ProblemTemplates.Where(t => t.SkillId == skillId && t.Active).Select(t => t.GeneratorKey).ToListAsync(ct)).Where(Factory.IsQuick)];
 
     /// <summary>
     /// Desafio entre amigos: cria o desafio de um jogo e já começa a partida de quem criou.
@@ -441,8 +475,15 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
         if (session.IsFinished) return new(true, null);
 
         var problems = await LoadProblemsAsync(session.Id, ct);
+        if (session.Mode == SessionModes.TimeAttack && problems.Count > 0 && clock.Now >= TimeAttack.Deadline(problems[0].ServedAt))
+        {
+            // O tempo acabou: fecha a partida (o cliente chama "próximo" quando o cronômetro zera).
+            await FinishAsync(session, await GetOrCreateSubjectProgressAsync(session.ProfileId, session.SubjectId, ct), clock.Now, ct);
+            await db.SaveChangesAsync(ct);
+            return new(true, null);
+        }
         var pending = problems.LastOrDefault(p => p.Attempt is null);
-        if (pending is not null) return new(false, await ToDtoAsync(pending, session, ct));
+        if (pending is not null) return new(false, await ToDtoAsync(pending, session, ct, problems[0].ServedAt));
         if (problems.Count >= session.ProblemCount) return new(true, null);
 
         if (session.Mode == SessionModes.Duel)
@@ -484,7 +525,7 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
         };
         db.SessionProblems.Add(problem);
         await db.SaveChangesAsync(ct);
-        return new(false, await ToDtoAsync(problem, session, ct));
+        return new(false, await ToDtoAsync(problem, session, ct, problems.FirstOrDefault()?.ServedAt ?? problem.ServedAt));
     }
 
     /// <summary>Monta o problema <paramref name="order"/> do desafio a partir da receita guardada (igual para todos).</summary>
@@ -539,6 +580,13 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
             var dailySkill = skillIds[DailyChallenge.Pick(daySeed, skillIds.Count)];
             var dailyKeys = await db.ProblemTemplates.Where(t => t.SkillId == dailySkill && t.Active).OrderBy(t => t.GeneratorKey).Select(t => t.GeneratorKey).ToListAsync(ct);
             return (dailySkill, dailyKeys[DailyChallenge.Pick(daySeed / 7, dailyKeys.Count)], DailyChallenge.TargetDifficulty(LevelProgress.BySlug(level.Slug)), daySeed);
+        }
+
+        if (session.Mode == SessionModes.TimeAttack)
+        {
+            var quickSkill = session.SkillIds.Single();
+            var quickKeys = await QuickKeysAsync(quickSkill, ct);
+            return (quickSkill, quickKeys[Random.Shared.Next(quickKeys.Count)], TimeAttack.TargetDifficulty(await RatingOfAsync(session.ProfileId, quickSkill, ct), Random.Shared), null);
         }
 
         var candidates = session.SkillIds;
@@ -634,6 +682,8 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
             throw new SessionException(SessionError.AlreadyAnswered, Tr("Este problema já foi respondido.", "This problem has already been answered.", "Este problema ya fue respondido."));
         if (session.Mode == SessionModes.Placement)
             throw new SessionException(SessionError.NoHintsLeft, Tr("No teste de nivelamento não há dicas — tudo bem não saber!", "There are no hints in the placement test — it's okay not to know!", "En la prueba de nivel no hay pistas: ¡no pasa nada por no saber!"));
+        if (session.Mode == SessionModes.TimeAttack)
+            throw new SessionException(SessionError.NoHintsLeft, Tr("Contra o relógio não tem dicas.", "There are no hints in time attack.", "En contrarreloj no hay pistas."));
         if (problem.HintsRevealed >= problem.Content.Hints.Count)
             throw new SessionException(SessionError.NoHintsLeft, Tr("Não há mais dicas para este problema.", "There are no more hints for this problem.", "No hay más pistas para este problema."));
 
@@ -651,23 +701,44 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
             throw new SessionException(SessionError.AlreadyAnswered, Tr("Este problema já foi respondido.", "This problem has already been answered.", "Este problema ya fue respondido."));
 
         var now = clock.Now;
+        var timeAttack = session.Mode == SessionModes.TimeAttack;
+        DateTimeOffset? deadline = null;
+        if (timeAttack)
+        {
+            var firstServedAt = await db.SessionProblems.Where(p => p.SessionId == session.Id).MinAsync(p => p.ServedAt, ct);
+            deadline = TimeAttack.Deadline(firstServedAt);
+            if (now > deadline + TimeAttack.Grace)
+            {
+                // Resposta depois do tempo (com folga para a rede): não conta, e a partida fecha.
+                await FinishAsync(session, await GetOrCreateSubjectProgressAsync(session.ProfileId, session.SubjectId, ct), now, ct);
+                await db.SaveChangesAsync(ct);
+                throw new SessionException(SessionError.Finished, Tr("O tempo acabou!", "Time's up!", "¡Se acabó el tiempo!"));
+            }
+        }
         var correct = AnswerChecker.IsCorrect(problem.Content, answer);
 
-        // Domínio da habilidade
+        // Domínio da habilidade. No contra o relógio não muda: a pressa e os problemas mais fáceis
+        // distorceriam o rating (o recorde do jogo é a medida desse modo).
         var mastery = await db.SkillMasteries.SingleOrDefaultAsync(m => m.ProfileId == session.ProfileId && m.SkillId == problem.SkillId, ct);
-        if (mastery is null)
+        if (mastery is null && !timeAttack)
         {
             mastery = new SkillMastery { ProfileId = session.ProfileId, SkillId = problem.SkillId, Rating = await InitialRatingAsync(problem.SkillId, ct) };
             db.SkillMasteries.Add(mastery);
         }
-        var ratingBefore = mastery.Rating;
-        mastery.Rating = Rating.Update(mastery.Rating, problem.Difficulty, Rating.Outcome(correct, problem.HintsRevealed), mastery.AttemptsCount);
-        mastery.AttemptsCount++;
-        if (correct) mastery.CorrectCount++;
-        mastery.LastPracticedAt = now;
+        var ratingBefore = mastery?.Rating ?? await InitialRatingAsync(problem.SkillId, ct);
+        if (mastery is not null && !timeAttack)
+        {
+            mastery.Rating = Rating.Update(mastery.Rating, problem.Difficulty, Rating.Outcome(correct, problem.HintsRevealed), mastery.AttemptsCount);
+            mastery.AttemptsCount++;
+            if (correct) mastery.CorrectCount++;
+            mastery.LastPracticedAt = now;
+        }
+        var ratingAfter = mastery?.Rating ?? ratingBefore;
 
         // XP e atividade do dia
-        var xp = Rewards.Xp(correct, problem.Difficulty, problem.HintsRevealed);
+        var xp = timeAttack
+            ? (correct ? TimeAttack.XpPerCorrect : 0)
+            : Rewards.Xp(correct, problem.Difficulty, problem.HintsRevealed);
         if (session.Mode == SessionModes.Daily && correct) xp *= DailyChallenge.XpMultiplier;
         var subjectProgress = await GetOrCreateSubjectProgressAsync(session.ProfileId, session.SubjectId, ct);
         subjectProgress.Xp += xp;
@@ -688,7 +759,7 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
             HintsUsed = problem.HintsRevealed,
             TimeMs = (int)Math.Clamp((now - problem.ServedAt).TotalMilliseconds, 0, 600_000),
             RatingBefore = ratingBefore,
-            RatingAfter = mastery.Rating,
+            RatingAfter = ratingAfter,
             XpEarned = xp,
             CreatedAt = now,
         };
@@ -702,7 +773,8 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
         try
         {
             await db.SaveChangesAsync(ct);
-            if (answered >= session.ProblemCount)
+            // Contra o relógio: uma resposta que chega já no fim do tempo (dentro da folga) fecha a partida.
+            if (answered >= session.ProblemCount || (deadline is { } d && now >= d))
             {
                 await FinishAsync(session, subjectProgress, now, ct);
                 await db.SaveChangesAsync(ct);
@@ -720,7 +792,7 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
             problem.Content.Explanation,
             xp,
             ratingBefore,
-            mastery.Rating,
+            ratingAfter,
             answered,
             session.CorrectCount,
             session.ProblemCount,
@@ -732,7 +804,17 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
     private async Task FinishAsync(GameSession session, SubjectProgress subjectProgress, DateTimeOffset now, CancellationToken ct)
     {
         session.FinishedAt = now;
-        session.Stars = Rewards.Stars(session.CorrectCount, session.ProblemCount);
+        if (session.Mode == SessionModes.TimeAttack)
+        {
+            // Sem estrelas: o placar é o número de acertos. O total passa a ser quantos problemas ele respondeu.
+            // (A resposta que fecha a partida já foi salva antes de chegar aqui.)
+            session.ProblemCount = await db.SessionProblems.CountAsync(p => p.SessionId == session.Id && p.Attempt != null, ct);
+            session.Stars = null;
+        }
+        else
+        {
+            session.Stars = Rewards.Stars(session.CorrectCount, session.ProblemCount);
+        }
 
         switch (session.Mode)
         {
@@ -887,7 +969,7 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
 
         // Jogo livre: qual jogo foi jogado (para "jogar de novo" e para o título do resultado).
         SkillRef? game = null;
-        if (session.Mode is SessionModes.FreePlay or SessionModes.Duel && session.SkillIds is [var gameSkillId])
+        if (session.Mode is SessionModes.FreePlay or SessionModes.Duel or SessionModes.TimeAttack && session.SkillIds is [var gameSkillId])
             game = await db.Skills.Where(s => s.Id == gameSkillId).Select(s => new SkillRef(s.Slug, s.Name)).SingleAsync(ct);
 
         return new SessionSummary(
@@ -913,7 +995,19 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
             marks,
             session.DailyDate,
             game,
-            session.DuelId is { } duelId ? await db.Duels.Where(d => d.Id == duelId).Select(d => d.Code).SingleOrDefaultAsync(ct) : null);
+            session.DuelId is { } duelId ? await db.Duels.Where(d => d.Id == duelId).Select(d => d.Code).SingleOrDefaultAsync(ct) : null,
+            session.Mode == SessionModes.TimeAttack ? await TimeAttackResultAsync(session, answered, ct) : null);
+    }
+
+    private async Task<TimeAttackResult> TimeAttackResultAsync(GameSession session, int answered, CancellationToken ct)
+    {
+        var skillId = session.SkillIds.Single();
+        var previous = await db.GameSessions
+            .Where(s => s.ProfileId == session.ProfileId && s.Mode == SessionModes.TimeAttack && s.Id != session.Id
+                && s.StartedAt < session.StartedAt && s.SkillIds.Contains(skillId))
+            .MaxAsync(s => (int?)s.CorrectCount, ct);
+        var newRecord = session.CorrectCount > 0 && session.CorrectCount > (previous ?? 0);
+        return new TimeAttackResult(TimeAttack.Seconds, session.CorrectCount, answered, previous, newRecord);
     }
 
     // ---------- Auxiliares ----------
@@ -932,14 +1026,16 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
         await db.SessionProblems.Include(p => p.Attempt).SingleOrDefaultAsync(p => p.Id == problemId && p.SessionId == session.Id, ct)
         ?? throw new SessionException(SessionError.NotServed, Tr("Problema não encontrado nesta sessão.", "Problem not found in this session.", "Problema no encontrado en esta sesión."));
 
-    private async Task<ProblemDto> ToDtoAsync(SessionProblem p, GameSession session, CancellationToken ct)
+    private async Task<ProblemDto> ToDtoAsync(SessionProblem p, GameSession session, CancellationToken ct, DateTimeOffset? firstServedAt = null)
     {
         var skill = await db.Skills.Where(s => s.Id == p.SkillId).Select(s => new SkillRef(s.Slug, s.Name)).SingleAsync(ct);
         var c = p.Content;
-        var hintsTotal = session.Mode == SessionModes.Placement ? 0 : c.Hints.Count;
+        var timeAttack = session.Mode == SessionModes.TimeAttack;
+        var hintsTotal = session.Mode == SessionModes.Placement || timeAttack ? 0 : c.Hints.Count;
         return new ProblemDto(
             p.Id, p.Order + 1, session.ProblemCount, session.Mode, c.Type, c.Prompt, c.Visual, c.Choices, c.Sequence, c.Code,
             c.Grid, c.Figure, c.AcceptsNegative, c.AcceptsDecimal,
-            hintsTotal, [.. c.Hints.Take(p.HintsRevealed)], skill);
+            hintsTotal, [.. c.Hints.Take(p.HintsRevealed)], skill,
+            timeAttack ? TimeAttack.SecondsLeft(firstServedAt ?? p.ServedAt, clock.Now) : null);
     }
 }

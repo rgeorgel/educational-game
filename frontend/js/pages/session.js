@@ -28,7 +28,7 @@ const MODE_LABEL = {
 };
 
 /** Texto lido em voz alta: enunciado, figuras/código e as opções. */
-function readable(problem) {
+export function readable(problem) {
   const parts = [problem.prompt];
   if (problem.visual) parts.push(problem.visual.replace(/\n/g, ". "));
   if (problem.code) parts.push(problem.code.replace(/←/g, ` ${t("recebe")} `).replace(/\n/g, ". "));
@@ -91,6 +91,11 @@ export async function sessionPage({ sessionId }) {
     }
     if (next.done) {
       navigate(`/resultado/${sessionId}`, { replace: true });
+      return;
+    }
+    // Partida contra o relógio aberta pelo endereço comum: vai para a tela com cronômetro.
+    if (next.problem.mode === "relogio") {
+      navigate(`/relogio/${sessionId}`, { replace: true });
       return;
     }
     showProblem(next.problem);

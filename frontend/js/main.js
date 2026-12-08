@@ -16,7 +16,7 @@ import { guardianPage } from "./pages/guardian.js";
 import { settingsPage } from "./pages/settings.js";
 import { avatarView } from "./pages/shared.js";
 import { stopSpeaking } from "./voice.js";
-import { gamesPage } from "./pages/games.js";
+import { gameLinkPage, gamesPage } from "./pages/games.js";
 import { duelPage } from "./pages/duel.js";
 import { homePage } from "./pages/home.js";
 import { mapPage } from "./pages/map.js";
@@ -46,6 +46,7 @@ route("/esqueci", forgotPasswordPage, { title: "Esqueci minha senha" });
 route("/nova-senha/:userId/:token", resetPasswordPage, { title: "Nova senha" });
 route("/perfis", profilesPage, { title: "Perfis" });
 route("/jogos", gamesPage, { title: "Jogos" });
+route("/jogo/:slug", gameLinkPage, { title: "Jogos" });
 route("/desafio/:code", duelPage, { title: "Desafio entre amigos" });
 route("/mapa/:subject", mapPage, { title: "Mapa" });
 route("/jogar/:sessionId", sessionPage, { title: "Jogando" });
@@ -72,6 +73,11 @@ setGuard((path) => {
   if (path.startsWith("/desafio/")) return null;
   // Link do e-mail de nova senha: abre mesmo com outra conta (ou convidado) neste aparelho.
   if (path.startsWith("/nova-senha/")) return null;
+  // Link direto para um jogo (páginas públicas /jogos/…): sem conta ou sem perfil, volta para ele depois de entrar.
+  if (path.startsWith("/jogo/") && (!store.state.me || !store.profile)) {
+    store.setReturnTo(path);
+    return store.state.me ? "/perfis" : "/entrar";
+  }
   if (path === "/esqueci") return store.state.me && !store.state.me.isGuest ? "/" : null;
   if (!store.state.me) return PUBLIC.includes(path) ? null : "/entrar";
   if (PUBLIC.includes(path)) return "/";

@@ -100,9 +100,10 @@ public sealed class MoneyAndTimeGenerator : ProblemGenerator
         });
         var content = new ProblemContent(
             ProblemTypes.Numero,
-            Tr($"{what} começou às {start} horas e terminou às {end} horas. Quantas horas durou?",
+            // "à 1 hora" / "a la 1" (singular); "às 3 horas" / "a las 3".
+            Tr($"{what} começou {(start == 1 ? "à 1 hora" : $"às {start} horas")} e terminou às {end} horas. Quantas horas durou?",
                $"{what} started at {start} o'clock and ended at {end} o'clock. How many hours did it last?",
-               $"{what} empezó a las {start} y terminó a las {end}. ¿Cuántas horas duró?"),
+               $"{what} empezó {(start == 1 ? "a la 1" : $"a las {start}")} y terminó a las {end}. ¿Cuántas horas duró?"),
             (end - start).ToString(),
             [Tr($"Conte quantas horas há do {start} até o {end}.", $"Count how many hours there are from {start} to {end}.", $"Cuenta cuántas horas hay del {start} al {end}."), $"{end} − {start} = ?"],
             Tr($"{end} − {start} = {end - start} horas", $"{end} − {start} = {end - start} hours", $"{end} − {start} = {end - start} horas"));

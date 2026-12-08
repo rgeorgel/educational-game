@@ -32,6 +32,7 @@ async function personalize() {
     if (!res.ok) return;
     const me = await res.json();
     const name = me.profiles?.[0]?.nickname;
+    // Os botões de um jogo específico (data-cta="game", nas páginas /jogos/…) continuam abrindo aquele jogo.
     for (const link of document.querySelectorAll('[data-cta="play"]')) {
       link.href = game("#/");
       link.textContent = name && me.profiles.length === 1 ? TEXT.continueAs.replace("{nome}", name) : TEXT.continue;

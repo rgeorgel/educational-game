@@ -32,7 +32,7 @@ export async function profilesPage() {
             class: "profile-card",
             onClick: () => {
               store.setProfile(p.id);
-              navigate("/");
+              navigate(store.takeReturnTo() ?? "/");
             },
           },
           avatarView(p, "lg"),
@@ -86,7 +86,7 @@ export async function profilesPage() {
       });
       store.addProfile(profile);
       store.setProfile(profile.id);
-      navigate("/");
+      navigate(store.takeReturnTo() ?? "/");
     } catch (err) {
       error.textContent = errorMessage(err);
       error.hidden = false;

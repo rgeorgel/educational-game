@@ -58,7 +58,7 @@ class Lang:
     prefix: str  # "" (português) ou "/en", "/es"
     months: list[str]
     t: dict[str, str]
-    pages: dict[str, str]  # início, professores, termos, privacidade
+    pages: dict[str, str]  # início, professores, termos, privacidade, jogos
 
     @property
     def blog_path(self) -> str:
@@ -82,13 +82,14 @@ LANGS = [
         out=FRONTEND / "blog",
         prefix="",
         months=["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
-        pages={"home": "/", "teachers": "/professores", "terms": "/termos", "privacy": "/privacidade"},
+        pages={"home": "/", "teachers": "/professores", "terms": "/termos", "privacy": "/privacidade", "games": "/jogos"},
         t={
             "skip": "Pular para o conteúdo",
             "main": "Principal",
             "footer": "Rodapé",
             "home": "Início",
             "teachers": "Professores",
+            "games": "Jogos",
             "play": "Jogar",
             "play_now": "Jogar agora",
             "terms": "Termos de uso",
@@ -117,13 +118,14 @@ LANGS = [
         out=FRONTEND / "en" / "blog",
         prefix="/en",
         months=["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-        pages={"home": "/en/", "teachers": "/en/teachers", "terms": "/en/terms", "privacy": "/en/privacy"},
+        pages={"home": "/en/", "teachers": "/en/teachers", "terms": "/en/terms", "privacy": "/en/privacy", "games": "/en/games"},
         t={
             "skip": "Skip to content",
             "main": "Main",
             "footer": "Footer",
             "home": "Home",
             "teachers": "Teachers",
+            "games": "Games",
             "play": "Play",
             "play_now": "Play now",
             "terms": "Terms of use",
@@ -152,13 +154,14 @@ LANGS = [
         out=FRONTEND / "es" / "blog",
         prefix="/es",
         months=["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
-        pages={"home": "/es/", "teachers": "/es/profesores", "terms": "/es/terminos", "privacy": "/es/privacidad"},
+        pages={"home": "/es/", "teachers": "/es/profesores", "terms": "/es/terminos", "privacy": "/es/privacidad", "games": "/es/juegos"},
         t={
             "skip": "Saltar al contenido",
             "main": "Principal",
             "footer": "Pie de página",
             "home": "Inicio",
             "teachers": "Profesores",
+            "games": "Juegos",
             "play": "Jugar",
             "play_now": "Jugar ahora",
             "terms": "Términos de uso",
@@ -262,9 +265,19 @@ def alternate_links(alternates: dict[str, str]) -> str:
     return "\n".join(lines)
 
 
-def head(lang: Lang, title: str, description: str, canonical: str, og_type: str, structured: dict, alternates: dict[str, str]) -> str:
+def head(lang: Lang, title: str, description: str, canonical: str, og_type: str, structured: dict, alternates: dict[str, str], current: str = "blog") -> str:
+    """Cabeçalho das páginas estáticas geradas (blog e jogos). current: item do menu marcado ("blog" ou "games")."""
     t, d, c = html.escape(title), html.escape(description), html.escape(canonical)
     tx = lang.t
+
+    def here(item: str) -> str:
+        return ' aria-current="page"' if item == current else ""
+
+    feed = (
+        f'    <link rel="alternate" type="application/rss+xml" title="{html.escape(tx["blog_name"])}" href="{lang.blog_path}/feed.xml" />\n'
+        if current == "blog"
+        else ""
+    )
     return f"""<!doctype html>
 <html lang="{lang.html_lang}" data-theme="light">
   <head>
@@ -294,8 +307,7 @@ def head(lang: Lang, title: str, description: str, canonical: str, og_type: str,
 {ld_json(structured)}
     </script>
     <link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title="{html.escape(tx["blog_name"])}" href="{lang.blog_path}/feed.xml" />
-    <link rel="stylesheet" href="/css/tokens.css" />
+{feed}    <link rel="stylesheet" href="/css/tokens.css" />
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/landing.css" />
     <script type="module" src="/js/landing.js"></script>
@@ -309,7 +321,8 @@ def head(lang: Lang, title: str, description: str, canonical: str, og_type: str,
         <nav class="lp-nav" aria-label="{tx["main"]}">
           <a href="{lang.pages["home"]}" class="lp-nav-link">{tx["home"]}</a>
           <a href="{lang.pages["teachers"]}" class="lp-nav-link">{tx["teachers"]}</a>
-          <a href="{lang.blog_path}" class="lp-nav-link" aria-current="page">Blog</a>
+          <a href="{lang.pages["games"]}" class="lp-nav-link"{here("games")}>{tx["games"]}</a>
+          <a href="{lang.blog_path}" class="lp-nav-link"{here("blog")}>Blog</a>
           <a href="#idiomas" class="lp-nav-link" title="Idioma · Language · Idioma" aria-label="Idioma · Language · Idioma">🌐</a>
           <a href="{lang.game("/entrar")}" class="lp-btn lp-btn-primary lp-btn-small" data-cta="play">{tx["play_now"]}</a>
         </nav>
@@ -332,6 +345,7 @@ def footer(lang: Lang, alternates: dict[str, str]) -> str:
         <nav aria-label="{tx["footer"]}">
           <a href="{lang.pages["home"]}">{tx["home"]}</a>
           <a href="{lang.game("/entrar")}">{tx["play"]}</a>
+          <a href="{lang.pages["games"]}">{tx["games"]}</a>
           <a href="{lang.pages["teachers"]}">{tx["teachers"]}</a>
           <a href="{lang.blog_path}">Blog</a>
           <a href="{lang.pages["terms"]}">{tx["terms"]}</a>

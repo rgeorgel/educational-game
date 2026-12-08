@@ -304,6 +304,26 @@ Páginas estáticas em `/blog` (lista) e `/blog/nome-do-post`, feitas para o Goo
 - Depois do deploy, envie o `sitemap.xml` no Google Search Console para os posts novos serem encontrados mais rápido.
 - Também depois do deploy, avise o Bing e outros buscadores pelo IndexNow: `python3 scripts/indexnow.py --desde AAAA-MM-DD` (só as páginas com `lastmod` a partir dessa data), `python3 scripts/indexnow.py /blog/nome-do-post` (páginas escolhidas) ou sem argumentos (o sitemap inteiro). A chave é o arquivo `frontend/<chave>.txt`; não apague nem renomeie. O Google não usa IndexNow.
 
+## Páginas dos jogos
+
+Uma página pública para cada jogo, feita para o Google encontrar o site: `/jogos` (lista) e `/jogos/<slug da habilidade>`, com as traduções em `/en/games/<nome em inglês>` e `/es/juegos/<nombre en español>`.
+
+- Cada página tem a descrição, o nível, 3 exemplos de desafios com a resposta e a explicação (escondidas em "Ver resposta"), como o jogo funciona, as habilidades da BNCC e outros jogos do mesmo tópico.
+- O botão "Jogar agora" abre `/jogar#/jogo/<slug>`, que começa uma partida livre daquele jogo. Sem conta, passa antes por "Jogar agora" (convidado) e volta para o jogo.
+- Os dados vêm de `content/jogos/catalogo.json`, exportado do backend (nomes, descrições, BNCC e exemplos criados pelos próprios geradores, com sementes fixas). Os ícones vêm de `frontend/js/pages/games.js`.
+- Depois de mudar o currículo, os nomes ou os geradores, exporte o catálogo e gere as páginas de novo (o teste `GamePagesCatalogTests` e o CI avisam quando esquecer):
+
+```bash
+dotnet run --project backend/src/EduGame.Api -- catalogo exportar "$PWD/content/jogos/catalogo.json"
+```
+
+```bash
+python3 scripts/build_games.py
+```
+
+- Não edite `frontend/jogos/`, `frontend/en/games/` nem `frontend/es/juegos/` à mão: são apagados e gerados de novo a cada execução. O script também atualiza o `sitemap.xml` e o `llms.txt`.
+- Os endereços em inglês e espanhol saem do nome do jogo no idioma: renomear um jogo muda o endereço.
+
 ## Painel de super admin
 
 Um painel para acompanhar o uso do jogo e gerenciar os planos das pessoas. Ele roda como um **serviço separado** (`edugame-admin`, pasta `admin/`):

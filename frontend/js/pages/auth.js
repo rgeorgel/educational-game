@@ -61,7 +61,8 @@ export async function authPage(initialTab) {
           const me = await api.startAsGuest(data.nickname, data.avatar);
           store.setMe(me);
           store.setProfile(me.profiles[0].id);
-          navigate("/");
+          // Veio do link de um jogo (página pública): vai direto para ele.
+          navigate(store.takeReturnTo() ?? "/");
         } catch (err) {
           showError(playError, errorMessage(err));
         } finally {

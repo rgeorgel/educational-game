@@ -27,6 +27,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Traduções do jogo (inglês e espanhol) completas
         run: python3 scripts/check_i18n.py --sobras
+      - name: Páginas dos jogos geradas a partir do catálogo (rode scripts/build_games.py e faça o commit)
+        run: python3 scripts/build_games.py && git diff --exit-code -- frontend/jogos frontend/en/games frontend/es/juegos frontend/sitemap.xml frontend/llms.txt
 
   docker:
     runs-on: ubuntu-latest

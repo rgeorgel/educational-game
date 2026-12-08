@@ -299,6 +299,35 @@ export async function gamesPage() {
   return root;
 }
 
+/**
+ * Link direto para um jogo (#/jogo/sudoku-6x6), usado pelo "Jogar agora" das páginas públicas de cada jogo
+ * (/jogos/…): começa uma partida livre desse jogo e vai para ela. Sem conta ou sem perfil escolhido,
+ * o guarda (main.js) passa antes por "Jogar agora" ou "Quem vai jogar?" e volta para cá.
+ */
+export async function gameLinkPage({ slug }) {
+  const profile = store.profile;
+  const data = await api.games(profile.id);
+  const game = data.games.find((g) => g.slug === slug);
+  if (!game) {
+    location.replace("#/jogos");
+    return h("section", { class: "page" });
+  }
+  try {
+    const session = await api.startGame(profile.id, game.subjectSlug, game.slug);
+    // replace: o "voltar" do navegador não passa de novo por aqui (começaria outra partida).
+    location.replace(playPath(session));
+    return h("section", { class: "page" }, h("p", { class: "muted center" }, t("Abrindo o jogo…")));
+  } catch (err) {
+    return h(
+      "section",
+      { class: "page center" },
+      h("h1", {}, `${gameIcon(game.slug)} ${game.name}`),
+      h("p", { class: "form-error", role: "alert" }, errorMessage(err)),
+      h("a", { href: "#/jogos", class: "btn btn-primary" }, t("Ver todos os jogos")),
+    );
+  }
+}
+
 /** "Seus desafios": os desafios recentes com a posição no placar. */
 function myDuels(duels) {
   return h(

@@ -49,6 +49,142 @@ O jogo guarda só apelido, avatar, ano escolar (opcional) e o progresso. Nada de
 - Relatório da turma com o nível de cada aluno e "o que a turma mais precisa praticar", com os códigos da BNCC.
 - Alinhado à BNCC: Matemática do 1º ao 9º ano (e algumas habilidades do Ensino Médio) e o eixo de pensamento computacional da BNCC de Computação.
 
+## Jogos
+
+Cada jogo tem uma página com exemplos de desafios e o alinhamento à BNCC (lista completa em https://educa-game.georgel.ca/jogos):
+
+<!-- jogos:inicio (gerado por scripts/build_games.py) -->
+- [Contagem e comparação](https://educa-game.georgel.ca/jogos/contagem-comparacao): Contar objetos, achar o número antes e depois e comparar números.
+- [Dezenas e unidades](https://educa-game.georgel.ca/jogos/dezenas-unidades): Entender o valor de cada algarismo: unidades, dezenas e centenas.
+- [Adição até 100](https://educa-game.georgel.ca/jogos/adicao-ate-100): Somar números até 100, com e sem "vai um".
+- [Subtração até 100](https://educa-game.georgel.ca/jogos/subtracao-ate-100): Subtrair números até 100, com e sem "empresta um".
+- [Grupos iguais](https://educa-game.georgel.ca/jogos/multiplicacao-grupos): Primeiros passos na multiplicação: grupos iguais, dobro, triplo e tabuada até 5.
+- [Dinheiro e horas](https://educa-game.georgel.ca/jogos/dinheiro-e-horas): Contas com dinheiro, troco, relógio e minutos.
+- [Tabuada completa](https://educa-game.georgel.ca/jogos/tabuada-completa): Multiplicação até 10 × 10 e o fator que falta.
+- [Divisão](https://educa-game.georgel.ca/jogos/divisao): Divisão exata e com resto, em contas e situações do dia a dia.
+- [Expressões](https://educa-game.georgel.ca/jogos/expressoes): Contas com as quatro operações, parênteses e ordem das operações.
+- [Frações](https://educa-game.georgel.ca/jogos/fracoes-basicas): Ler, pintar, comparar e somar frações; fração de uma quantidade.
+- [Decimais e porcentagem](https://educa-game.georgel.ca/jogos/decimais-porcentagem): Comparar, ordenar e somar decimais; porcentagens simples.
+- [Perímetro e área](https://educa-game.georgel.ca/jogos/perimetro-area): Perímetro e área de retângulos, quadrados e figuras compostas.
+- [Números inteiros](https://educa-game.georgel.ca/jogos/numeros-inteiros): Operações com números negativos e situações como temperatura.
+- [Potências e raízes](https://educa-game.georgel.ca/jogos/potencias-raizes): Potências, quadrados perfeitos e raízes quadradas.
+- [MMC e MDC](https://educa-game.georgel.ca/jogos/mmc-mdc): Mínimo múltiplo comum e máximo divisor comum, com aplicações.
+- [Operações com frações](https://educa-game.georgel.ca/jogos/fracoes-operacoes): Somar, multiplicar, dividir e simplificar frações.
+- [Proporção e porcentagem](https://educa-game.georgel.ca/jogos/proporcao-porcentagem): Regra de três, aumentos e descontos.
+- [Equações do 1º grau](https://educa-game.georgel.ca/jogos/equacoes-1-grau): Encontrar o valor de x em equações e problemas.
+- [Sistemas de equações](https://educa-game.georgel.ca/jogos/sistemas-equacoes): Duas equações, duas incógnitas: idades, preços, rodas e muito mais.
+- [Equações do 2º grau](https://educa-game.georgel.ca/jogos/equacoes-2-grau): Raízes, fatoração, soma e produto.
+- [Juros e porcentagens](https://educa-game.georgel.ca/jogos/juros-porcentagem): Juros simples e compostos, aumentos e descontos seguidos.
+- [Teorema de Pitágoras](https://educa-game.georgel.ca/jogos/geometria-pitagoras): Triângulos retângulos, escadas e distâncias no plano.
+- [Contagem](https://educa-game.georgel.ca/jogos/combinatoria): Combinações, filas, senhas e apertos de mão.
+- [Padrões visuais](https://educa-game.georgel.ca/jogos/padroes-visuais): Descobrir o pedaço que se repete numa sequência de figuras.
+- [Sequências de números](https://educa-game.georgel.ca/jogos/sequencias-simples): Encontrar a regra de uma sequência numérica.
+- [Qual é o diferente?](https://educa-game.georgel.ca/jogos/qual-e-diferente): Classificar e achar o item que não segue o grupo.
+- [Maior, menor ou igual](https://educa-game.georgel.ca/jogos/maior-menor-igual): Comparar números e contas usando >, < e =.
+- [Sequências compostas](https://educa-game.georgel.ca/jogos/sequencias-compostas): Sequências com multiplicação, quadrados e diferenças que mudam.
+- [Sudoku e quadrado mágico](https://educa-game.georgel.ca/jogos/grades-numericas): Sudoku 4×4 e quadrados mágicos 3×3.
+- [Verdadeiro ou falso](https://educa-game.georgel.ca/jogos/verdadeiro-ou-falso): Julgar afirmações e encontrar contraexemplos.
+- [Balanças](https://educa-game.georgel.ca/jogos/balancas): Descobrir pesos equivalentes e trocar uma coisa por outra.
+- [Tabelas lógicas](https://educa-game.georgel.ca/jogos/tabelas-logicas): Descobrir quem tem o quê a partir de pistas.
+- [Sudoku 6×6](https://educa-game.georgel.ca/jogos/sudoku-6x6): Sudokus maiores, com blocos de 2×3.
+- [Proposições](https://educa-game.georgel.ca/jogos/proposicoes): E, OU, NÃO e SE…ENTÃO: quando uma frase é verdadeira.
+- [Conjuntos](https://educa-game.georgel.ca/jogos/conjuntos): Diagramas de Venn: só um, os dois ou nenhum.
+- [Enigmas com símbolos](https://educa-game.georgel.ca/jogos/enigmas-simbolos): Descobrir o valor de cada símbolo a partir de igualdades.
+- [Quem é quem](https://educa-game.georgel.ca/jogos/quem-e-quem): Cruzar pistas de duas categorias para resolver o enigma.
+- [Tabelas-verdade](https://educa-game.georgel.ca/jogos/tabelas-verdade): Avaliar expressões com ¬, ∧, ∨ e →.
+- [Cavaleiros e mentirosos](https://educa-game.georgel.ca/jogos/cavaleiros-mentirosos): Quem diz a verdade? Quem mente? Deduza pelas falas.
+- [Pensamento computacional](https://educa-game.georgel.ca/jogos/pensamento-computacional): Seguir programas passo a passo: variáveis, repetições e decisões.
+- [Desafios de raciocínio](https://educa-game.georgel.ca/jogos/desafios-olimpicos): Quebra-cabeças clássicos que pedem uma ideia esperta.
+
+Em inglês (https://educa-game.georgel.ca/en/games):
+
+- [Counting and comparing](https://educa-game.georgel.ca/en/games/counting-and-comparing): Count objects, find the number before and after, and compare numbers.
+- [Tens and ones](https://educa-game.georgel.ca/en/games/tens-and-ones): Understand the value of each digit: ones, tens and hundreds.
+- [Addition up to 100](https://educa-game.georgel.ca/en/games/addition-up-to-100): Add numbers up to 100, with and without carrying.
+- [Subtraction up to 100](https://educa-game.georgel.ca/en/games/subtraction-up-to-100): Subtract numbers up to 100, with and without borrowing.
+- [Equal groups](https://educa-game.georgel.ca/en/games/equal-groups): First steps in multiplication: equal groups, double, triple and times tables up to 5.
+- [Money and time](https://educa-game.georgel.ca/en/games/money-and-time): Sums with money, change, clocks and minutes.
+- [Full times tables](https://educa-game.georgel.ca/en/games/full-times-tables): Multiplication up to 10 × 10 and the missing factor.
+- [Division](https://educa-game.georgel.ca/en/games/division): Exact division and division with remainders, in sums and everyday situations.
+- [Expressions](https://educa-game.georgel.ca/en/games/expressions): Calculations with the four operations, parentheses and order of operations.
+- [Fractions](https://educa-game.georgel.ca/en/games/fractions): Read, shade, compare and add fractions; fraction of a quantity.
+- [Decimals and percentages](https://educa-game.georgel.ca/en/games/decimals-and-percentages): Compare, order and add decimals; simple percentages.
+- [Perimeter and area](https://educa-game.georgel.ca/en/games/perimeter-and-area): Perimeter and area of rectangles, squares and composite shapes.
+- [Integers](https://educa-game.georgel.ca/en/games/integers): Operations with negative numbers and situations like temperature.
+- [Powers and roots](https://educa-game.georgel.ca/en/games/powers-and-roots): Powers, perfect squares and square roots.
+- [LCM and GCD](https://educa-game.georgel.ca/en/games/lcm-and-gcd): Least common multiple and greatest common divisor, with applications.
+- [Operations with fractions](https://educa-game.georgel.ca/en/games/operations-with-fractions): Add, multiply, divide and simplify fractions.
+- [Proportion and percentages](https://educa-game.georgel.ca/en/games/proportion-and-percentages): Rule of three, increases and discounts.
+- [Linear equations](https://educa-game.georgel.ca/en/games/linear-equations): Find the value of x in equations and word problems.
+- [Systems of equations](https://educa-game.georgel.ca/en/games/systems-of-equations): Two equations, two unknowns: ages, prices, wheels and much more.
+- [Quadratic equations](https://educa-game.georgel.ca/en/games/quadratic-equations): Roots, factoring, sum and product.
+- [Interest and percentages](https://educa-game.georgel.ca/en/games/interest-and-percentages): Simple and compound interest, successive increases and discounts.
+- [Pythagorean theorem](https://educa-game.georgel.ca/en/games/pythagorean-theorem): Right triangles, ladders and distances on the plane.
+- [Counting](https://educa-game.georgel.ca/en/games/counting): Combinations, lines, passwords and handshakes.
+- [Visual patterns](https://educa-game.georgel.ca/en/games/visual-patterns): Find the piece that repeats in a sequence of pictures.
+- [Number sequences](https://educa-game.georgel.ca/en/games/number-sequences): Find the rule of a number sequence.
+- [Which one is different?](https://educa-game.georgel.ca/en/games/which-one-is-different): Sort things and find the item that doesn't fit the group.
+- [Greater, less or equal](https://educa-game.georgel.ca/en/games/greater-less-or-equal): Compare numbers and sums using >, < and =.
+- [Compound sequences](https://educa-game.georgel.ca/en/games/compound-sequences): Sequences with multiplication, squares and changing differences.
+- [Sudoku and magic squares](https://educa-game.georgel.ca/en/games/sudoku-and-magic-squares): 4×4 Sudoku and 3×3 magic squares.
+- [True or false](https://educa-game.georgel.ca/en/games/true-or-false): Judge statements and find counterexamples.
+- [Balance scales](https://educa-game.georgel.ca/en/games/balance-scales): Find equivalent weights and swap one thing for another.
+- [Logic grids](https://educa-game.georgel.ca/en/games/logic-grids): Work out who has what from clues.
+- [6×6 Sudoku](https://educa-game.georgel.ca/en/games/6x6-sudoku): Bigger Sudokus, with 2×3 boxes.
+- [Propositions](https://educa-game.georgel.ca/en/games/propositions): AND, OR, NOT and IF…THEN: when a sentence is true.
+- [Sets](https://educa-game.georgel.ca/en/games/sets): Venn diagrams: only one, both or neither.
+- [Symbol puzzles](https://educa-game.georgel.ca/en/games/symbol-puzzles): Find the value of each symbol from equations.
+- [Who is who](https://educa-game.georgel.ca/en/games/who-is-who): Cross clues from two categories to solve the puzzle.
+- [Truth tables](https://educa-game.georgel.ca/en/games/truth-tables): Evaluate expressions with ¬, ∧, ∨ and →.
+- [Knights and knaves](https://educa-game.georgel.ca/en/games/knights-and-knaves): Who tells the truth? Who lies? Work it out from what they say.
+- [Computational thinking](https://educa-game.georgel.ca/en/games/computational-thinking): Follow programs step by step: variables, loops and decisions.
+- [Reasoning challenges](https://educa-game.georgel.ca/en/games/reasoning-challenges): Classic puzzles that call for a clever idea.
+
+Em espanhol (https://educa-game.georgel.ca/es/juegos):
+
+- [Contar y comparar](https://educa-game.georgel.ca/es/juegos/contar-y-comparar): Contar objetos, encontrar el número anterior y el siguiente y comparar números.
+- [Decenas y unidades](https://educa-game.georgel.ca/es/juegos/decenas-y-unidades): Entender el valor de cada cifra: unidades, decenas y centenas.
+- [Suma hasta 100](https://educa-game.georgel.ca/es/juegos/suma-hasta-100): Sumar números hasta 100, con y sin llevadas.
+- [Resta hasta 100](https://educa-game.georgel.ca/es/juegos/resta-hasta-100): Restar números hasta 100, con y sin préstamo.
+- [Grupos iguales](https://educa-game.georgel.ca/es/juegos/grupos-iguales): Primeros pasos en la multiplicación: grupos iguales, doble, triple y tablas hasta el 5.
+- [Dinero y horas](https://educa-game.georgel.ca/es/juegos/dinero-y-horas): Cuentas con dinero, cambio, reloj y minutos.
+- [Tablas de multiplicar](https://educa-game.georgel.ca/es/juegos/tablas-de-multiplicar): Multiplicación hasta 10 × 10 y el factor que falta.
+- [División](https://educa-game.georgel.ca/es/juegos/division): División exacta y con resto, en cuentas y situaciones cotidianas.
+- [Expresiones](https://educa-game.georgel.ca/es/juegos/expresiones): Cuentas con las cuatro operaciones, paréntesis y orden de las operaciones.
+- [Fracciones](https://educa-game.georgel.ca/es/juegos/fracciones): Leer, pintar, comparar y sumar fracciones; fracción de una cantidad.
+- [Decimales y porcentajes](https://educa-game.georgel.ca/es/juegos/decimales-y-porcentajes): Comparar, ordenar y sumar decimales; porcentajes sencillos.
+- [Perímetro y área](https://educa-game.georgel.ca/es/juegos/perimetro-y-area): Perímetro y área de rectángulos, cuadrados y figuras compuestas.
+- [Números enteros](https://educa-game.georgel.ca/es/juegos/numeros-enteros): Operaciones con números negativos y situaciones como la temperatura.
+- [Potencias y raíces](https://educa-game.georgel.ca/es/juegos/potencias-y-raices): Potencias, cuadrados perfectos y raíces cuadradas.
+- [MCM y MCD](https://educa-game.georgel.ca/es/juegos/mcm-y-mcd): Mínimo común múltiplo y máximo común divisor, con aplicaciones.
+- [Operaciones con fracciones](https://educa-game.georgel.ca/es/juegos/operaciones-con-fracciones): Sumar, multiplicar, dividir y simplificar fracciones.
+- [Proporción y porcentajes](https://educa-game.georgel.ca/es/juegos/proporcion-y-porcentajes): Regla de tres, aumentos y descuentos.
+- [Ecuaciones de primer grado](https://educa-game.georgel.ca/es/juegos/ecuaciones-de-primer-grado): Encontrar el valor de x en ecuaciones y problemas.
+- [Sistemas de ecuaciones](https://educa-game.georgel.ca/es/juegos/sistemas-de-ecuaciones): Dos ecuaciones, dos incógnitas: edades, precios, ruedas y mucho más.
+- [Ecuaciones de segundo grado](https://educa-game.georgel.ca/es/juegos/ecuaciones-de-segundo-grado): Raíces, factorización, suma y producto.
+- [Intereses y porcentajes](https://educa-game.georgel.ca/es/juegos/intereses-y-porcentajes): Interés simple y compuesto, aumentos y descuentos sucesivos.
+- [Teorema de Pitágoras](https://educa-game.georgel.ca/es/juegos/teorema-de-pitagoras): Triángulos rectángulos, escaleras y distancias en el plano.
+- [Conteo](https://educa-game.georgel.ca/es/juegos/conteo): Combinaciones, filas, contraseñas y apretones de manos.
+- [Patrones visuales](https://educa-game.georgel.ca/es/juegos/patrones-visuales): Descubrir el trozo que se repite en una secuencia de figuras.
+- [Secuencias de números](https://educa-game.georgel.ca/es/juegos/secuencias-de-numeros): Encontrar la regla de una secuencia numérica.
+- [¿Cuál es el diferente?](https://educa-game.georgel.ca/es/juegos/cual-es-el-diferente): Clasificar y encontrar el elemento que no sigue al grupo.
+- [Mayor, menor o igual](https://educa-game.georgel.ca/es/juegos/mayor-menor-o-igual): Comparar números y cuentas usando >, < e =.
+- [Secuencias compuestas](https://educa-game.georgel.ca/es/juegos/secuencias-compuestas): Secuencias con multiplicación, cuadrados y diferencias que cambian.
+- [Sudoku y cuadrado mágico](https://educa-game.georgel.ca/es/juegos/sudoku-y-cuadrado-magico): Sudoku 4×4 y cuadrados mágicos 3×3.
+- [Verdadero o falso](https://educa-game.georgel.ca/es/juegos/verdadero-o-falso): Juzgar afirmaciones y encontrar contraejemplos.
+- [Balanzas](https://educa-game.georgel.ca/es/juegos/balanzas): Descubrir pesos equivalentes y cambiar una cosa por otra.
+- [Tablas lógicas](https://educa-game.georgel.ca/es/juegos/tablas-logicas): Descubrir quién tiene qué a partir de pistas.
+- [Sudoku 6×6](https://educa-game.georgel.ca/es/juegos/sudoku-6x6): Sudokus más grandes, con bloques de 2×3.
+- [Proposiciones](https://educa-game.georgel.ca/es/juegos/proposiciones): Y, O, NO y SI…ENTONCES: cuándo una frase es verdadera.
+- [Conjuntos](https://educa-game.georgel.ca/es/juegos/conjuntos): Diagramas de Venn: solo uno, los dos o ninguno.
+- [Enigmas con símbolos](https://educa-game.georgel.ca/es/juegos/enigmas-con-simbolos): Descubrir el valor de cada símbolo a partir de igualdades.
+- [Quién es quién](https://educa-game.georgel.ca/es/juegos/quien-es-quien): Cruzar pistas de dos categorías para resolver el enigma.
+- [Tablas de verdad](https://educa-game.georgel.ca/es/juegos/tablas-de-verdad): Evaluar expresiones con ¬, ∧, ∨ y →.
+- [Caballeros y mentirosos](https://educa-game.georgel.ca/es/juegos/caballeros-y-mentirosos): ¿Quién dice la verdad? ¿Quién miente? Dedúcelo por lo que dicen.
+- [Pensamiento computacional](https://educa-game.georgel.ca/es/juegos/pensamiento-computacional): Seguir programas paso a paso: variables, repeticiones y decisiones.
+- [Desafíos de razonamiento](https://educa-game.georgel.ca/es/juegos/desafios-de-razonamiento): Rompecabezas clásicos que piden una idea ingeniosa.
+<!-- jogos:fim -->
+
 ## Blog
 
 Artigos para pais e professores (lista completa em https://educa-game.georgel.ca/blog):

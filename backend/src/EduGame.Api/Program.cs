@@ -16,6 +16,13 @@ using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
+// Comando de terminal que não precisa do banco: exporta o catálogo para as páginas públicas dos jogos.
+if (EduGame.Api.Features.Games.CatalogExport.IsInvoked(args))
+{
+    Environment.ExitCode = EduGame.Api.Features.Games.CatalogExport.Run(args, Console.Out);
+    return;
+}
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddInfrastructure(builder.Configuration);

@@ -38,6 +38,10 @@ Jogo educacional de **matemática e lógica** para todas as idades (a partir de 
   - Origem de cada cadastro: `utm_source`/`utm_medium`/`utm_campaign` ou `?ref=` no primeiro acesso; sem isso, o domínio do site de origem.
   - O painel admin mostra "De onde vêm as pessoas", com quantos jogaram e quantos voltaram.
   - Página `/professores`, no sitemap e no `llms.txt`.
+  - **Experimente agora (landing em pt, en e es):** 3 desafios jogáveis no topo da página, sem conta e sem sair dela (`frontend/js/try-challenge.js`).
+    - Os problemas são gerados no navegador (sem API) e a dificuldade se ajusta: começa no Médio, sobe depois de um acerto e desce depois de um erro.
+    - No fim mostra os acertos, sugere um ponto de partida (o nível mais alto em que acertou) e leva ao jogo pelo mesmo link do "Jogar agora".
+    - Eventos `experimente_inicio`, `experimente_fim` e `experimente_jogar` no Google Analytics, só se a pessoa aceitou os cookies. Sem JavaScript, fica a prévia estática.
   - **Desafio entre amigos:** no menu de jogos (⚔️ Desafiar amigos) ou no resultado de um jogo livre, a pessoa joga uma partida e ganha um link (`/jogar#/desafio/CÓDIGO`).
     - Quem abre o link responde aos mesmos 8 problemas: a receita de cada um (gerador, semente e dificuldade) fica no desafio, e o texto é gerado no idioma de cada jogador.
     - Dá para aceitar sem cadastro (como convidado). O placar ordena por acertos, depois menos dicas e depois menos tempo.

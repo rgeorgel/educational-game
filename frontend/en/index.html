@@ -198,9 +198,9 @@
             <p class="lp-note">Free, no ads and no sign-up to start: just a nickname.</p>
           </div>
 
-          <!-- Prévia do jogo feita em HTML (sem imagens) -->
-          <div class="lp-preview" aria-hidden="true">
-            <div class="lp-card lp-problem">
+          <!-- Prévia do jogo feita em HTML (sem imagens). O primeiro cartão vira o "Experimente agora" (js/try-challenge.js): 3 desafios jogáveis. Sem JavaScript, fica a prévia estática. -->
+          <div class="lp-preview" id="experimente">
+            <div class="lp-card lp-problem lp-try" data-try aria-hidden="true">
               <div class="lp-problem-top">
                 <span class="lp-dots"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="now"></i><i></i><i></i></span>
                 <span class="lp-muted">4/6</span>
@@ -210,11 +210,11 @@
               <p class="lp-answer">56</p>
               <div class="lp-feedback">✅ Nailed it! <strong>+18 XP</strong></div>
             </div>
-            <div class="lp-card lp-level">
+            <div class="lp-card lp-level" aria-hidden="true">
               <div class="lp-level-head"><span class="lp-badge lvl-medio">🌿 Intermediate</span><span class="lp-muted">72% · Guardian at 85%</span></div>
               <div class="lp-bar"><span class="lp-bar-fill"></span><span class="lp-bar-mark"></span></div>
             </div>
-            <div class="lp-card lp-medal"><span class="lp-medal-icon">⭐</span><span><strong>Three stars!</strong><br /><span class="lp-muted">New medal</span></span></div>
+            <div class="lp-card lp-medal" aria-hidden="true"><span class="lp-medal-icon">⭐</span><span><strong>Three stars!</strong><br /><span class="lp-muted">New medal</span></span></div>
           </div>
         </div>
       </section>

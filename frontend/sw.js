@@ -6,7 +6,7 @@
 // - Respostas e outras escritas (POST/PUT/DELETE): só rede (o servidor confere as respostas).
 // Ao sair da conta, o app pede para apagar o cache de dados (aparelhos compartilhados).
 
-const VERSION = "v20";
+const VERSION = "v21";
 const SHELL_CACHE = `edugame-shell-${VERSION}`;
 const DATA_CACHE = "edugame-data";
 
@@ -19,6 +19,7 @@ const SHELL = [
   "/jogar.html",
   "/css/landing.css",
   "/js/landing.js",
+  "/js/try-challenge.js",
   "/js/analytics.js",
   "/manifest.webmanifest",
   "/css/tokens.css",

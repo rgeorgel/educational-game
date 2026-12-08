@@ -2,7 +2,8 @@
 // 1. links antigos do jogo (/#/...) continuam funcionando, levando para /jogar;
 // 2. quem já está jogando neste aparelho vê "Continuar jogando" em vez de "Jogar agora";
 // 3. guarda de onde a pessoa veio (utm/indicação), enviado depois no cadastro;
-// 4. Google Analytics com aviso de cookies (só nas páginas que usam este arquivo: landing,
+// 4. "Experimente agora": 3 desafios jogáveis no topo da landing (try-challenge.js);
+// 5. Google Analytics com aviso de cookies (só nas páginas que usam este arquivo: landing,
 //    professores e blog; o jogo em /jogar não carrega).
 import { captureOrigin } from "./origin.js";
 
@@ -51,6 +52,14 @@ async function personalize() {
 }
 
 personalize();
+
+// "Experimente agora" (só na landing): 3 desafios no topo da página. O botão do fim leva para o
+// mesmo lugar que o "Jogar agora" do topo, já ajustado por personalize() para quem já joga.
+if (document.querySelector("[data-try]")) {
+  import("./try-challenge.js")
+    .then((m) => m.initTryChallenge(() => document.querySelector('.lp-hero [data-cta="play"]')?.href ?? game("#/entrar")))
+    .catch(() => {});
+}
 
 // Planos: durante o lançamento (sem cobrança), avisa que os planos pagos estão grátis.
 async function launchNote() {

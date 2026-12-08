@@ -886,6 +886,63 @@ namespace EduGame.Infrastructure.Migrations
                     b.ToTable("attempts", (string)null);
                 });
 
+            modelBuilder.Entity("EduGame.Domain.Sessions.Duel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(16)
+                        .HasColumnType("character varying(16)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("created_at");
+
+                    b.Property<Guid>("CreatorProfileId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("creator_profile_id");
+
+                    b.Property<DateTimeOffset>("ExpiresAt")
+                        .HasColumnType("timestamp with time zone")
+                        .HasColumnName("expires_at");
+
+                    b.Property<string>("Problems")
+                        .IsRequired()
+                        .HasColumnType("jsonb")
+                        .HasColumnName("problems");
+
+                    b.Property<int>("SkillId")
+                        .HasColumnType("integer")
+                        .HasColumnName("skill_id");
+
+                    b.Property<int>("SubjectId")
+                        .HasColumnType("integer")
+                        .HasColumnName("subject_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_duels");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_duels_code");
+
+                    b.HasIndex("CreatorProfileId")
+                        .HasDatabaseName("ix_duels_creator_profile_id");
+
+                    b.HasIndex("SkillId")
+                        .HasDatabaseName("ix_duels_skill_id");
+
+                    b.HasIndex("SubjectId")
+                        .HasDatabaseName("ix_duels_subject_id");
+
+                    b.ToTable("duels", (string)null);
+                });
+
             modelBuilder.Entity("EduGame.Domain.Sessions.GameSession", b =>
                 {
                     b.Property<Guid>("Id")
@@ -900,6 +957,10 @@ namespace EduGame.Infrastructure.Migrations
                     b.Property<DateOnly?>("DailyDate")
                         .HasColumnType("date")
                         .HasColumnName("daily_date");
+
+                    b.Property<Guid?>("DuelId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("duel_id");
 
                     b.Property<DateTimeOffset?>("FinishedAt")
                         .HasColumnType("timestamp with time zone")
@@ -970,6 +1031,11 @@ namespace EduGame.Infrastructure.Migrations
 
                     b.HasIndex("SubjectId")
                         .HasDatabaseName("ix_game_sessions_subject_id");
+
+                    b.HasIndex("DuelId", "ProfileId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_game_sessions_duel_id_profile_id")
+                        .HasFilter("duel_id IS NOT NULL");
 
                     b.HasIndex("ProfileId", "StartedAt")
                         .HasDatabaseName("ix_game_sessions_profile_id_started_at");
@@ -1634,8 +1700,38 @@ namespace EduGame.Infrastructure.Migrations
                         .HasConstraintName("fk_attempts_session_problems_session_problem_id");
                 });
 
+            modelBuilder.Entity("EduGame.Domain.Sessions.Duel", b =>
+                {
+                    b.HasOne("EduGame.Domain.Players.PlayerProfile", null)
+                        .WithMany()
+                        .HasForeignKey("CreatorProfileId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_duels_player_profiles_creator_profile_id");
+
+                    b.HasOne("EduGame.Domain.Content.Skill", null)
+                        .WithMany()
+                        .HasForeignKey("SkillId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_duels_skills_skill_id");
+
+                    b.HasOne("EduGame.Domain.Content.Subject", null)
+                        .WithMany()
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_duels_subjects_subject_id");
+                });
+
             modelBuilder.Entity("EduGame.Domain.Sessions.GameSession", b =>
                 {
+                    b.HasOne("EduGame.Domain.Sessions.Duel", null)
+                        .WithMany()
+                        .HasForeignKey("DuelId")
+                        .OnDelete(DeleteBehavior.SetNull)
+                        .HasConstraintName("fk_game_sessions_duels_duel_id");
+
                     b.HasOne("EduGame.Domain.Content.Level", null)
                         .WithMany()
                         .HasForeignKey("LevelId")

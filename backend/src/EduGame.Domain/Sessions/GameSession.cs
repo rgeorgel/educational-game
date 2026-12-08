@@ -24,6 +24,9 @@ public static class SessionModes
 
     /// <summary>Jogo livre: o jogador escolheu um jogo (uma habilidade) no menu de jogos, fora da trilha.</summary>
     public const string FreePlay = "livre";
+
+    /// <summary>Desafio entre amigos: os mesmos problemas para todos que abrem o link (ver <see cref="Sessions.Duel"/>).</summary>
+    public const string Duel = "duelo";
 }
 
 /// <summary>Uma sessão de jogo: uma etapa, um Desafio do Guardião ou um teste de nivelamento.</summary>
@@ -49,6 +52,9 @@ public class GameSession
 
     /// <summary>Dia do desafio diário (só no modo <see cref="SessionModes.Daily"/>).</summary>
     public DateOnly? DailyDate { get; set; }
+
+    /// <summary>Desafio entre amigos jogado nesta sessão (só no modo <see cref="SessionModes.Duel"/>).</summary>
+    public Guid? DuelId { get; set; }
 
     /// <summary>Nível alcançado ao final (Guardião aprovado ou nivelamento).</summary>
     public int? ResultLevelId { get; set; }

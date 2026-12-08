@@ -27,7 +27,7 @@ function consentLabel() {
 }
 
 /** Grade de avatares (rádio) reaproveitada na tela de início. */
-function avatarPicker(avatars) {
+export function avatarPicker(avatars) {
   return h(
     "fieldset",
     { class: "avatar-picker" },
@@ -130,7 +130,8 @@ export async function authPage(initialTab) {
           : await api.login(data.email, data.password);
       store.setMe(me);
       // Com um perfil só, ele já fica escolhido (store.setMe); com vários, o guarda leva a "Quem vai jogar?".
-      navigate("/");
+      // Veio de um link de desafio: volta para ele.
+      navigate(store.takeReturnTo() ?? "/");
     } catch (err) {
       showError(accountError, errorMessage(err));
     } finally {

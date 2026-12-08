@@ -38,6 +38,11 @@ Jogo educacional de **matemática e lógica** para todas as idades (a partir de 
   - Origem de cada cadastro: `utm_source`/`utm_medium`/`utm_campaign` ou `?ref=` no primeiro acesso; sem isso, o domínio do site de origem.
   - O painel admin mostra "De onde vêm as pessoas", com quantos jogaram e quantos voltaram.
   - Página `/professores`, no sitemap e no `llms.txt`.
+  - **Desafio entre amigos:** no menu de jogos (⚔️ Desafiar amigos) ou no resultado de um jogo livre, a pessoa joga uma partida e ganha um link (`/jogar#/desafio/CÓDIGO`).
+    - Quem abre o link responde aos mesmos 8 problemas: a receita de cada um (gerador, semente e dificuldade) fica no desafio, e o texto é gerado no idioma de cada jogador.
+    - Dá para aceitar sem cadastro (como convidado). O placar ordena por acertos, depois menos dicas e depois menos tempo.
+    - O placar com apelidos só aparece para quem jogou; antes, só o resultado de quem criou. Cada link aceita gente nova por 7 dias, até 30 jogadores.
+    - Não conta como começar a trilha: quem chega por um desafio ainda pode fazer o nivelamento.
 - [x] **Para professores (primeira versão paga):**
   - **Tarefas da turma:** o professor pede uma etapa, com estrelas mínimas, prazo e recado.
     - O aluno vê a tarefa na tela inicial e pode jogar a etapa mesmo bloqueada no mapa.

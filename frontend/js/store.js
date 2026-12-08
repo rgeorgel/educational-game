@@ -1,6 +1,7 @@
 // Estado global mínimo com padrão observer.
 
 const PROFILE_KEY = "edugame.profileId";
+const RETURN_KEY = "edugame.returnTo";
 
 function readStorage(key) {
   try {
@@ -70,6 +71,28 @@ export const store = {
     if (state.profileId === id) this.setProfile(null);
     autoPickProfile();
     notify();
+  },
+
+  /** Página para onde voltar depois de entrar na conta (ex.: o link de um desafio). */
+  setReturnTo(path) {
+    try {
+      if (path) sessionStorage.setItem(RETURN_KEY, path);
+      else sessionStorage.removeItem(RETURN_KEY);
+    } catch {
+      /* armazenamento bloqueado: depois de entrar, vai para o início */
+    }
+  },
+
+  /** Lê e esquece a página de volta (só vale uma vez). */
+  takeReturnTo() {
+    let path = null;
+    try {
+      path = sessionStorage.getItem(RETURN_KEY);
+      sessionStorage.removeItem(RETURN_KEY);
+    } catch {
+      /* idem */
+    }
+    return path?.startsWith("/") ? path : null;
   },
 
   signOut() {

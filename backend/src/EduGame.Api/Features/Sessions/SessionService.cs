@@ -74,7 +74,8 @@ public sealed record SessionSummary(
     SubjectProgressDto Progress,
     IReadOnlyList<string> Marks,
     DateOnly? DailyDate,
-    SkillRef? Game);
+    SkillRef? Game,
+    string? DuelCode);
 
 public enum SessionError { NotFound, Locked, Finished, AlreadyAnswered, NotServed, NoHintsLeft, NotAvailable }
 
@@ -246,6 +247,125 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
     }
 
     /// <summary>
+    /// Desafio entre amigos: cria o desafio de um jogo e já começa a partida de quem criou.
+    /// Os problemas são sorteados agora, perto do domínio de quem criou, e ficam iguais para todos.
+    /// </summary>
+    public async Task<(GameSession Session, Duel Duel)> StartDuelAsync(PlayerProfile profile, Subject subject, string skillSlug, CancellationToken ct)
+    {
+        var skill = await db.Skills.SingleOrDefaultAsync(s => s.SubjectId == subject.Id && s.Slug == skillSlug && s.Templates.Any(t => t.Active), ct)
+            ?? throw new SessionException(SessionError.NotFound, Tr("Jogo não encontrado.", "Game not found.", "Juego no encontrado."));
+
+        var templates = await db.ProblemTemplates.AsNoTracking().Where(t => t.SkillId == skill.Id && t.Active).OrderBy(t => t.GeneratorKey).ToListAsync(ct);
+        var curated = templates.Any(t => t.GeneratorKey == ProblemFactory.CuratedKey)
+            ? await db.CuratedProblems.AsNoTracking().Where(p => p.SkillId == skill.Id && p.Active).OrderBy(p => p.Id).ToListAsync(ct)
+            : [];
+        var rating = await RatingOfAsync(profile.Id, skill.Id, ct);
+
+        var specs = new List<DuelProblem>();
+        var seen = new HashSet<string>();
+        for (var i = 0; i < Duel.ProblemCount; i++)
+        {
+            DuelProblem? spec = null;
+            // Tenta algumas vezes para não repetir problema dentro do desafio.
+            for (var attempt = 0; attempt < 12 && spec is null; attempt++)
+            {
+                var template = templates[Random.Shared.Next(templates.Count)];
+                var target = SessionTarget(rating) - template.DifficultyOffset;
+                if (template.GeneratorKey == ProblemFactory.CuratedKey)
+                {
+                    var pick = curated.Where(p => !seen.Contains($"curado:{p.Id}"))
+                        .OrderBy(p => Math.Abs(p.Difficulty - target)).ThenBy(_ => Random.Shared.Next()).FirstOrDefault();
+                    if (pick is null) continue;
+                    seen.Add($"curado:{pick.Id}");
+                    spec = new DuelProblem(ProblemFactory.CuratedKey, pick.Id, target);
+                }
+                else
+                {
+                    var seed = Random.Shared.Next();
+                    var fingerprint = ProblemFactory.Fingerprint(Factory.Generate(template.GeneratorKey, target, seed).Content);
+                    if (seen.Add(fingerprint) || attempt == 11) spec = new DuelProblem(template.GeneratorKey, seed, target);
+                }
+            }
+            if (spec is null)
+            {
+                // Sem opção nova (poucos problemas curados): repete um gerado, se houver gerador.
+                var generated = templates.FirstOrDefault(t => t.GeneratorKey != ProblemFactory.CuratedKey);
+                spec = generated is not null
+                    ? new DuelProblem(generated.GeneratorKey, Random.Shared.Next(), SessionTarget(rating) - generated.DifficultyOffset)
+                    : new DuelProblem(ProblemFactory.CuratedKey, curated[Random.Shared.Next(curated.Count)].Id, rating);
+            }
+            specs.Add(spec);
+        }
+
+        var now = clock.Now;
+        var duel = new Duel
+        {
+            Code = await NewDuelCodeAsync(ct),
+            CreatorProfileId = profile.Id,
+            SubjectId = subject.Id,
+            SkillId = skill.Id,
+            Problems = specs,
+            CreatedAt = now,
+            ExpiresAt = now + Duel.Lifetime,
+        };
+        db.Duels.Add(duel);
+        var session = await CreateAsync(DuelSession(profile, duel), ct);
+        return (session, duel);
+    }
+
+    /// <summary>
+    /// Aceita um desafio recebido por link. Se o jogador já começou e não terminou, continua de onde parou.
+    /// </summary>
+    public async Task<GameSession> JoinDuelAsync(PlayerProfile profile, string code, CancellationToken ct)
+    {
+        var duel = await db.Duels.SingleOrDefaultAsync(d => d.Code == code.ToUpperInvariant(), ct)
+            ?? throw new SessionException(SessionError.NotFound, Tr("Desafio não encontrado. Confira o link.", "Challenge not found. Check the link.", "Desafío no encontrado. Revisa el enlace."));
+
+        var existing = await db.GameSessions.SingleOrDefaultAsync(s => s.DuelId == duel.Id && s.ProfileId == profile.Id, ct);
+        if (existing is not null)
+        {
+            if (existing.IsFinished)
+                throw new SessionException(SessionError.Finished, Tr("Você já jogou este desafio. Veja o placar!", "You've already played this challenge. Check the scoreboard!", "Ya jugaste este desafío. ¡Mira el marcador!"));
+            return existing;
+        }
+        if (!duel.IsOpen(clock.Now))
+            throw new SessionException(SessionError.NotAvailable, Tr("Este desafio já terminou: cada link vale por 7 dias.", "This challenge is over: each link lasts 7 days.", "Este desafío ya terminó: cada enlace dura 7 días."));
+        if (await db.GameSessions.CountAsync(s => s.DuelId == duel.Id, ct) >= Duel.MaxPlayers)
+            throw new SessionException(SessionError.NotAvailable, Tr($"Este desafio já tem {Duel.MaxPlayers} jogadores. Crie um novo no menu de jogos!", $"This challenge already has {Duel.MaxPlayers} players. Create a new one from the games menu!", $"Este desafío ya tiene {Duel.MaxPlayers} jugadores. ¡Crea uno nuevo en el menú de juegos!"));
+
+        try
+        {
+            return await CreateAsync(DuelSession(profile, duel), ct);
+        }
+        catch (DbUpdateException e) when (e.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
+        {
+            // Dois toques em "Aceitar" ao mesmo tempo: o índice único barra o segundo; segue com a partida que já existe.
+            db.ChangeTracker.Clear();
+            return await db.GameSessions.SingleAsync(s => s.DuelId == duel.Id && s.ProfileId == profile.Id, ct);
+        }
+    }
+
+    private static GameSession DuelSession(PlayerProfile profile, Duel duel) => new()
+    {
+        ProfileId = profile.Id,
+        SubjectId = duel.SubjectId,
+        Mode = SessionModes.Duel,
+        SkillIds = [duel.SkillId],
+        ProblemCount = duel.Problems.Count,
+        DuelId = duel.Id,
+    };
+
+    private const string DuelCodeAlphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+
+    private async Task<string> NewDuelCodeAsync(CancellationToken ct)
+    {
+        string code;
+        do code = string.Concat(Enumerable.Range(0, 8).Select(_ => DuelCodeAlphabet[System.Security.Cryptography.RandomNumberGenerator.GetInt32(DuelCodeAlphabet.Length)]));
+        while (await db.Duels.AnyAsync(d => d.Code == code, ct));
+        return code;
+    }
+
+    /// <summary>
     /// Muda o nível do jogador na trilha. Antes de começar a trilha, ele escolhe qualquer nível com conteúdo
     /// (no lugar do teste de nivelamento). Depois, só pode ir para um nível mais fácil: subir é pelo Desafio do Guardião.
     /// </summary>
@@ -325,6 +445,14 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
         if (pending is not null) return new(false, await ToDtoAsync(pending, session, ct));
         if (problems.Count >= session.ProblemCount) return new(true, null);
 
+        if (session.Mode == SessionModes.Duel)
+        {
+            var duelProblem = await DuelProblemAsync(session, problems.Count, ct);
+            db.SessionProblems.Add(duelProblem);
+            await db.SaveChangesAsync(ct);
+            return new(false, await ToDtoAsync(duelProblem, session, ct));
+        }
+
         var (skillId, generatorKey, target, fixedSeed) = await ChooseNextAsync(session, problems, ct);
 
         var template = await db.ProblemTemplates.SingleAsync(t => t.SkillId == skillId && t.GeneratorKey == generatorKey, ct);
@@ -357,6 +485,40 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
         db.SessionProblems.Add(problem);
         await db.SaveChangesAsync(ct);
         return new(false, await ToDtoAsync(problem, session, ct));
+    }
+
+    /// <summary>Monta o problema <paramref name="order"/> do desafio a partir da receita guardada (igual para todos).</summary>
+    private async Task<SessionProblem> DuelProblemAsync(GameSession session, int order, CancellationToken ct)
+    {
+        var duel = await db.Duels.AsNoTracking().SingleOrDefaultAsync(d => d.Id == session.DuelId, ct)
+            ?? throw new SessionException(SessionError.NotFound, Tr("Este desafio não existe mais.", "This challenge no longer exists.", "Este desafío ya no existe."));
+        var spec = duel.Problems[order];
+        var offset = await db.ProblemTemplates.Where(t => t.SkillId == duel.SkillId && t.GeneratorKey == spec.GeneratorKey)
+            .Select(t => t.DifficultyOffset).FirstOrDefaultAsync(ct);
+
+        GeneratedProblem generated;
+        if (spec.GeneratorKey == ProblemFactory.CuratedKey)
+        {
+            var curated = await db.CuratedProblems.AsNoTracking().SingleAsync(p => p.Id == spec.Seed, ct);
+            generated = new GeneratedProblem(CuratedCatalog.Translated(curated.Slug) ?? curated.Content, curated.Difficulty);
+        }
+        else
+        {
+            // Sem "evitar repetidos": a mesma receita precisa dar o mesmo problema para todo mundo.
+            generated = Factory.Generate(spec.GeneratorKey, spec.Target, spec.Seed);
+        }
+
+        return new SessionProblem
+        {
+            SessionId = session.Id,
+            Order = order,
+            SkillId = duel.SkillId,
+            GeneratorKey = spec.GeneratorKey,
+            Seed = spec.Seed,
+            Difficulty = generated.Difficulty + offset,
+            Content = generated.Content,
+            ServedAt = clock.Now,
+        };
     }
 
     private async Task<(int SkillId, string GeneratorKey, int Target, int? Seed)> ChooseNextAsync(GameSession session, List<SessionProblem> served, CancellationToken ct)
@@ -725,7 +887,7 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
 
         // Jogo livre: qual jogo foi jogado (para "jogar de novo" e para o título do resultado).
         SkillRef? game = null;
-        if (session.Mode == SessionModes.FreePlay && session.SkillIds is [var gameSkillId])
+        if (session.Mode is SessionModes.FreePlay or SessionModes.Duel && session.SkillIds is [var gameSkillId])
             game = await db.Skills.Where(s => s.Id == gameSkillId).Select(s => new SkillRef(s.Slug, s.Name)).SingleAsync(ct);
 
         return new SessionSummary(
@@ -750,7 +912,8 @@ public sealed class SessionService(AppDbContext db, ProgressService progress, Ga
             subjectProgress,
             marks,
             session.DailyDate,
-            game);
+            game,
+            session.DuelId is { } duelId ? await db.Duels.Where(d => d.Id == duelId).Select(d => d.Code).SingleOrDefaultAsync(ct) : null);
     }
 
     // ---------- Auxiliares ----------

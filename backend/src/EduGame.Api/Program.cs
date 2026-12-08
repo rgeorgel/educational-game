@@ -207,6 +207,7 @@ api.MapMap();
 api.MapSessions();
 api.MapProgress();
 EduGame.Api.Features.Games.GameEndpoints.MapGames(api);
+EduGame.Api.Features.Duels.DuelEndpoints.MapDuels(api);
 api.MapReports();
 EduGame.Api.Features.Family.FamilyEndpoints.MapFamily(api);
 EduGame.Api.Features.Billing.BillingEndpoints.MapBilling(api);

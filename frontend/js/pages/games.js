@@ -65,19 +65,21 @@ const RECENT_MAX = 10;
 
 export async function gamesPage() {
   const profile = store.profile;
-  const data = await api.games(profile.id);
+  const [data, duels] = await Promise.all([api.games(profile.id), api.myDuels(profile.id).catch(() => [])]);
   const subjects = new Map(data.subjects.map((s) => [s.slug, s]));
   const error = h("p", { class: "form-error", role: "alert", hidden: true });
 
   let filter = "todos"; // "todos" | slug do tópico | "az"
   let query = "";
+  // Modo desafio: o próximo jogo escolhido vira um desafio entre amigos (com link para mandar).
+  let challenging = false;
 
   const play = async (game, card) => {
     card.disabled = true;
     card.classList.add("is-loading");
     error.hidden = true;
     try {
-      const session = await api.startGame(profile.id, game.subjectSlug, game.slug);
+      const session = challenging ? await api.startDuel(profile.id, game.subjectSlug, game.slug) : await api.startGame(profile.id, game.subjectSlug, game.slug);
       location.hash = `#/jogar/${session.sessionId}`;
     } catch (err) {
       error.textContent = errorMessage(err);
@@ -232,9 +234,24 @@ export async function gamesPage() {
     }),
   );
 
+  // ---------- Desafio entre amigos ----------
+  const challengeHint = h(
+    "p",
+    { class: "challenge-hint", role: "status", hidden: true },
+    t("⚔️ Escolha o jogo do desafio. Você joga primeiro e depois manda o link: quem abrir joga os mesmos desafios."),
+  );
+  const challengeBtn = h("button", { type: "button", class: "btn btn-small challenge-toggle", "aria-pressed": "false" }, t("⚔️ Desafiar amigos"));
+  challengeBtn.addEventListener("click", () => {
+    challenging = !challenging;
+    challengeBtn.setAttribute("aria-pressed", String(challenging));
+    challengeBtn.textContent = challenging ? t("✕ Cancelar desafio") : t("⚔️ Desafiar amigos");
+    challengeHint.hidden = !challenging;
+    root.classList.toggle("is-challenging", challenging);
+  });
+
   render();
 
-  return h(
+  const root = h(
     "section",
     { class: "page games-page" },
     h(
@@ -244,8 +261,43 @@ export async function gamesPage() {
       h("p", { class: "muted" }, t("Escolha um jogo e jogue quanto quiser. Cada partida tem {n} desafios, no seu ritmo.", { n: data.problemsPerGame })),
     ),
     search,
-    h("div", { class: "games-toolbar" }, h("div", { class: "filter-chips", role: "group", "aria-label": t("Filtrar jogos") }, chips), statsToggle),
+    h("div", { class: "games-toolbar" }, h("div", { class: "filter-chips", role: "group", "aria-label": t("Filtrar jogos") }, chips), challengeBtn, statsToggle),
+    challengeHint,
     error,
+    duels.length ? myDuels(duels) : null,
     content,
+  );
+  return root;
+}
+
+/** "Seus desafios": os desafios recentes com a posição no placar. */
+function myDuels(duels) {
+  return h(
+    "section",
+    { class: "game-row", "aria-labelledby": "jogos-desafios" },
+    h("h2", { id: "jogos-desafios", class: "game-row-title" }, t("⚔️ Seus desafios")),
+    h(
+      "div",
+      { class: "game-scroller" },
+      duels.map((d) =>
+        h(
+          "a",
+          { href: `#/desafio/${d.code}`, class: "duel-card" },
+          h("span", { class: "duel-card-icon", "aria-hidden": "true" }, gameIcon(d.game.slug, d.game.subjectIcon)),
+          h(
+            "span",
+            { class: "duel-card-info" },
+            h("strong", {}, d.game.name),
+            h("span", { class: "muted small" }, d.players === 1 ? t("Só você até agora") : t("{n} jogadores", { n: d.players })),
+            h(
+              "span",
+              { class: "small" },
+              d.finished ? (d.rank === 1 && d.players > 1 ? t("🥇 Você está na frente") : t("Você: {n}º lugar", { n: d.rank })) : t("▶️ Termine sua partida"),
+              d.open ? null : ` · ${t("encerrado")}`,
+            ),
+          ),
+        ),
+      ),
+    ),
   );
 }

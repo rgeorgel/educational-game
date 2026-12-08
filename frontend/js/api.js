@@ -117,6 +117,11 @@ export const api = {
   startDaily: (profileId, subject) => post(`/profiles/${profileId}/subjects/${encodeURIComponent(subject)}/daily`),
   games: (profileId) => get(`/profiles/${profileId}/games`),
   startGame: (profileId, subject, skill) => post(`/profiles/${profileId}/subjects/${encodeURIComponent(subject)}/games/${encodeURIComponent(skill)}`),
+  // Desafio entre amigos: criar (já começa a partida), abrir o link (sem login), aceitar e "seus desafios".
+  startDuel: (profileId, subject, skill) => post(`/profiles/${profileId}/subjects/${encodeURIComponent(subject)}/games/${encodeURIComponent(skill)}/duel`),
+  duel: (code) => get(`/duels/${encodeURIComponent(code)}`),
+  joinDuel: (profileId, code) => post(`/profiles/${profileId}/duels/${encodeURIComponent(code)}`),
+  myDuels: (profileId) => get(`/profiles/${profileId}/duels`),
   startReview: (profileId, subject) => post(`/profiles/${profileId}/subjects/${encodeURIComponent(subject)}/review`),
 
   avatarOptions: (profileId) => get(`/profiles/${profileId}/avatar`),

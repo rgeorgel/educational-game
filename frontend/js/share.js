@@ -43,7 +43,33 @@ export function canShare(s) {
 }
 
 export function shareBox(s) {
-  const text = shareText(s);
+  return sharePanel(shareText(s), t("Não aparece seu apelido nem as respostas, só os acertos."));
+}
+
+/** Link de um desafio entre amigos (abre direto na página do desafio, com a origem marcada). */
+export function duelUrl(code) {
+  return `${location.origin}/jogar?utm_source=compartilhar&utm_medium=app&utm_campaign=duelo#/desafio/${code}`;
+}
+
+/** Texto do convite para um desafio. Com resultado (correct/marks), mostra os quadradinhos de quem convida. */
+export function duelShareText({ code, game, icon, total, correct = null, marks = [] }) {
+  const squares = marks.map((m) => SQUARES[m]).filter(Boolean).join("");
+  return [
+    `🧭 Educa Game · ⚔️ ${t("Desafio entre amigos")}`,
+    `${icon} ${game} · ${t("{n} desafios", { n: total })}`,
+    correct === null ? null : `${squares} ${t("{a} de {b}", { a: correct, b: total })}`,
+    `${correct === null ? t("Topa o desafio?") : t("Consegue me vencer?")} ${duelUrl(code)}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+export function duelShareBox(params) {
+  return sharePanel(duelShareText(params), t("Quem abrir o link joga os mesmos desafios e vê seu apelido e avatar no placar, nunca as suas respostas."));
+}
+
+/** Prévia do texto, botão de compartilhar (ou copiar) e WhatsApp como alternativa. */
+function sharePanel(text, note) {
   const status = h("p", { class: "muted small share-status", role: "status" });
   const whatsapp = h("a", { class: "btn btn-small", href: `https://wa.me/?text=${encodeURIComponent(text)}`, target: "_blank", rel: "noopener noreferrer", hidden: true }, t("Enviar no WhatsApp"));
   const button = h("button", { type: "button", class: "btn btn-primary btn-small" }, t("📤 Compartilhar resultado"));
@@ -71,7 +97,7 @@ export function shareBox(s) {
     "div",
     { class: "share-box" },
     h("pre", { class: "share-preview", "aria-label": t("Prévia do texto que será compartilhado") }, text),
-    h("p", { class: "muted small" }, t("Não aparece seu apelido nem as respostas, só os acertos.")),
+    h("p", { class: "muted small" }, note),
     h("div", { class: "actions" }, button, whatsapp),
     status,
   );

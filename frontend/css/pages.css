@@ -1508,3 +1508,169 @@ details.level-section[open] {
     display: none;
   }
 }
+
+/* ---------- Desafio entre amigos ---------- */
+.challenge-toggle[aria-pressed="true"] {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.challenge-hint {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  border: 2px dashed var(--danger);
+  background: var(--danger-bg);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.games-page.is-challenging .game-card {
+  outline: 2px dashed color-mix(in srgb, var(--danger) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.duel-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.duel-card:hover,
+.duel-card:focus-visible {
+  border-color: var(--primary);
+}
+
+.duel-card-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.duel-card-info {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.duel-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.duel-vs .result-icon {
+  margin: 0;
+}
+
+.duel-swords {
+  font-size: 1.6rem;
+}
+
+.duel-game {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-size: 1.15rem;
+}
+
+.duel-board-wrap {
+  width: 100%;
+}
+
+.duel-board {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.duel-row {
+  display: grid;
+  grid-template-columns: 2.4rem auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: left;
+}
+
+.duel-row.is-mine {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+}
+
+.duel-row.is-playing {
+  opacity: 0.75;
+}
+
+.duel-rank {
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.duel-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--space-2);
+  min-width: 0;
+}
+
+.duel-name strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.duel-marks {
+  flex-basis: 100%;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.duel-tag {
+  padding: 0 var(--space-2);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.duel-score {
+  display: grid;
+  justify-items: end;
+  white-space: nowrap;
+}
+
+.result-board {
+  width: 100%;
+  margin: var(--space-2) 0;
+}
+
+@media (max-width: 420px) {
+  .duel-row {
+    grid-template-columns: 2rem auto 1fr;
+  }
+
+  .duel-score {
+    grid-column: 3;
+    justify-items: start;
+  }
+}

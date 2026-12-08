@@ -3,7 +3,8 @@ import { h } from "../dom.js";
 import { store } from "../store.js";
 import { confetti, countUp } from "../effects.js";
 import { levelBadge, levelProgress, startAndPlay } from "./shared.js";
-import { canShare, shareBox } from "../share.js";
+import { canShare, duelShareBox, shareBox } from "../share.js";
+import { standingsList } from "./duel.js";
 import { gameIcon } from "./games.js";
 import { t } from "../i18n.js";
 
@@ -23,6 +24,7 @@ export async function summaryPage({ sessionId }) {
   else if (s.mode === "revisao") main = reviewResult(s, profileId, error, mapLink);
   else if (s.mode === "reforco") main = reinforcementResult(s);
   else if (s.mode === "livre") main = freePlayResult(s, profileId, error);
+  else if (s.mode === "duelo") main = await duelResult(s);
   else main = stageResult(s, profileId, error, mapLink);
 
   // Momento bom para lembrar o convidado de salvar: acabou de conquistar algo.
@@ -37,7 +39,7 @@ export async function summaryPage({ sessionId }) {
       : null;
 
   // Comemoração: XP contando e confete quando a conquista merece.
-  const celebrate = s.stars === 3 || s.guardianPassed || (s.mode === "diario" && s.correct > 0) || (s.mode === "nivelamento" && s.resultLevel) || s.achievements.length > 0;
+  const celebrate = main.classList.contains("celebrate") || s.stars === 3 || s.guardianPassed || (s.mode === "diario" && s.correct > 0) || (s.mode === "nivelamento" && s.resultLevel) || s.achievements.length > 0;
   setTimeout(() => {
     if (!main.isConnected) return;
     const xp = main.querySelector(".xp");
@@ -182,6 +184,8 @@ function reinforcementResult(s) {
 function freePlayResult(s, profileId, error) {
   const again = h("button", { type: "button", class: "btn btn-primary" }, t("🔁 Jogar de novo"));
   again.addEventListener("click", () => startAndPlay(() => api.startGame(profileId, s.subjectSlug, s.game.slug), again, error));
+  const challenge = h("button", { type: "button", class: "btn" }, t("⚔️ Desafiar amigos"));
+  challenge.addEventListener("click", () => startAndPlay(() => api.startDuel(profileId, s.subjectSlug, s.game.slug), challenge, error));
   const message =
     s.stars === 3 ? t("Você acertou tudo! Que tal um jogo mais difícil?") : s.stars > 0 ? t("Jogue de novo para ficar ainda melhor nesse jogo.") : t("Esse foi puxado! Veja as explicações e tente de novo — cada partida ajuda.");
   return h(
@@ -195,7 +199,49 @@ function freePlayResult(s, profileId, error) {
     h("p", { class: "xp" }, `+${s.xpEarned} XP`),
     h("p", { class: "muted" }, message),
     error,
-    h("div", { class: "actions" }, s.game ? again : null, h("a", { href: "#/jogos", class: "btn" }, t("🎮 Outros jogos"))),
+    h("div", { class: "actions" }, s.game ? again : null, s.game ? challenge : null, h("a", { href: "#/jogos", class: "btn" }, t("🎮 Outros jogos"))),
+    s.game ? h("p", { class: "muted small" }, t("Em \"Desafiar amigos\" você joga uma partida nova e ganha um link: quem abrir joga os mesmos desafios.")) : null,
+  );
+}
+
+/** Desafio entre amigos: posição no placar e o link para chamar mais gente. */
+async function duelResult(s) {
+  const duel = s.duelCode ? await api.duel(s.duelCode).catch(() => null) : null;
+  const mine = duel?.standings?.find((x) => x.isMine && x.finished);
+  const finished = duel?.standings?.filter((x) => x.finished) ?? [];
+  const alone = finished.length <= 1;
+  const icon = gameIcon(s.game?.slug, "⚔️");
+
+  let title;
+  if (!mine || alone) title = t("Desafio pronto!");
+  else if (mine.rank === 1) title = t("Você está em 1º lugar!");
+  else title = t("Você ficou em {n}º de {total}", { n: mine.rank, total: finished.length });
+
+  const message = alone
+    ? t("Agora mande o link: quem abrir joga os mesmos {n} desafios e entra no placar.", { n: s.total })
+    : mine?.rank === 1
+      ? t("Mande o link para mais gente e veja se alguém te alcança.")
+      : t("Cada partida ajuda. Que tal desafiar de volta em outro jogo?");
+
+  return h(
+    "div",
+    { class: `card center result${mine?.rank === 1 && !alone ? " celebrate" : ""}` },
+    h("p", { class: "result-icon", "aria-hidden": "true" }, icon),
+    h("p", { class: "muted" }, `${t("⚔️ Desafio entre amigos")} · ${s.game?.name ?? ""}`),
+    h("h1", {}, title),
+    h("p", { class: "summary-score" }, h("strong", {}, t("{a} de {b}", { a: s.correct, b: s.total })), ` ${t("certas")}`),
+    h("p", { class: "xp" }, `+${s.xpEarned} XP`),
+    h("p", { class: "muted" }, message),
+    duel?.standings && !alone ? h("div", { class: "result-board" }, standingsList(duel.standings, duel.problemCount)) : null,
+    duel?.open
+      ? duelShareBox({ code: duel.code, game: duel.game.name, icon, total: duel.problemCount, correct: s.correct, marks: s.marks })
+      : null,
+    h(
+      "div",
+      { class: "actions" },
+      duel ? h("a", { href: `#/desafio/${duel.code}`, class: "btn" }, t("🏆 Ver o placar")) : null,
+      h("a", { href: "#/jogos", class: "btn" }, t("🎮 Outros jogos")),
+    ),
   );
 }
 

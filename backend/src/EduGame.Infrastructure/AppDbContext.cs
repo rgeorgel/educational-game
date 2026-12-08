@@ -41,6 +41,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     public DbSet<GameSession> GameSessions => Set<GameSession>();
     public DbSet<SessionProblem> SessionProblems => Set<SessionProblem>();
     public DbSet<Attempt> Attempts => Set<Attempt>();
+    public DbSet<Duel> Duels => Set<Duel>();
 
     public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
     public DbSet<Analytics.DailyVisit> DailyVisits => Set<Analytics.DailyVisit>();
@@ -55,6 +56,15 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
         (a, c) => JsonSerializer.Serialize(a, Json) == JsonSerializer.Serialize(c, Json),
         c => JsonSerializer.Serialize(c, Json).GetHashCode(),
         c => c);
+
+    private static readonly ValueConverter<List<DuelProblem>, string> DuelProblemsConverter = new(
+        c => JsonSerializer.Serialize(c, Json),
+        s => JsonSerializer.Deserialize<List<DuelProblem>>(s, Json)!);
+
+    private static readonly ValueComparer<List<DuelProblem>> DuelProblemsComparer = new(
+        (a, c) => a!.SequenceEqual(c!),
+        c => c.Aggregate(0, (h, p) => HashCode.Combine(h, p.GetHashCode())),
+        c => c.ToList());
 
     /// <summary>Lê nomes e descrições do catálogo no idioma da requisição (o banco guarda o português).</summary>
     private static readonly ValueConverter<string, string> Translated = new(v => v, v => CatalogText.Translate(v));
@@ -274,6 +284,10 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.HasOne<Stage>().WithMany().HasForeignKey(x => x.StageId);
             e.HasOne<Level>().WithMany().HasForeignKey(x => x.LevelId);
             e.HasOne<Level>().WithMany().HasForeignKey(x => x.ResultLevelId);
+            // Se o desafio sumir (quem criou apagou o perfil), as partidas ficam no histórico de cada um.
+            e.HasOne<Duel>().WithMany().HasForeignKey(x => x.DuelId).OnDelete(DeleteBehavior.SetNull);
+            // Cada perfil joga um desafio uma vez só.
+            e.HasIndex(x => new { x.DuelId, x.ProfileId }).IsUnique().HasFilter("duel_id IS NOT NULL");
             e.HasMany(x => x.Problems).WithOne().HasForeignKey(p => p.SessionId).OnDelete(DeleteBehavior.Cascade);
         });
 
@@ -284,6 +298,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.HasOne<Skill>().WithMany().HasForeignKey(x => x.SkillId);
             e.Property(x => x.Content).HasColumnType("jsonb").HasConversion(ContentConverter, ContentComparer);
             e.HasOne(x => x.Attempt).WithOne().HasForeignKey<Attempt>(a => a.SessionProblemId).OnDelete(DeleteBehavior.Cascade);
+        });
+
+        b.Entity<Duel>(e =>
+        {
+            e.HasIndex(x => x.Code).IsUnique();
+            e.HasIndex(x => x.CreatorProfileId);
+            e.Property(x => x.Code).HasMaxLength(16);
+            e.Property(x => x.Problems).HasColumnType("jsonb").HasConversion(DuelProblemsConverter, DuelProblemsComparer);
+            e.HasOne<PlayerProfile>().WithMany().HasForeignKey(x => x.CreatorProfileId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne<Subject>().WithMany().HasForeignKey(x => x.SubjectId);
+            e.HasOne<Skill>().WithMany().HasForeignKey(x => x.SkillId);
         });
 
         b.Entity<Attempt>(e =>

@@ -17,6 +17,7 @@ import { settingsPage } from "./pages/settings.js";
 import { avatarView } from "./pages/shared.js";
 import { stopSpeaking } from "./voice.js";
 import { gamesPage } from "./pages/games.js";
+import { duelPage } from "./pages/duel.js";
 import { homePage } from "./pages/home.js";
 import { mapPage } from "./pages/map.js";
 import { profilesPage } from "./pages/profiles.js";
@@ -44,6 +45,7 @@ route("/esqueci", forgotPasswordPage, { title: "Esqueci minha senha" });
 route("/nova-senha/:userId/:token", resetPasswordPage, { title: "Nova senha" });
 route("/perfis", profilesPage, { title: "Perfis" });
 route("/jogos", gamesPage, { title: "Jogos" });
+route("/desafio/:code", duelPage, { title: "Desafio entre amigos" });
 route("/mapa/:subject", mapPage, { title: "Mapa" });
 route("/jogar/:sessionId", sessionPage, { title: "Jogando" });
 route("/resultado/:sessionId", summaryPage, { title: "Resultado" });
@@ -64,6 +66,8 @@ const OPEN = ["/bncc", "/planos"];
 
 setGuard((path) => {
   if (OPEN.includes(path)) return null;
+  // Link de desafio de um amigo: abre para todos; a própria página oferece jogar como convidado ou escolher o perfil.
+  if (path.startsWith("/desafio/")) return null;
   // Link do e-mail de nova senha: abre mesmo com outra conta (ou convidado) neste aparelho.
   if (path.startsWith("/nova-senha/")) return null;
   if (path === "/esqueci") return store.state.me && !store.state.me.isGuest ? "/" : null;
